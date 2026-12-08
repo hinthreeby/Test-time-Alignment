@@ -1,0 +1,73 @@
+{
+  "alphas": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.75,
+      0.25
+    ],
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "clean_confirm_dev_1": "CONSUMED_DEVELOPMENT_DIAGNOSTIC",
+  "consumed_case_count": 500,
+  "consumed_prompt_count": 100,
+  "diagnosis_rule": {
+    "alpha_dependent": "at least 3 distinct per-alpha best choices including STATIC, with both endpoints preferring STATIC and >=2 interior alphas preferring adaptive k",
+    "excessive_drift": "Spearman(actual changes, delta utility) <=-0.5 for >=3 alphas and each has a positive lower-density point plus a nonpositive higher-density point",
+    "k_selection_mismatch": "another k has positive diagnostic MIP and HV and improves min(delta_MIP,delta_HV) over k=5 by >=0.005",
+    "no_robust_gain": "mean oracle headroom <0.005 and no diagnostic k has both delta MIP and delta HV positive",
+    "otherwise": "INCONCLUSIVE",
+    "priority": [
+      "K_SELECTION_MISMATCH",
+      "ALPHA_DEPENDENT_INTERVENTION",
+      "ROUTER_GENERALIZATION_FAILURE",
+      "EXCESSIVE_INTERVENTION_DRIFT",
+      "NO_ROBUST_ADAPTIVE_GAIN",
+      "INCONCLUSIVE"
+    ],
+    "router_generalization": "mean oracle headroom >=0.01 and recovered fraction <=0.25, or >=3 alphas have headroom >=0.01 with realized router gain <=0"
+  },
+  "final_holdout": {
+    "count": 300,
+    "generation": false,
+    "hidden_extraction": false,
+    "ids_hashes_manifest_sha256": "92a8a2abb8f1f57ff236622c0e22714b1230c0197f0d7258d8469988e66d4fc0",
+    "scoring": false,
+    "states": false,
+    "status": "UNTOUCHED_IDS_HASHES_ONLY"
+  },
+  "frozen_router_checkpoint": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/14_clean_protocol_reset/internal/routers/final_router.pt",
+  "frozen_router_sha256": "d32d2f92dfb0013f5347ad57e72ca8d6b771e1910fe3dd8362ce0c71671c9ddd",
+  "methods": [
+    "STATIC",
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "8",
+    "12",
+    "16",
+    "32",
+    "FULL"
+  ],
+  "pblora_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "phase14_method_freeze_sha256": "685774341350588625fffed0276f55af89616afed4ec401e64c5e1e59cbf89d8",
+  "phase14_static_and_k5_reuse": "exact cached generation records and score cache by response SHA256",
+  "router_quality_scope": "five historical static-trajectory positions per prompt-alpha; one-step Beaver Q labels over 11 candidate weights",
+  "scientific_scope": "diagnosis only; not confirmatory evidence; no method change",
+  "status": "PASS"
+}

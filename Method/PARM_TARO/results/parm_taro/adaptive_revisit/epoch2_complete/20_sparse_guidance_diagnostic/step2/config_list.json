@@ -1,0 +1,227 @@
+{
+ "configs": [
+  {
+   "config_id": "static_parm",
+   "kind": "static",
+   "r": null,
+   "seed": null
+  },
+  {
+   "config_id": "base_only",
+   "kind": "base",
+   "r": null,
+   "seed": null
+  },
+  {
+   "config_id": "ent_r0.1",
+   "kind": "ent",
+   "r": 0.1,
+   "seed": null
+  },
+  {
+   "config_id": "pos_r0.1",
+   "kind": "pos",
+   "r": 0.1,
+   "seed": null
+  },
+  {
+   "config_id": "rand_r0.1_s1",
+   "kind": "rand",
+   "r": 0.1,
+   "seed": 1
+  },
+  {
+   "config_id": "rand_r0.1_s2",
+   "kind": "rand",
+   "r": 0.1,
+   "seed": 2
+  },
+  {
+   "config_id": "ent_r0.3",
+   "kind": "ent",
+   "r": 0.3,
+   "seed": null
+  },
+  {
+   "config_id": "pos_r0.3",
+   "kind": "pos",
+   "r": 0.3,
+   "seed": null
+  },
+  {
+   "config_id": "rand_r0.3_s1",
+   "kind": "rand",
+   "r": 0.3,
+   "seed": 1
+  },
+  {
+   "config_id": "rand_r0.3_s2",
+   "kind": "rand",
+   "r": 0.3,
+   "seed": 2
+  },
+  {
+   "config_id": "ent_r0.5",
+   "kind": "ent",
+   "r": 0.5,
+   "seed": null
+  },
+  {
+   "config_id": "pos_r0.5",
+   "kind": "pos",
+   "r": 0.5,
+   "seed": null
+  },
+  {
+   "config_id": "rand_r0.5_s1",
+   "kind": "rand",
+   "r": 0.5,
+   "seed": 1
+  },
+  {
+   "config_id": "rand_r0.5_s2",
+   "kind": "rand",
+   "r": 0.5,
+   "seed": 2
+  },
+  {
+   "config_id": "ent_r0.05",
+   "kind": "ent",
+   "r": 0.05,
+   "seed": null
+  },
+  {
+   "config_id": "pos_r0.05",
+   "kind": "pos",
+   "r": 0.05,
+   "seed": null
+  },
+  {
+   "config_id": "rand_r0.05_s1",
+   "kind": "rand",
+   "r": 0.05,
+   "seed": 1
+  },
+  {
+   "config_id": "rand_r0.05_s2",
+   "kind": "rand",
+   "r": 0.05,
+   "seed": 2
+  },
+  {
+   "config_id": "ent_r0.2",
+   "kind": "ent",
+   "r": 0.2,
+   "seed": null
+  },
+  {
+   "config_id": "pos_r0.2",
+   "kind": "pos",
+   "r": 0.2,
+   "seed": null
+  },
+  {
+   "config_id": "rand_r0.2_s1",
+   "kind": "rand",
+   "r": 0.2,
+   "seed": 1
+  },
+  {
+   "config_id": "rand_r0.2_s2",
+   "kind": "rand",
+   "r": 0.2,
+   "seed": 2
+  },
+  {
+   "config_id": "ent_r0.8",
+   "kind": "ent",
+   "r": 0.8,
+   "seed": null
+  },
+  {
+   "config_id": "pos_r0.8",
+   "kind": "pos",
+   "r": 0.8,
+   "seed": null
+  },
+  {
+   "config_id": "rand_r0.8_s1",
+   "kind": "rand",
+   "r": 0.8,
+   "seed": 1
+  },
+  {
+   "config_id": "rand_r0.8_s2",
+   "kind": "rand",
+   "r": 0.8,
+   "seed": 2
+  },
+  {
+   "config_id": "even_r0.05",
+   "kind": "even",
+   "r": 0.05,
+   "seed": null
+  },
+  {
+   "config_id": "even_r0.1",
+   "kind": "even",
+   "r": 0.1,
+   "seed": null
+  },
+  {
+   "config_id": "even_r0.2",
+   "kind": "even",
+   "r": 0.2,
+   "seed": null
+  },
+  {
+   "config_id": "even_r0.3",
+   "kind": "even",
+   "r": 0.3,
+   "seed": null
+  },
+  {
+   "config_id": "even_r0.5",
+   "kind": "even",
+   "r": 0.5,
+   "seed": null
+  },
+  {
+   "config_id": "even_r0.8",
+   "kind": "even",
+   "r": 0.8,
+   "seed": null
+  },
+  {
+   "config_id": "anti_r0.1",
+   "kind": "anti",
+   "r": 0.1,
+   "seed": null
+  },
+  {
+   "config_id": "anti_r0.3",
+   "kind": "anti",
+   "r": 0.3,
+   "seed": null
+  },
+  {
+   "config_id": "anti_r0.5",
+   "kind": "anti",
+   "r": 0.5,
+   "seed": null
+  },
+  {
+   "config_id": "ent10_r0.1",
+   "kind": "ent10",
+   "r": 0.1,
+   "seed": null
+  },
+  {
+   "config_id": "ent10_r0.3",
+   "kind": "ent10",
+   "r": 0.3,
+   "seed": null
+  }
+ ],
+ "n_configs": 37
+}

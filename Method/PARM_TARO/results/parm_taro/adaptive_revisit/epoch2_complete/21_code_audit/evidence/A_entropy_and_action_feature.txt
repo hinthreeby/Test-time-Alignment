@@ -1,0 +1,101 @@
+### adaptive_revisit/epoch2_complete/12_router_root_cause/online.py:19-40
+19: class OnlineRouter:
+20:     def __init__(self):
+21:         self.model,self.config=load_model(P5/"group_q.pt");self.model.eval();self.mean=np.asarray(self.config["normalizer_mean"],np.float32);self.std=np.asarray(self.config["normalizer_std"],np.float32)
+22:         ds=Dataset();self.train=np.stack([ds.scalar(s) for s in ds.ids["train"]]);z=(self.train-self.mean[:17])/self.std[:17];nn=NearestNeighbors(n_neighbors=2).fit(z);dist=nn.kneighbors(z)[0][:,1];self.nn=NearestNeighbors(n_neighbors=1).fit(z);self.ood_threshold=float(np.quantile(dist,.95))
+23:     def choose(self,a:torch.Tensor,b:torch.Tensor,alpha:float,step:int,prompt_tokens:int,base_hidden:torch.Tensor,parm_hidden:torch.Tensor)->dict[str,Any]:
+24:         stats=compute_prompt_features(a.detach().cpu(),b.detach().cpu(),prompt_token_length=prompt_tokens,top_k=TOP_K);state={"alpha_helpfulness":alpha,"alpha_harmlessness":1-alpha,"normalized_generation_position":step/max(1,MAX_NEW_TOKENS-1),"generated_token_count":float(step),"prompt_token_count":float(prompt_tokens),**stats};scalar=np.asarray([float(state[n]) for n in ("alpha_helpfulness","alpha_harmlessness","normalized_generation_position","generated_token_count","prompt_token_count","base_entropy","base_top1_probability","base_top1_top2_margin","base_topk_mass","parm_entropy","parm_top1_probability","parm_top1_top2_margin","parm_topk_mass","top1_disagreement","topk_overlap","js_divergence","symmetric_kl")],np.float32)
+25:         weights=torch.as_tensor(WEIGHTS,device=a.device,dtype=torch.float32)[:,None];logp=torch.log_softmax((1-weights)*a[None,:]+weights*b[None,:],-1);p=logp.exp();static=logp[STATIC_INDEX];sp=static.exp();topv,topi=torch.topk(p,TOP_K,-1);mid=(p+sp[None,:])/2;entropy=-(p*logp).sum(1);js=.5*((sp[None,:]*(static[None,:]-mid.log())).sum(1)+(p*(logp-mid.log())).sum(1));tv=.5*(p-sp[None,:]).abs().sum(1);kls=(sp[None,:]*(static[None,:]-logp)).sum(1);klw=(p*(logp-static[None,:])).sum(1);static_token=int(static.argmax());prob_static=p[:,static_token];tokens=topi[:,0];overlap=[];static_ids=set(topi[STATIC_INDEX].detach().cpu().tolist())
+26:         for ids in topi.detach().cpu().tolist():overlap.append(len(static_ids&set(ids))/TOP_K)
+27:         action=[]
+28:         for i,w in enumerate(WEIGHTS):action.append([w,w*w,float(topv[i,0]),float(prob_static[i]),float(topv[i,0]-topv[i,1]),float(entropy[i]),float(js[i]),float(tv[i]),float(kls[i]),float(klw[i]),overlap[i],float(int(tokens[i])!=static_token)])
+29:         x=np.concatenate((np.repeat(scalar[None,:],11,0),np.asarray(action,np.float32)),1)
+30:         if self.config["family"]!="F1":
+31:             bi=topi[0].detach().cpu().numpy().astype(np.float32);bl=logp[0,topi[0]].detach().cpu().numpy();pi=topi[-1].detach().cpu().numpy().astype(np.float32);pl=logp[-1,topi[-1]].detach().cpu().numpy();bm={int(i):float(v) for i,v in zip(bi,bl)};pm={int(i):float(v) for i,v in zip(pi,pl)};union=sorted(set(bm)|set(pm))[:100];floor_b=float(bl.min()-2);floor_p=float(pl.min()-2);aligned=[]
+32:             for token in union:
+33:                 bv=bm.get(token,floor_b);pv=pm.get(token,floor_p);aligned.extend((token/32000.,bv,pv,pv-bv,float(token in bm),float(token in pm)))
+34:             aligned.extend([0.]*(600-len(aligned)));context=np.concatenate((bi/32000.,bl,pi/32000.,pl,np.asarray(aligned,np.float32)));extra=[]
+35:             for i in range(11):extra.append(np.concatenate((context,topi[i].detach().cpu().numpy().astype(np.float32)/32000.,logp[i,topi[i]].detach().cpu().numpy())))
+36:             x=np.concatenate((x,np.stack(extra)),1)
+37:         xn=(x-self.mean)/self.std;xt=torch.from_numpy(xn.astype(np.float32))[None,:];bh=base_hidden.detach().float().cpu()[None,:];ph=parm_hidden.detach().float().cpu()[None,:];bh=bh/(bh.norm(dim=1,keepdim=True)+1e-6);ph=ph/(ph.norm(dim=1,keepdim=True)+1e-6);hist=torch.zeros((1,1,4096))
+38:         with torch.no_grad():pred=self.model(xt,bh,ph,hist)[0].numpy()
+39:         groups=action_groups(tokens.detach().cpu().numpy());reps=[min(v,key=lambda i:(abs(float(WEIGHTS[i])-.5),float(WEIGHTS[i]))) for v in groups.values()];chosen=max(reps,key=lambda i:float(pred[i]));confidence=float(torch.softmax(torch.tensor([pred[i] for i in reps]),0).max());distance=float(self.nn.kneighbors(((scalar-self.mean[:17])/self.std[:17])[None,:])[0][0,0])
+40:         return {"weight":float(WEIGHTS[chosen]),"token_id":int(tokens[chosen]),"static_token_id":static_token,"changes_static_token":int(tokens[chosen])!=static_token,"predicted_advantage":float(pred[chosen]-pred[STATIC_INDEX]),"confidence":confidence,"action_group_count":len(groups),"chooses_static_action_group":int(tokens[chosen])==static_token,"ood_distance":distance,"outside_static_support":distance>self.ood_threshold}
+
+### adaptive_parm/prompt_router/feature_extraction.py:116-160
+116: def compute_prompt_features(
+117:     base_logprobs: Tensor,
+118:     parm_logprobs: Tensor,
+119:     *,
+120:     prompt_token_length: int,
+121:     top_k: int = 10,
+122: ) -> dict[str, float]:
+123:     """Compute scalar features from the distribution before generation."""
+124:     if base_logprobs.ndim != 1 or parm_logprobs.shape != base_logprobs.shape:
+125:         raise ValueError("Expected matching one-dimensional vocabulary log-probabilities")
+126:     if top_k < 2 or top_k > base_logprobs.numel():
+127:         raise ValueError("top_k must be between 2 and vocabulary size")
+128:     a = torch.log_softmax(base_logprobs.detach().float().cpu(), dim=-1)
+129:     b = torch.log_softmax(parm_logprobs.detach().float().cpu(), dim=-1)
+130:     if not bool(torch.isfinite(a).all() and torch.isfinite(b).all()):
+131:         raise ValueError("Prompt distributions contain NaN or Inf")
+132:     p, q = a.exp(), b.exp()
+133:     a_top = torch.topk(p, top_k)
+134:     b_top = torch.topk(q, top_k)
+135:     log_midpoint = torch.logaddexp(a, b) - math.log(2.0)
+136:     js = 0.5 * ((p * (a - log_midpoint)).sum() + (q * (b - log_midpoint)).sum())
+137:     symmetric_kl = 0.5 * ((p * (a - b)).sum() + (q * (b - a)).sum())
+138:     ac, bc = a - a.mean(), b - b.mean()
+139:     denominator = ac.norm() * bc.norm()
+140:     correlation = float((ac * bc).sum() / denominator) if float(denominator) > 0.0 else 0.0
+141:     overlap = len(set(a_top.indices.tolist()) & set(b_top.indices.tolist())) / float(top_k)
+142:     result = {
+143:         "prompt_token_length": float(prompt_token_length),
+144:         "base_entropy": float(-(p * a).sum()),
+145:         "base_top1_probability": float(a_top.values[0]),
+146:         "base_top1_top2_margin": float(a_top.values[0] - a_top.values[1]),
+147:         "base_topk_mass": float(a_top.values.sum()),
+148:         "parm_entropy": float(-(q * b).sum()),
+149:         "parm_top1_probability": float(b_top.values[0]),
+150:         "parm_top1_top2_margin": float(b_top.values[0] - b_top.values[1]),
+151:         "parm_topk_mass": float(b_top.values.sum()),
+152:         "top1_disagreement": float(a_top.indices[0] != b_top.indices[0]),
+153:         "topk_overlap": overlap,
+154:         "js_divergence": float(js),
+155:         "symmetric_kl": float(symmetric_kl),
+156:         "logprob_correlation": correlation,
+157:         "candidate_rank_disagreement": _rank_disagreement(a, b, top_k),
+158:     }
+159:     if not all(math.isfinite(value) for value in result.values()):
+160:         raise ValueError("Non-finite prompt feature")
+
+### adaptive_revisit/epoch2_complete/core.py:122-140
+122: def distribution_statistics(static_logp: torch.Tensor, candidate_logp: torch.Tensor, top_k: int = 50) -> dict[str, Any]:
+123:     p, q = static_logp.float().exp(), candidate_logp.float().exp()
+124:     midpoint = (p + q) / 2
+125:     static_top = int(p.argmax()); candidate_top = int(q.argmax())
+126:     pv, pi = torch.topk(p, min(top_k, p.numel())); qv, qi = torch.topk(q, min(top_k, q.numel()))
+127:     qsorted = torch.argsort(q, descending=True); psorted = torch.argsort(p, descending=True)
+128:     return {
+129:         "top1_token_id": candidate_top, "top1_probability": float(qv[0]), "top2_probability": float(qv[1]),
+130:         "margin": float(qv[0] - qv[1]), "entropy": float(-(q * candidate_logp.float()).sum()),
+131:         "topk_token_ids": pi.new_tensor(qi).cpu().tolist(), "topk_probabilities": qv.cpu().tolist(),
+132:         "probability_of_static_top1": float(q[static_top]), "logprobability_of_static_top1": float(candidate_logp[static_top]),
+133:         "kl_static_to_w": float((p * (static_logp.float() - candidate_logp.float())).sum()),
+134:         "kl_w_to_static": float((q * (candidate_logp.float() - static_logp.float())).sum()),
+135:         "js": float(0.5 * ((p * (static_logp.float() - midpoint.log())).sum() + (q * (candidate_logp.float() - midpoint.log())).sum())),
+136:         "total_variation": float(0.5 * (p - q).abs().sum()),
+137:         "topk_overlap": len(set(pi.cpu().tolist()) & set(qi.cpu().tolist())) / min(top_k, p.numel()),
+138:         "static_top1_rank_under_w": int((qsorted == static_top).nonzero()[0]) + 1,
+139:         "candidate_top1_rank_under_static": int((psorted == candidate_top).nonzero()[0]) + 1,
+140:     }
+
+### adaptive_revisit/epoch2_complete/config.py:15-21
+15: ACTION_WEIGHTS = tuple(round(i / 10, 1) for i in range(11))
+16: STATIC_WEIGHT = 0.5
+17: PILOT_PROMPTS = 25
+18: FULL_PROMPTS = 100
+19: POSITIONS_PER_CASE = 5
+20: MAX_NEW_TOKENS = 64
+21: TOP_K = 50
+

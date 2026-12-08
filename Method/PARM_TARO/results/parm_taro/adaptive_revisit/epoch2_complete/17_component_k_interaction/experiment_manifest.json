@@ -1,0 +1,77 @@
+{
+  "architecture_variants": [
+    "R0_FULL_F4",
+    "R1_NO_BASE",
+    "R2_NO_PARM",
+    "R3_NO_DIFF",
+    "R4_NO_COSINE",
+    "R5_NO_DIFF_COSINE",
+    "R6_ACTION_ONLY",
+    "R7_ACTION_PLUS_DIFF",
+    "R8_ACTION_PLUS_BASE_PARM"
+  ],
+  "candidate_weights": [
+    0.0,
+    0.10000000149011612,
+    0.20000000298023224,
+    0.30000001192092896,
+    0.4000000059604645,
+    0.5,
+    0.6000000238418579,
+    0.699999988079071,
+    0.800000011920929,
+    0.8999999761581421,
+    1.0
+  ],
+  "compute_estimate": {
+    "counterfactual_responses_per_unique_state": "1 to 11; normally fewer after grouping identical next-token actions",
+    "e2e_adaptive_trajectories": 40950,
+    "final_router_checkpoints": 51,
+    "maximum_full_f4_decision_states_before_prefix_dedup": 68250,
+    "new_optimization_fits_if_full_follows_completed_pilot": 171,
+    "new_optimization_fits_including_inner_epoch_cv": 192,
+    "score_cache_expectation": "R0_FULL_F4 exact responses should reuse Phase-14 reward/cost keys; a completed pilot can contribute up to 2,480 exact response keys to full; static responses are reused directly; ablation and post-divergence label hits are data-dependent"
+  },
+  "consumed_diagnostic_used_as_confirmation": false,
+  "development_cases": 455,
+  "development_unique_prompts": 91,
+  "epoch_candidates": [
+    40,
+    80
+  ],
+  "final_holdout_count_ids_hashes_only": 300,
+  "final_holdout_untouched": true,
+  "folds": [
+    0,
+    1,
+    2
+  ],
+  "full_onpolicy_labeling": "exhaustive over unique FULL_F4 on-policy decision prefixes",
+  "grouping_unit": "unique prompt",
+  "k_values": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "8",
+    "12",
+    "16",
+    "32",
+    "FULL"
+  ],
+  "mode": "full",
+  "pblora_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "pilot_onpolicy_label_state_cap": null,
+  "post_hoc_masking_label": "POST_HOC_OCCLUSION_DIAGNOSTIC",
+  "retraining_label": "CONTROLLED_RETRAINING_COMPONENT_NECESSITY",
+  "seed_policy": "seed 42 for every variant; seeds 43/44 for FULL_F4 and the three most informative seed-42 ablations",
+  "source_development_protocol": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/14_clean_protocol_reset/cv_manifest.json",
+  "status": "READY",
+  "study_class": "DIAGNOSTIC_METHOD_DEVELOPMENT_ONLY",
+  "training_seeds": [
+    42,
+    43,
+    44
+  ]
+}

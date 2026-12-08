@@ -1,0 +1,15 @@
+{
+  "ensemble": "offline diagnostic only; deployment uses the seed maximizing worst-alpha selected_true_advantage, then overall advantage, then lower seed",
+  "epoch_candidates": [
+    40,
+    80
+  ],
+  "grouping": "unique prompt",
+  "normalization": "TRAIN-only",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "status": "FROZEN"
+}

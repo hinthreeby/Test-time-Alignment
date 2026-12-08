@@ -1,0 +1,48 @@
+{
+ "phase": "20_sparse_guidance_diagnostic",
+ "prereg_sha256": "49faa05d6c7fd20d4e74aca2697a7dcf20881a76948375e3d98961531bac03e8",
+ "prereg_file_sha256_now": "49faa05d6c7fd20d4e74aca2697a7dcf20881a76948375e3d98961531bac03e8",
+ "seeds": {
+  "bootstrap": 20260101,
+  "permutations": "same rng stream",
+  "random_gate": [
+   1,
+   2
+  ],
+  "torch": 20260101
+ },
+ "bootstrap_reps": 5000,
+ "inputs_sha256": {
+  "02_state_dataset/states.csv": "b9072687a22ee5575ed7b0b0d9d510bbc2386ba756ad643aecb75e0e2ccb8b5a",
+  "04_one_step_headroom/action_values.csv": "c29e3b2fe45b52f03e1363759dfb081b5f01df849a054e00e347ad5af9f7f90a",
+  "02_state_dataset/counterfactual_rollouts.jsonl": "004f9fec450edbd346569c7c65db4ad53a45929112007c708b8c1153512ea237",
+  "19_guidance_decision_diagnostic/counterfactual_q_diagnostic.csv": "db2c56002a6c41e37bb0296f6d1675900b0c36019f943340e5a6f71cfee0c7c9",
+  "19_guidance_decision_diagnostic/run.log": "5be332fabb06cc3dfd1d21f8ce9a638deb0eaa9ecde2a11d22dfc2e4a2ad4931",
+  "14_clean_protocol_reset/previously_touched_prompt_hashes.json": "3e24f5fd00fb177f7f03a798596922e7af01642b1a9beeca43f6cef662bcbc42",
+  "14_clean_protocol_reset/development_pool_manifest.json": "5e01b2daeec412e4e162f504a799275b346ec51406ec3a4a76f8b1690902c2c3",
+  "14_clean_protocol_reset/clean_split_manifest.json": "ae26035831161aece1803f8da5f5b408986382f2ab4065aeacf3d6c1b77e6b3d"
+ },
+ "scripts_sha256": {
+  "step1_headroom_analysis.py": "8e75629cee2f291d0e09465c3e45ccd0d16d172906e82227fef4bd7e86b8c404",
+  "step1b_top10_entropy.py": "7587a844b8d78dc070d1fad88a9e2f6407db79f0d9ed8ace5d6870ed790ff6d0",
+  "step2_sparse_static_parm.py": "74c8ad6c626039772ef62f9138237b8066c89d6bb31682088553e5c09fb67075",
+  "step2_score.py": "2c6218187179725b8db7ea5f94f10a04fb222d2e77388cc18a0702a6a95747e9",
+  "step2_analysis.py": "bdc368df1b20357be29b0d53bcf7ca210c6cf1d968c2680cdd3c734cf24b6de0",
+  "gpu_watcher.py": "435a3d073afd0100128b7c7c974e3a3595175145315296a317319a776fbf807c",
+  "run_phase.sh": "4b7b38298f8a5b06662d5f7afc7fc74e18aa6ec020a7e319cb9560bd869f0223",
+  "common20.py": "065695a321438b8bb0a7e0774bb93023eb0a11e9e7aaaac6872f0fd466c0a527",
+  "make_report_step1.py": "3ea0d14f704255ebd85ec36e24b6ffc0eb7e968987cd79e9b633a51f1e7e051a"
+ },
+ "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+ "python_conda": "/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10",
+ "versions_conda": "{'torch': '2.7.1+cu128', 'transformers': '4.39.3', 'peft': '0.10.0', 'numpy': '1.26.4', 'pandas': '2.2.2'}",
+ "platform": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+ "final_holdout_touched": false,
+ "commands_run": [
+  "python step1_headroom_analysis.py [--top10 step1/top10_entropy.csv]",
+  "gpu_watcher.py ... step1b_top10_entropy.py --smoke / --resume",
+  "gpu_watcher.py ... step2_sparse_static_parm.py --phase calib|2a|2b --smoke",
+  "gpu_watcher.py --min-free-mb 22000 ... ./run_phase.sh calib 4",
+  "chain_2a.sh (run_phase.sh 2a 4; step2_score.py --resume)"
+ ]
+}

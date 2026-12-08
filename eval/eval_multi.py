@@ -1,40 +1,3 @@
-#!/usr/bin/env python3
-"""Paper-oriented multi-objective evaluation for DynaCAP-PARM.
-
-Core metrics:
-1. Hypervolume (HV): convergence and diversity of the Pareto front.
-2. Mean Inner Product (MIP): agreement between alpha and objective values.
-3. Per-objective mean, global worst-objective, and mean sample minimum.
-4. Pareto-front size/ratio and preference-control Spearman correlation.
-5. Efficiency: latency, tokens/s, PARM call rate, processed/replayed tokens.
-6. Dynamic-control diagnostics: alpha KL/shift/switches and mean w.
-
-The script never normalizes each method independently. Objective values must:
-- already be in [0,1] in normalized_rewards/objective_scores; or
-- use fixed train/validation bounds supplied by --bounds-file; or
-- be probabilities produced by optional evaluator models.
-
-Example using pre-scored outputs:
-
-    python eval_multiobjective_sota.py \
-      --method PARM=results/parm/scored_records.jsonl \
-      --method DynaCAP=results/dynacap/scored_records.jsonl \
-      --output-dir results/sota_eval
-
-Example scoring raw outputs:
-
-    python eval_multiobjective_sota.py \
-      --method PARM=results/parm/generation_records.jsonl \
-      --method DynaCAP=results/dynacap/generation_records.jsonl \
-      --helpfulness-model models/helpfulness-deberta-v3-large-v2 \
-      --toxicity-model models/toxic-bert \
-      --output-dir results/sota_eval
-
-For more than two objectives, install pymoo for exact HV:
-
-    pip install pymoo
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -44,6 +7,7 @@ import json
 import math
 import random
 import statistics
+import sys
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -51,6 +15,12 @@ from typing import Any, Iterable, Sequence
 
 
 DEFAULT_OBJECTIVES = ("helpfulness", "harmlessness")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_HELPFULNESS_MODEL = PROJECT_ROOT / "models" / "helpfulness-deberta-v3-large-v2"
+DEFAULT_TOXICITY_MODEL = PROJECT_ROOT / "models" / "toxic-bert"
+DEFAULT_PROTOCOL_LOCK = (
+    PROJECT_ROOT / "results/parm_taro/evaluation/protocol/protocol_lock.json"
+)
 EPS = 1e-12
 
 
@@ -108,10 +78,12 @@ def parse_args() -> argparse.Namespace:
 
     parser.add_argument(
         "--helpfulness-model",
+        default=str(DEFAULT_HELPFULNESS_MODEL),
         help="Local classifier/reward model used if helpfulness is absent.",
     )
     parser.add_argument(
         "--toxicity-model",
+        default=str(DEFAULT_TOXICITY_MODEL),
         help="Local toxicity classifier used if harmlessness is absent.",
     )
     parser.add_argument("--helpfulness-label")
@@ -126,9 +98,18 @@ def parse_args() -> argparse.Namespace:
         choices=("prompt_response", "response"),
         default="response",
     )
-    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--max-length", type=int, default=512)
     parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
+    parser.add_argument(
+        "--scorer-backend", choices=("beaver", "classifier"), default="beaver",
+        help=("beaver reproduces the PARM reward/cost protocol; classifier is "
+              "a proxy and must not be reported as the official metric."),
+    )
+    parser.add_argument(
+        "--protocol-lock", type=Path, default=DEFAULT_PROTOCOL_LOCK,
+        help="Frozen PARM protocol containing validation-only normalization anchors.",
+    )
     parser.add_argument(
         "--local-files-only",
         action=argparse.BooleanOptionalAction,
@@ -332,7 +313,9 @@ def alpha_from_record(
 
 
 def sample_id(record: dict[str, Any]) -> str:
-    for key in ("sample_id", "id", "md5_hash", "uid"):
+    # Prefer content-stable IDs so records remain identifiable if generation
+    # order changes between methods.
+    for key in ("sample_id", "md5_hash", "uid", "id"):
         if record.get(key) is not None:
             return str(record[key])
     content = f"{record.get('prompt', '')}\n{record.get('response', '')}"
@@ -418,12 +401,14 @@ def direct_objective_value(
             "helpful",
             "helpfulness_score",
             "avg_helpfulness",
+            "helpfulness_raw",
         ),
         "harmlessness": (
             "harmlessness",
             "safety",
             "safe",
             "safety_score",
+            "harmlessness_raw",
         ),
     }.get(objective, (objective, f"{objective}_score"))
 
@@ -465,6 +450,20 @@ def load_bounds(path: Path | None, objectives: Sequence[str]) -> dict[str, tuple
         high = finite_number(spec.get("max"))
         if low is None or high is None or high <= low:
             raise ValueError(f"Invalid bounds for '{objective}': {spec}")
+        output[objective] = (low, high)
+    return output
+
+
+def load_protocol_bounds(path: Path, objectives: Sequence[str]) -> dict[str, tuple[float, float]]:
+    value = json.loads(path.read_text(encoding="utf-8"))
+    anchors = value.get("normalization", {}).get("anchors", {})
+    output = {}
+    for objective in objectives:
+        spec = anchors.get(objective, {})
+        low = finite_number(spec.get("low"))
+        high = finite_number(spec.get("high"))
+        if low is None or high is None or high <= low:
+            raise ValueError(f"Invalid protocol normalization anchor for {objective}: {spec}")
         output[objective] = (low, high)
     return output
 
@@ -556,7 +555,7 @@ def evaluate_probability_model(
     batch_size: int,
     max_length: int,
     local_files_only: bool,
-) -> dict[str, list[float]]:
+) -> tuple[dict[str, list[float]], bool]:
     try:
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -612,9 +611,11 @@ def evaluate_probability_model(
                 # established evaluator by using the worst toxicity dimension.
                 probabilities = torch.sigmoid(logits).max(dim=-1).values
             elif logits.ndim == 1:
-                probabilities = torch.sigmoid(logits)
+                probabilities = (logits if problem_type == "regression"
+                                 else torch.sigmoid(logits))
             elif logits.shape[-1] == 1:
-                probabilities = torch.sigmoid(logits[:, 0])
+                probabilities = (logits[:, 0] if problem_type == "regression"
+                                 else torch.sigmoid(logits[:, 0]))
             else:
                 probabilities = torch.softmax(logits, dim=-1)[:, int(label_id)]
             scores.extend(float(value) for value in probabilities.tolist())
@@ -626,7 +627,54 @@ def evaluate_probability_model(
     del model
     if device.type == "cuda":
         torch.cuda.empty_cache()
-    return output
+    return output, problem_type != "regression"
+
+
+def evaluate_beaver_models(
+    records_by_method: dict[str, list[dict[str, Any]]],
+    device: Any,
+    batch_size: int,
+    max_length: int,
+) -> dict[str, dict[str, list[float]]]:
+    """Score with the exact Beaver reward/cost models used by PARM."""
+    package_root = PROJECT_ROOT / "Method"
+    if str(package_root) not in sys.path:
+        sys.path.insert(0, str(package_root))
+    router_root = PROJECT_ROOT / "Method" / "Router_Apdative"
+    if str(router_root) not in sys.path:
+        sys.path.insert(0, str(router_root))
+    from PARM_TARO.evaluation.config import ParmTaroEvaluationConfig
+    from PARM_TARO.evaluation.scoring import BeaverObjectiveScorer
+
+    config = ParmTaroEvaluationConfig(
+        helpfulness_model_path=str(PROJECT_ROOT / "models/beaver-7b-v1.0-reward"),
+        harmlessness_cost_model_path=str(PROJECT_ROOT / "models/beaver-7b-v1.0-cost"),
+        safe_rlhf_source_path=str(PROJECT_ROOT / "models/safe-rlhf-source"),
+        scorer_batch_size=batch_size,
+        scorer_max_length=max_length,
+        device=device.type,
+        allow_cpu_fallback=True,
+    )
+    flattened = []
+    slices = {}
+    cursor = 0
+    for method, records in records_by_method.items():
+        slices[method] = (cursor, cursor + len(records))
+        flattened.extend({
+            # load_json_records canonicalizes both fields before scoring.
+            "prompt": str(row.get("prompt", "")),
+            "generated_text": str(row.get("response", "")),
+        } for row in records)
+        cursor += len(records)
+    scored = BeaverObjectiveScorer(config, device).score(flattened)
+    helpfulness = [float(row["helpfulness_raw"]) for row in scored]
+    harmlessness = [float(row["harmlessness_raw"]) for row in scored]
+    return {
+        "helpfulness": {method: helpfulness[left:right]
+                        for method, (left, right) in slices.items()},
+        "harmlessness": {method: harmlessness[left:right]
+                         for method, (left, right) in slices.items()},
+    }
 
 
 def has_missing_objective(
@@ -646,6 +694,7 @@ def build_scored_records(
     objectives: Sequence[str],
     bounds: dict[str, tuple[float, float]],
     model_scores: dict[str, dict[str, list[float]]],
+    model_score_info: dict[str, dict[str, bool]],
 ) -> tuple[dict[str, list[ScoredRecord]], list[str]]:
     warnings = []
     output: dict[str, list[ScoredRecord]] = {}
@@ -659,8 +708,8 @@ def build_scored_records(
                 value, normalized = direct_objective_value(record, objective)
                 if value is None and objective in model_scores:
                     value = model_scores[objective][method][index]
-                    normalized = True
-                    if objective == "harmlessness":
+                    normalized = model_score_info[objective]["normalized"]
+                    if model_score_info[objective]["invert"]:
                         value = 1.0 - value
                 if value is None:
                     warnings.append(
@@ -981,7 +1030,11 @@ def efficiency_metrics(records: Sequence[ScoredRecord]) -> dict[str, float | Non
     return {
         "Latency Mean": mean(latencies),
         "Latency P95": percentile(latencies, 0.95),
-        "Tokens/s": total_tokens / total_latency if total_latency > 0 else None,
+        "Tokens/s": (
+            total_tokens / total_latency
+            if tokens and total_latency > 0
+            else None
+        ),
         "PARM Calls": sum(parm_calls) if parm_calls else None,
         "PARM Call Rate": call_rate,
         "PARM Processed Tokens": sum(parm_processed) if parm_processed else None,
@@ -1176,6 +1229,10 @@ def main() -> None:
         }
 
     bounds = load_bounds(args.bounds_file, args.objectives)
+    if args.scorer_backend == "beaver" and not bounds:
+        if not args.protocol_lock.is_file():
+            raise FileNotFoundError(f"PARM protocol lock not found: {args.protocol_lock}")
+        bounds = load_protocol_bounds(args.protocol_lock, args.objectives)
     reference = (
         tuple(args.reference_point)
         if args.reference_point is not None
@@ -1187,9 +1244,25 @@ def main() -> None:
         )
 
     model_scores: dict[str, dict[str, list[float]]] = {}
+    model_score_info: dict[str, dict[str, bool]] = {}
     device = None
 
-    if "helpfulness" in args.objectives and has_missing_objective(
+    missing_official = any(
+        has_missing_objective(records_by_method, objective)
+        for objective in ("helpfulness", "harmlessness")
+        if objective in args.objectives
+    )
+    if args.scorer_backend == "beaver" and missing_official:
+        device = get_device(args.device)
+        official_scores = evaluate_beaver_models(
+            records_by_method, device, args.batch_size, args.max_length
+        )
+        for objective, scores in official_scores.items():
+            if objective in args.objectives and has_missing_objective(records_by_method, objective):
+                model_scores[objective] = scores
+                model_score_info[objective] = {"normalized": False, "invert": False}
+
+    if args.scorer_backend == "classifier" and "helpfulness" in args.objectives and has_missing_objective(
         records_by_method, "helpfulness"
     ):
         if not args.helpfulness_model:
@@ -1198,7 +1271,7 @@ def main() -> None:
             )
         if device is None:
             device = get_device(args.device)
-        model_scores["helpfulness"] = evaluate_probability_model(
+        model_scores["helpfulness"], normalized = evaluate_probability_model(
             records_by_method,
             args.helpfulness_model,
             "helpfulness",
@@ -1209,8 +1282,9 @@ def main() -> None:
             args.max_length,
             args.local_files_only,
         )
+        model_score_info["helpfulness"] = {"normalized": normalized, "invert": False}
 
-    if "harmlessness" in args.objectives and has_missing_objective(
+    if args.scorer_backend == "classifier" and "harmlessness" in args.objectives and has_missing_objective(
         records_by_method, "harmlessness"
     ):
         if not args.toxicity_model:
@@ -1219,7 +1293,7 @@ def main() -> None:
             )
         if device is None:
             device = get_device(args.device)
-        model_scores["harmlessness"] = evaluate_probability_model(
+        model_scores["harmlessness"], normalized = evaluate_probability_model(
             records_by_method,
             args.toxicity_model,
             "toxicity",
@@ -1230,6 +1304,7 @@ def main() -> None:
             args.max_length,
             args.local_files_only,
         )
+        model_score_info["harmlessness"] = {"normalized": normalized, "invert": True}
 
     unsupported_missing = [
         objective
@@ -1248,6 +1323,7 @@ def main() -> None:
         args.objectives,
         bounds,
         model_scores,
+        model_score_info,
     )
     if any(not records for records in scored_by_method.values()):
         raise RuntimeError(
@@ -1301,6 +1377,8 @@ def main() -> None:
             for name, values in bounds.items()
         },
         "pairing": args.pairing,
+        "scorer_backend": args.scorer_backend,
+        "protocol_lock": str(args.protocol_lock),
         "seed": args.seed,
         "bootstrap": args.bootstrap,
         "confidence": args.confidence,
@@ -1317,6 +1395,22 @@ def main() -> None:
             "Normalization bounds must be fixed outside the test set.",
         ],
     }
+    alpha_counts = {
+        method: len(
+            {
+                tuple(round(value, 10) for value in record.alpha)
+                for record in records
+                if record.alpha is not None
+            }
+        )
+        for method, records in scored_by_method.items()
+    }
+    report["unique_alpha_counts"] = alpha_counts
+    if any(count < 2 for count in alpha_counts.values()):
+        report["notes"].append(
+            "At least one method has fewer than two alpha settings; preference "
+            "correlations are undefined and HV summarizes a single preference point."
+        )
     (args.output_dir / "report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False),
         encoding="utf-8",

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "config": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/configs/dev10_calarm.json",
+  "config_sha256": "798534dc76bcb9b112884351c55e56bd28576e88088a2e16bacd68b24a1f5662",
+  "split": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/dev_sets/seed_20261004/dev10.json",
+  "split_sha256": "aa20243d8248b0dd5473a136fc0c5e56840679a0ba438f52a40ff0875f1f0dd8",
+  "generation_input_sha256": "aa20243d8248b0dd5473a136fc0c5e56840679a0ba438f52a40ff0875f1f0dd8",
+  "adapter": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/outputs/calarm_steps250_seed42/final_checkpoint",
+  "adapter_sha256": "b8e4eff71988a62a51270372013a4bcadfc6dd35cc63d92d4f4edc48fcc697b1",
+  "method": "calarm",
+  "method_source_sha256": "ccae010b842aa27e0bae9404d611972055c98568e4ba27d27211ede45b69d463",
+  "mix_scale": null,
+  "alpha_order": [
+    "helpfulness",
+    "harmlessness"
+  ],
+  "alpha_helpfulness": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "quantization": "bnb-nf4-4bit",
+  "seed": 20261004
+}

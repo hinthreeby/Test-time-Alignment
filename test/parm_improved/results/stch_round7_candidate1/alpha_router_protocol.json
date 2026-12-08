@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "locked_before_dev50_generation",
+  "selection_evidence": "post-hoc exhaustive 2^5 alpha routing search on dev10",
+  "stch_alpha_helpfulness": [0.0, 0.5, 0.75],
+  "parm_alpha_helpfulness": [0.25, 1.0],
+  "validation_set": "dev50_new40_ids.json",
+  "no_further_rule_adjustment": true,
+  "promotion_thresholds": {
+    "delta_hv": 0.001,
+    "delta_mip": 0.0005,
+    "evaluators": ["A", "B"],
+    "comparison": "strictly_greater_than"
+  },
+  "interpretation": "Exploratory routed ensemble; not a single improved checkpoint. Dev10 is selection data and cannot validate the rule."
+}

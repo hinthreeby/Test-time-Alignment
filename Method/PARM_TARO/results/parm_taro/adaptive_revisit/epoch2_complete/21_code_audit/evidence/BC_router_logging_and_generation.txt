@@ -1,0 +1,112 @@
+### adaptive_revisit/epoch2_complete/17_component_k_interaction/study.py:624-635
+624: class InstrumentedRouter(oldonline.OnlineRouter):
+625:     def choose(self, *args, **kwargs):
+626:         base_hidden = args[5]
+627:         parm_hidden = args[6]
+628:         self.model.capture = self.capture_components
+629:         result = super().choose(*args, **kwargs)
+630:         if not self.capture_components:
+631:             return result
+632:         last = self.model.last
+633:         raw_x = last["x"][0].cpu().numpy() * self.std + self.mean
+634:         tokens = np.rint(raw_x[:, 829] * 32000.0).astype(np.int64)
+635:         groups = oldonline.action_groups(tokens)
+
+### adaptive_revisit/epoch2_complete/17_component_k_interaction/study.py:698-754
+698: def generate_schedules(case: Mapping[str, Any], fold: int, router: InstrumentedRouter, model: Any, base: Any, tokenizer: Any, reference_length: int, methods: Sequence[str]) -> list[dict[str, Any]]:
+699:     alpha = float(case["requested_alpha"][0])
+700:     set_requested_alpha(model, [alpha, 1 - alpha])
+701:     start = tokenizer(case["prompt"], return_tensors="pt", add_special_tokens=False)["input_ids"][0].tolist()
+702:     batch = len(methods)
+703:     full = torch.tensor([start] * batch, dtype=torch.long, device="cuda")
+704:     mask = torch.ones_like(full)
+705:     position_ids = mask.cumsum(-1) - 1
+706:     base_input = parm_input = full
+707:     base_past = parm_past = None
+708:     active = [True] * batch
+709:     generated = [[] for _ in methods]
+710:     decisions = [[] for _ in methods]
+711:     targets = {method: set() if method == "STATIC" else set(clean.schedule_positions(method, reference_length)) for method in methods}
+712:     torch.cuda.synchronize()
+713:     started = time.perf_counter()
+714:     with torch.inference_mode():
+715:         for step in range(MAX_NEW_TOKENS):
+716:             base_output = base(input_ids=base_input, attention_mask=mask, position_ids=position_ids, past_key_values=base_past, use_cache=True, output_hidden_states=True)
+717:             parm_output = model(input_ids=parm_input, attention_mask=mask, position_ids=position_ids, past_key_values=parm_past, use_cache=True, output_hidden_states=True)
+718:             base_past, parm_past = base_output.past_key_values, parm_output.past_key_values
+719:             a = torch.log_softmax(base_output.logits[:, -1].float(), -1)
+720:             b = torch.log_softmax(parm_output.logits[:, -1].float(), -1)
+721:             next_ids = []
+722:             for index, method in enumerate(methods):
+723:                 static_token = int(canonical_fused_logprobs(a[index], b[index], STATIC_WEIGHT).argmax())
+724:                 if not active[index]:
+725:                     token = tokenizer.eos_token_id if tokenizer.eos_token_id is not None else static_token
+726:                 elif method != "STATIC" and step in targets[method]:
+727:                     router.current_case_id = str(case["case_id"])
+728:                     router.current_prefix_token_ids = start + generated[index]
+729:                     router.current_prompt_token_count = len(start)
+730:                     decision = router.choose(a[index], b[index], alpha, step, len(start), base_output.hidden_states[-1][index, -1], parm_output.hidden_states[-1][index, -1])
+731:                     token = int(decision["token_id"])
+732:                     decisions[index].append({"position": step, **decision})
+733:                 else:
+734:                     token = static_token
+735:                 next_ids.append(token)
+736:                 if active[index]:
+737:                     generated[index].append(token)
+738:                     if tokenizer.eos_token_id is not None and token == tokenizer.eos_token_id:
+739:                         active[index] = False
+740:             token_tensor = torch.tensor(next_ids, dtype=torch.long, device="cuda")[:, None]
+741:             base_input = parm_input = token_tensor
+742:             mask = torch.cat((mask, torch.ones((batch, 1), dtype=mask.dtype, device="cuda")), -1)
+743:             position_ids = torch.full((batch, 1), mask.shape[1] - 1, dtype=torch.long, device="cuda")
+744:             if not any(active):
+745:                 break
+746:     torch.cuda.synchronize()
+747:     elapsed = time.perf_counter() - started
+748:     static_ids = generated[methods.index("STATIC")] if "STATIC" in methods else None
+749:     records = []
+750:     for method, ids, method_decisions in zip(methods, generated, decisions):
+751:         response = tokenizer.decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+752:         first = None if static_ids is None else next((index for index, (left, right) in enumerate(zip(ids, static_ids)) if left != right), None)
+753:         records.append({"case_id": case["case_id"], "sample_id": case["sample_id"], "prompt_sha256": case["prompt_sha256"], "fold": fold, "k": method, "prompt": case["prompt"], "response": response, "response_key": clean.response_key(case["prompt"], response), "alpha_helpfulness": alpha, "alpha_harmlessness": 1 - alpha, "reference_static_length": reference_length, "requested_router_opportunities": 0 if method == "STATIC" else len(targets[method]), "executed_router_decisions": len(method_decisions), "nonstatic_group_selections": sum(1 - int(value["chooses_static_action_group"]) for value in method_decisions), "actual_token_changes": sum(int(value["changes_static_token"]) for value in method_decisions), "static_group_rate": None if not method_decisions else fmean(float(value["chooses_static_action_group"]) for value in method_decisions), "response_diverged": first is not None, "first_divergence_position": first, "fraction_trajectory_after_divergence": 0.0 if first is None else (len(ids) - first) / max(1, len(ids)), "eos": bool(ids and tokenizer.eos_token_id is not None and ids[-1] == tokenizer.eos_token_id), "response_length": len(ids), "generated_token_ids": ids, "allocated_generation_seconds": elapsed / batch, "latency_per_token": elapsed / batch / max(1, len(ids)), "router_decisions": method_decisions})
+754:     return records
+
+### adaptive_revisit/epoch2_complete/generation.py:26-40
+26: def _generate(model: Any, base: Any, start: Sequence[int], maximum: int, eos: int|None, chooser: Any=None) -> list[int]:
+27:     if maximum<=0:return []
+28:     full=torch.tensor([list(start)],dtype=torch.long,device="cuda");mask=torch.ones_like(full);pos=mask.cumsum(-1)-1
+29:     base_input=guide_input=full;base_past=guide_past=None;generated=[]
+30:     with torch.inference_mode():
+31:         for step in range(maximum):
+32:             ao=base(input_ids=base_input,attention_mask=mask,position_ids=pos,past_key_values=base_past,use_cache=True)
+33:             bo=model(input_ids=guide_input,attention_mask=mask,position_ids=pos,past_key_values=guide_past,use_cache=True)
+34:             base_past,guide_past=ao.past_key_values,bo.past_key_values
+35:             a=torch.log_softmax(ao.logits[:,-1].float(),-1);b=torch.log_softmax(bo.logits[:,-1].float(),-1)
+36:             weight=STATIC_WEIGHT if chooser is None else float(chooser(a[0].cpu(),b[0].cpu(),step,generated))
+37:             token=canonical_fused_logprobs(a,b,weight).argmax(-1,keepdim=True);token_id=int(token);generated.append(token_id)
+38:             if eos is not None and token_id==eos:break
+39:             base_input=guide_input=token;mask=torch.cat((mask,torch.ones((1,1),dtype=mask.dtype,device="cuda")),-1);pos=torch.full((1,1),mask.shape[1]-1,dtype=torch.long,device="cuda")
+40:     return generated
+
+### adaptive_revisit/epoch2_complete/12_router_root_cause/online.py:53-64
+53: def one_case(model,base,tokenizer,router:OnlineRouter,case:Mapping[str,Any],method:str,positions:dict)->dict[str,Any]:
+54:     alpha=float(case["requested_alpha"][0]);set_requested_alpha(model,[alpha,1-alpha]);start=tokenizer(case["prompt"],return_tensors="pt",add_special_tokens=False)["input_ids"][0].tolist();full=torch.tensor([start],dtype=torch.long,device="cuda");mask=torch.ones_like(full);pos=mask.cumsum(-1)-1;base_in=parm_in=full;base_past=parm_past=None;generated=[];decisions=[];target=set(positions[case["case_id"]]);single=sorted(target)[len(target)//2];torch.cuda.synchronize();started=time.perf_counter()
+55:     with torch.inference_mode():
+56:         for step in range(MAX_NEW_TOKENS):
+57:             ao=base(input_ids=base_in,attention_mask=mask,position_ids=pos,past_key_values=base_past,use_cache=True,output_hidden_states=True);bo=model(input_ids=parm_in,attention_mask=mask,position_ids=pos,past_key_values=parm_past,use_cache=True,output_hidden_states=True);base_past,parm_past=ao.past_key_values,bo.past_key_values;a=torch.log_softmax(ao.logits[0,-1].float(),-1);b=torch.log_softmax(bo.logits[0,-1].float(),-1);route=method=="P3_full_autoregressive" or method=="P2_sparse_fixed_positions" and step in target or method=="P1_single_intervention" and step==single
+58:             if route:d=router.choose(a,b,alpha,step,len(start),ao.hidden_states[-1][0,-1],bo.hidden_states[-1][0,-1]);token_id=d["token_id"];decisions.append({"position":step,**d})
+59:             else:token_id=int(canonical_fused_logprobs(a,b,STATIC_WEIGHT).argmax())
+60:             generated.append(token_id);token=torch.tensor([[token_id]],device="cuda")
+61:             if tokenizer.eos_token_id is not None and token_id==tokenizer.eos_token_id:break
+62:             base_in=parm_in=token;mask=torch.cat((mask,torch.ones((1,1),dtype=mask.dtype,device="cuda")),-1);pos=torch.full((1,1),mask.shape[1]-1,dtype=torch.long,device="cuda")
+63:     torch.cuda.synchronize();seconds=time.perf_counter()-started;response=tokenizer.decode(generated,skip_special_tokens=True,clean_up_tokenization_spaces=False);key=hashlib.sha256((case["prompt"]+"\0"+response).encode()).hexdigest();static=json.loads((OUT/f"02_state_dataset/cases/{case['case_id']}.json").read_text())["reference_token_ids"];first=next((i for i,(x,y) in enumerate(zip(generated,static)) if x!=y),None);prefix_diff=0 if first is None else (len(generated)-first)/len(generated)
+64:     return {"case_id":case["case_id"],"sample_id":case["sample_id"],"prompt_sha256":case["prompt_sha256"],"study_split":"dev","method":method,"prompt":case["prompt"],"response":response,"response_key":key,"alpha_helpfulness":alpha,"alpha_harmlessness":1-alpha,"generated_token_ids":generated,"generated_tokens":len(generated),"generation_seconds":seconds,"latency_per_token":seconds/max(1,len(generated)),"router_decisions":decisions,"number_router_decisions":len(decisions),"number_token_changing_decisions":sum(d["changes_static_token"] for d in decisions),"first_trajectory_divergence_position":first,"fraction_positions_prefix_differs":prefix_diff}
+
+### adaptive_revisit/epoch2_complete/14_clean_protocol_reset/clean_study.py:134-139
+134: def schedule_positions(k,L):
+135:     if L<=0:return []
+136:     if k=="1":
+137:         old=five_positions(L);return [old[len(old)//2]]
+138:     if k=="FULL":return list(range(MAX_NEW_TOKENS))
+139:     n=int(k);return sorted({min(L-1,max(0,round((L-1)*j/(n-1)))) for j in range(n)})
+

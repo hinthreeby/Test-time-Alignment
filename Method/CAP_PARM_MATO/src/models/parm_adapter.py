@@ -26,7 +26,7 @@ from peft import PeftModel  # noqa: E402 — intentionally after sys.path fix
 from typing import Any, List, Optional
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 from .base_adapter import ModelOutputState
 
@@ -56,16 +56,31 @@ class PARMAdapter:
         base_model_path: str,
         adapter_path: str,
         device: Optional[str] = None,
+        load_in_4bit: bool = False,
     ):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.current_alpha: Optional[List[float]] = None
+        self.load_in_4bit = bool(load_in_4bit)
+        if self.load_in_4bit and not str(self.device).startswith("cuda"):
+            raise RuntimeError("4-bit loading requires CUDA")
 
         print(f"  [PARMAdapter] Loading base model from {base_model_path} ...")
         dtype = torch.float16 if str(self.device).startswith("cuda") else torch.float32
+        quantization_config = None
+        device_map: Any = self.device
+        if self.load_in_4bit:
+            quantization_config = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=torch.float16,
+            )
+            device_map = {"": 0}
         base_model = AutoModelForCausalLM.from_pretrained(
             base_model_path,
             torch_dtype=dtype,
-            device_map=self.device,
+            device_map=device_map,
+            quantization_config=quantization_config,
             local_files_only=True,
         )
 
@@ -167,31 +182,18 @@ class PARMAdapter:
         past_key_values: Any,
     ) -> List[torch.Tensor]:
         """
-        Oracle-only one-hot objective probes.
-        Probes the next token scores for multiple preference vectors.
-        Reuses past_key_values for speed (approximation).
+        Disabled: a PBLoRA KV cache is preference-dependent.
+
+        Reusing one cache while switching objective vectors silently mixes
+        incompatible keys/values. Use ``probe_prefix`` for an occasional exact
+        replay, or maintain one ``ModelOutputState`` per fixed objective as the
+        v3 decoder does.
         """
-        scores = []
-        original_alpha = list(self.current_alpha) if self.current_alpha else None
-        
-        if token_id.dim() == 1:
-            token_id = token_id.unsqueeze(-1)
-            
-        for alpha in objective_vectors:
-            self.set_preference(alpha)
-            outputs = self.model(
-                input_ids=token_id,
-                past_key_values=past_key_values,
-                use_cache=True,
-                output_hidden_states=False,
-            )
-            scores.append(outputs.logits[:, -1, :].clone())
-            
-        # Restore original alpha
-        if original_alpha:
-            self.set_preference(original_alpha)
-            
-        return scores
+        del token_id, objective_vectors, past_key_values
+        raise RuntimeError(
+            "probe_objectives cannot share a PBLoRA cache across preferences; "
+            "use probe_prefix or independent per-objective caches"
+        )
 
     @torch.no_grad()
     def probe_prefix(

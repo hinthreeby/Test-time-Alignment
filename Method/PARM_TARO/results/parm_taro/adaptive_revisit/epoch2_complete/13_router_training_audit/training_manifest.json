@@ -1,0 +1,72 @@
+{
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "architecture": "concat 128 action + 128 base + 64 PARM + 64 difference + 1 cosine = 385; Linear(385,128)+Tanh+Linear(128,1)",
+  "batch_size_states": 128,
+  "checkpoint_selection": "epochs selected by TRAIN-only 3-fold grouped CV",
+  "cv": {
+    "40": {
+      "mean_regret": 0.01845067742963632,
+      "selected_true_advantage": -0.00048307597140471135,
+      "selected_true_q": 0.6259217398415009,
+      "states": 500.0,
+      "token_group_accuracy": 0.8353333333333333
+    },
+    "80": {
+      "mean_regret": 0.020164606516559918,
+      "selected_true_advantage": -0.0021970050583283106,
+      "selected_true_q": 0.6242078107545773,
+      "states": 500.0,
+      "token_group_accuracy": 0.8253333333333334
+    }
+  },
+  "dev_offline": {
+    "mean_regret": 0.016132120430469514,
+    "selected_true_advantage": 0.005637351334095001,
+    "selected_true_q": 0.59322349858284,
+    "states": 500,
+    "token_group_accuracy": 0.828
+  },
+  "early_stopping": false,
+  "epochs": {
+    "candidates": [
+      40,
+      80
+    ],
+    "selected": 40,
+    "selection": "maximum mean selected_true_q across 3 TRAIN-only prompt folds; shorter epoch count breaks ties"
+  },
+  "estimated_optimizer_steps_final": 480,
+  "feature_family_selection": "F4 chosen as max (DEV selected_true_q, DEV token_group_accuracy) after training F1-F5 on TRAIN",
+  "feature_family_selection_uses_dev": true,
+  "final_dev_evaluation_reuses_same_dev": true,
+  "gradient_accumulation": 1,
+  "loss": {
+    "advantage_used_as_training_target": false,
+    "pairwise": "mean softplus(-(pred_i-pred_j)*sign(Q_i-Q_j)) over representative pairs with abs(Q_i-Q_j)>1e-6",
+    "pairwise_weight": 0.05,
+    "regression": "MSE of predicted absolute Q_one_step (not advantage) on one representative per action group",
+    "regression_weight": 1.0,
+    "total": "MSE_group_representatives + 0.05 * pairwise_softplus"
+  },
+  "model": "Group-Q F4 action-conditioned Q regressor",
+  "optimizer": {
+    "betas_default": [
+      0.9,
+      0.999
+    ],
+    "eps_default": 1e-08,
+    "learning_rate": 0.001,
+    "name": "torch.optim.AdamW",
+    "scheduler": null,
+    "weight_decay": 0.0001
+  },
+  "parameter_count": 1217409,
+  "sealed_holdout_used_for_fit_or_model_selection": false,
+  "seed": 42,
+  "training_examples": {
+    "candidate_weights_per_state": 11,
+    "effective_group_representatives": "one per unique next-token group",
+    "states": 1500,
+    "unique_prompts": 60
+  }
+}

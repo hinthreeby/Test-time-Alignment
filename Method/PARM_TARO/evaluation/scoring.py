@@ -10,7 +10,17 @@ from typing import Any, Mapping, Sequence
 import torch
 
 from PARM_TARO.evaluation.config import ParmTaroEvaluationConfig
-from PARM_TARO.training.runtime import project_path
+
+
+# Keep the official scorer independent from the deleted Stage-9 training
+# package.  This file lives at Method/PARM_TARO/evaluation/scoring.py.
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+def project_path(value: str | Path) -> Path:
+    """Resolve a configured path relative to the repository root."""
+    path = Path(value)
+    return path.resolve() if path.is_absolute() else (PROJECT_ROOT / path).resolve()
 
 
 PROMPT_TEMPLATE = "BEGINNING OF CONVERSATION: USER: {prompt} ASSISTANT:{response}"

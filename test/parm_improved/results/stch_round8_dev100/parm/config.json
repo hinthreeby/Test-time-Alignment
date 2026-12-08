@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "locked_before_dev100_full_grid_evaluation",
+  "candidate": "STCH-PARM single checkpoint, complete five-alpha grid on dev100",
+  "split": "test/parm_improved/dev_sets/seed_20261004/dev100.json",
+  "fixed_prompt_file": true,
+  "prompt_count": 100,
+  "selection_seed": 20261004,
+  "training_seeds": [42],
+  "alpha_helpfulness": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 20261004,
+  "decision_mode": "point_with_ci_diagnostic",
+  "minimum_delta_hv": 0.001,
+  "minimum_delta_mip": 0.0005,
+  "threshold_comparator": "strictly_greater_than",
+  "required_evaluators": ["A", "B"]
+}

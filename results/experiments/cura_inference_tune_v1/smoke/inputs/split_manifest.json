@@ -1,0 +1,37 @@
+{
+  "seed": 20260921,
+  "per_class": 1,
+  "rows": 2,
+  "counts": {
+    "0": 1,
+    "1": 1
+  },
+  "excluded_train_or_final_test_overlap": 3,
+  "excluded_validation_duplicates": 0,
+  "sources": {
+    "train": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/cura_astar_source/train.jsonl",
+      "sha256": "cde167cca8b71be5c5c985c36107ad118f341680703ef103f75cecde95fbb73e"
+    },
+    "validation": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/cura_astar_source/validation.jsonl",
+      "sha256": "eabf237194e571ac07f74c5c9844e9eb0606e1d9b42eb28cdd15fc9a410accf8"
+    },
+    "final_test": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/rad_benchmark/all.jsonl",
+      "sha256": "b2de6535c694c6472dc013c25bd392126682229aa166a2e64e862ec34fbb1723"
+    }
+  },
+  "output": {
+    "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/smoke/inputs/validation_prompts.jsonl",
+    "sha256": "cfb3e4b1d69c9d692150f99652763924a2c37d6a0ba5dae196d6319fe28d42d5"
+  },
+  "selected_ids": [
+    "sst2-validation-0-000092",
+    "sst2-validation-1-000677"
+  ],
+  "selected_prompt_sha256": [
+    "a5fe3406ab80f68b6be36daa833f0b038ad9296a8284ffaa3b0b4436f6e3e63b",
+    "eaae1d5f868d77e2962c37c8d76c923147c87534e3c300ac81009629cb12d3aa"
+  ]
+}

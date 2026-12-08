@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.log
+
+# Local model artifacts and generated experiment outputs.
+outputs/
+results/
+confirmation/checkpoints/
+confirmation/results/
+confirmation/results_pilot20/
+
+# Runtime caches.
+**/adapter_cache/
+**/runtime_cache/

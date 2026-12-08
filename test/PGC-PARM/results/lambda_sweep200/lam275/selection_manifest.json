@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/test_prompt_only.json",
+  "source_sha256": "1ab1b59e3127d0077ed6908e538072bdfe541266affae51267d90d2ec8255472",
+  "population_records": 1500,
+  "population_unique_prompts": 883,
+  "selected": 200,
+  "seed": 42,
+  "selection": "deduplicate in source order, then random.Random(seed).sample",
+  "output": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/results/lambda_sweep200/lam275/generation_input.json",
+  "output_sha256": "20624f1b1c6a54bbcbf8a0eb39a0f653eb06d6b9d0eeceee79f72467a62a9ff3"
+}

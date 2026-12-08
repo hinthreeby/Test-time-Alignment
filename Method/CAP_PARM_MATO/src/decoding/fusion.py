@@ -1,6 +1,6 @@
 import torch
 import torch.nn.functional as F
-from typing import Union
+from typing import Sequence, Union
 
 def fuse_scores(
     base_scores: torch.Tensor,
@@ -49,3 +49,41 @@ def fuse_scores(
         
     else:
         raise ValueError(f"Unknown fusion mode: {mode}")
+
+
+def selected_token_objective_rewards(
+    base_scores: torch.Tensor,
+    objective_scores: Sequence[torch.Tensor],
+    token_id: torch.Tensor,
+    clip: float | None = None,
+) -> torch.Tensor:
+    """Score the token that was actually selected under every objective.
+
+    The returned tensor has shape ``(batch, K)`` and implements the MATO-style
+    token reward ``log p_k(y_t | prefix) - log p_base(y_t | prefix)``.  Calling
+    this function *after* token selection is important: scoring the base
+    model's counterfactual greedy token produces rewards for a different
+    trajectory whenever guided decoding changes the next token.
+    """
+    if not objective_scores:
+        raise ValueError("objective_scores must contain at least one objective")
+    if token_id.dim() == 1:
+        token_id = token_id.unsqueeze(-1)
+    if token_id.dim() != 2 or token_id.shape[1] != 1:
+        raise ValueError("token_id must have shape (batch,) or (batch, 1)")
+    if token_id.shape[0] != base_scores.shape[0]:
+        raise ValueError("token_id and scores must have the same batch size")
+
+    base_lp = F.log_softmax(base_scores.float(), dim=-1).gather(-1, token_id).squeeze(-1)
+    rewards = []
+    for scores in objective_scores:
+        if scores.shape != base_scores.shape:
+            raise ValueError("all objective scores must match base_scores")
+        objective_lp = F.log_softmax(scores.float(), dim=-1).gather(-1, token_id).squeeze(-1)
+        rewards.append(objective_lp - base_lp)
+    result = torch.stack(rewards, dim=-1)
+    if clip is not None:
+        if clip <= 0:
+            raise ValueError("clip must be positive")
+        result = result.clamp(min=-clip, max=clip)
+    return result

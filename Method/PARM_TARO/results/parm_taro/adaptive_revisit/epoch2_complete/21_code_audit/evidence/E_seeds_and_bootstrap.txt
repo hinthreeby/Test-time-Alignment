@@ -1,0 +1,103 @@
+### adaptive_revisit/epoch2_complete/14_clean_protocol_reset/clean_study.py:213-219
+213: def bootstrap(rows,k,reps=5000):
+214:     s=[r for r in rows if r["k"]=="STATIC"];a=[r for r in rows if r["k"]==k];sb=defaultdict(list);ab=defaultdict(list)
+215:     for r in s:sb[r["prompt_sha256"]].append(r)
+216:     for r in a:ab[r["prompt_sha256"]].append(r)
+217:     prompts=sorted(sb);rng=np.random.default_rng(SEED);dm=[];dh=[]
+218:     for _ in range(reps):
+219:         sample=rng.choice(prompts,len(prompts),replace=True);ss=[r for p in sample for r in sb[str(p)]];aa=[r for p in sample for r in ab[str(p)]];dm.append(metrics(aa)["mip"]-metrics(ss)["mip"]);dh.append(metrics(aa)["hv"]-metrics(ss)["hv"])
+
+### adaptive_revisit/epoch2_complete/19_guidance_decision_diagnostic/study.py:500-527
+500: def paired_bootstrap(rows: list[dict[str, Any]], replicates: int, seed: int = 19042) -> list[dict[str, Any]]:
+501:     if replicates < 5000:
+502:         raise ValueError("at least 5000 prompt bootstrap replicates required")
+503:     grouped = defaultdict(list)
+504:     for row in rows:
+505:         grouped[(int(row["seed"]), row["prompt_sha256"], row["method"])].append(row)
+506:     prompts = sorted({row["prompt_sha256"] for row in rows})
+507:     for training_seed in SEEDS:
+508:         for prompt in prompts:
+509:             for method in ("STATIC_PARM", "F4_K16", "F4_FULL"):
+510:                 if len(grouped[(training_seed, prompt, method)]) != len(p18.ALPHAS):
+511:                     raise RuntimeError("paired bootstrap needs every preference for each prompt/method/seed")
+512:     rng = np.random.default_rng(seed)
+513:     results = defaultdict(list)
+514:     for _ in range(replicates):
+515:         sample = rng.choice(prompts, len(prompts), replace=True)
+516:         for training_seed in SEEDS:
+517:             metrics = {method: _metric([row for prompt in sample for row in grouped[(training_seed, str(prompt), method)]])
+518:                        for method in ("STATIC_PARM", "F4_K16", "F4_FULL")}
+519:             for comparison in ("F4_K16", "F4_FULL", "SELECTIVE_Q_GATE", "SELECTIVE_Q_GATE_MINUS_F4_FULL"):
+520:                 effective = "F4_FULL" if comparison.startswith("SELECTIVE_Q_GATE") else comparison
+521:                 comparator = "F4_FULL" if comparison == "SELECTIVE_Q_GATE_MINUS_F4_FULL" else "STATIC_PARM"
+522:                 for name in ("mip", "hv"):
+523:                     results[(training_seed, comparison, name)].append(metrics[effective][name]-metrics[comparator][name])
+524:     return [{"seed": training_seed, "comparison": comparison, "metric": name,
+525:              "delta_ci95_low": float(np.quantile(values, .025)), "delta_ci95_high": float(np.quantile(values, .975)),
+526:              "replicates": replicates, "bootstrap_unit": "unique prompt"}
+527:             for (training_seed, comparison, name), values in sorted(results.items())]
+
+### adaptive_revisit/epoch2_complete/18_parm_k_confirmation/study.py:1075-1119
+1075: def paired_bootstrap(rows: Sequence[Mapping[str, Any]], replicates: int, seed: int = BOOTSTRAP_SEED) -> list[dict[str, Any]]:
+1076:     if replicates < 5000:
+1077:         raise ValueError("paired bootstrap requires at least 5000 replicates")
+1078:     static = [row for row in rows if row["k"] == STATIC]
+1079:     adaptive = [row for row in rows if row["k"] != STATIC]
+1080:     prompts = sorted({row["prompt_sha256"] for row in static})
+1081:     static_by_prompt = defaultdict(list)
+1082:     adaptive_by_seed_prompt = defaultdict(list)
+1083:     for row in static:
+1084:         static_by_prompt[row["prompt_sha256"]].append(row)
+1085:     for row in adaptive:
+1086:         adaptive_by_seed_prompt[(int(row["seed"]), row["prompt_sha256"])].append(row)
+1087:     if any(len(static_by_prompt[prompt]) != len(ALPHAS) for prompt in prompts):
+1088:         raise RuntimeError("bootstrap requires all preferences grouped under every prompt")
+1089:     observed: dict[int, dict[str, dict[str, float]]] = {}
+1090:     for training_seed in SEEDS:
+1091:         cells = {}
+1092:         seed_rows = [row for row in adaptive if int(row["seed"]) == training_seed]
+1093:         for architecture in ARCHITECTURES:
+1094:             for k in K_VALUES:
+1095:                 cells[(architecture, k)] = metrics([row for row in seed_rows if row["architecture"] == architecture and row["k"] == k])
+1096:         observed[training_seed] = {name: interaction_effect(cells, name) for name in ("mip", "hv")}
+1097:     samples: dict[tuple[str, str, str], list[float]] = defaultdict(list)
+1098:     rng = np.random.default_rng(seed)
+1099:     for _ in range(replicates):
+1100:         sampled_prompts = rng.choice(prompts, len(prompts), replace=True)
+1101:         seed_effects = {}
+1102:         for training_seed in SEEDS:
+1103:             sampled_rows = [row for prompt in sampled_prompts for row in adaptive_by_seed_prompt[(training_seed, str(prompt))]]
+1104:             cells = {(architecture, k): metrics([row for row in sampled_rows if row["architecture"] == architecture and row["k"] == k]) for architecture in ARCHITECTURES for k in K_VALUES}
+1105:             seed_effects[training_seed] = {name: interaction_effect(cells, name) for name in ("mip", "hv")}
+1106:             for metric_name in ("mip", "hv"):
+1107:                 for effect in ("d16", "dfull", "interaction"):
+1108:                     samples[(str(training_seed), metric_name, effect)].append(seed_effects[training_seed][metric_name][effect])
+1109:         for metric_name in ("mip", "hv"):
+1110:             for effect in ("d16", "dfull", "interaction"):
+1111:                 samples[("MEAN", metric_name, effect)].append(fmean(seed_effects[s][metric_name][effect] for s in SEEDS))
+1112:     output = []
+1113:     for scope in (*map(str, SEEDS), "MEAN"):
+1114:         for metric_name in ("mip", "hv"):
+1115:             for effect in ("d16", "dfull", "interaction"):
+1116:                 values = np.asarray(samples[(scope, metric_name, effect)], float)
+1117:                 estimate = fmean(observed[s][metric_name][effect] for s in SEEDS) if scope == "MEAN" else observed[int(scope)][metric_name][effect]
+1118:                 output.append({"seed_scope": scope, "metric": metric_name.upper(), "effect": effect.upper(), "estimate": estimate, "ci95_low": float(np.quantile(values, 0.025)), "ci95_high": float(np.quantile(values, 0.975)), "replicates": replicates, "bootstrap_unit": "unique prompt; all preferences and four architecture×k cells paired"})
+1119:     return output
+
+### adaptive_revisit/epoch2_complete/17_component_k_interaction/study.py:387-397
+387: def train_model(ds: Any, ids: Sequence[str], epochs: int, variant: str, seed: int):
+388:     random.seed(seed)
+389:     np.random.seed(seed)
+390:     torch.manual_seed(seed)
+391:     data, norm = tensors(ds, ids)
+392:     mask = representative_mask(ds, ids)
+393:     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+394:     model = ComponentQNet(data[0].shape[-1], variant).to(device)
+395:     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
+396:     rng = np.random.default_rng(seed)
+397:     for _ in range(epochs):
+
+### adaptive_revisit/epoch2_complete/12_router_root_cause/study.py:154-155
+154: def train_group_model(ds:Dataset,ids:Sequence[str],epochs:int,family:str)->tuple[QNet,dict]:
+155:     random.seed(SEED);np.random.seed(SEED);torch.manual_seed(SEED);device=torch.device("cuda" if torch.cuda.is_available() else "cpu");data,norm=tensors(ds,ids,family);mask=representative_mask(ds,ids);model=QNet(data[0].shape[-1],family).to(device);opt=torch.optim.AdamW(model.parameters(),lr=1e-3,weight_decay=1e-4);rng=np.random.default_rng(SEED)
+

@@ -46,10 +46,11 @@ def _project_to_kl_ball(
     max_iter: int = 50,
 ) -> torch.Tensor:
     """
-    Project alpha onto the intersection of:
+    Contract alpha toward center until it lies in:
       - K-simplex
       - KL(alpha || center) <= radius
-    via binary search on the KL constraint.
+    via binary search on the interpolation coefficient.  This is a stable
+    trust-region contraction, not the information projection onto the ball.
     """
     if _kl_div(alpha, center, eps) <= radius:
         return alpha
@@ -76,7 +77,8 @@ def _project_to_kl_ball(
             lo = mid
 
     blended = (1 - hi) * alpha + hi * center
-    return (blended / blended.sum()).clamp(min=eps)
+    blended = (blended / blended.sum()).clamp(min=eps)
+    return blended / blended.sum()
 
 
 def normalize_rewards(
@@ -161,7 +163,13 @@ class DynamicPreferenceController:
         R_norm = normalize_rewards(R, mean_t, var_t, self.eps)
 
         # Entropic mirror descent: alpha_candidate_k ∝ alpha_user_k * exp(-R_k / tau)
-        log_alpha_user = (alpha_u + self.eps).log()
+        # Equation (9) preserves the support of the user's prior: an objective
+        # assigned exactly zero weight must not be reintroduced by epsilon.
+        log_alpha_user = torch.where(
+            alpha_u > 0,
+            alpha_u.log(),
+            torch.full_like(alpha_u, -torch.inf),
+        )
         logits = log_alpha_user - R_norm / self.temperature
         alpha_candidate = F.softmax(logits.float(), dim=-1).double()
 
@@ -172,7 +180,7 @@ class DynamicPreferenceController:
             eff_smoothing = self.smoothing * max(0.0, 1.0 - float(uncertainty))
 
         alpha_smoothed = (1.0 - eff_smoothing) * alpha_prev + eff_smoothing * alpha_candidate
-        alpha_smoothed = (alpha_smoothed / alpha_smoothed.sum()).clamp(min=self.eps)
+        alpha_smoothed = alpha_smoothed / alpha_smoothed.sum()
 
         # Trust-region projection
         alpha_clipped = _project_to_kl_ball(alpha_smoothed, alpha_u, self.kl_budget, self.eps)

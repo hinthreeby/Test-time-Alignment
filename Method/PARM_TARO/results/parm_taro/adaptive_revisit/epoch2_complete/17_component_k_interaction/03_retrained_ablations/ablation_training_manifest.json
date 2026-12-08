@@ -1,0 +1,68 @@
+{
+  "additional_seed_variants": [
+    "R0_FULL_F4",
+    "R1_NO_BASE",
+    "R4_NO_COSINE",
+    "R6_ACTION_ONLY"
+  ],
+  "batch_size": 128,
+  "epoch_candidates": [
+    40,
+    80
+  ],
+  "final_holdout_untouched": true,
+  "fold_grouping": "unique prompt",
+  "learning_rate": 0.001,
+  "loss": "MSE(Q_one_step) + 0.05 * pairwise_softplus on action-group representatives",
+  "mode": "full",
+  "normalization": "outer-fold TRAIN only",
+  "optimizer": "AdamW",
+  "scheduler": null,
+  "seed_42_variants": [
+    "R0_FULL_F4",
+    "R1_NO_BASE",
+    "R2_NO_PARM",
+    "R3_NO_DIFF",
+    "R4_NO_COSINE",
+    "R5_NO_DIFF_COSINE",
+    "R6_ACTION_ONLY",
+    "R7_ACTION_PLUS_DIFF",
+    "R8_ACTION_PLUS_BASE_PARM"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_epochs": {
+    "R0_FULL_F4/fold0": 40,
+    "R0_FULL_F4/fold1": 80,
+    "R0_FULL_F4/fold2": 40,
+    "R1_NO_BASE/fold0": 40,
+    "R1_NO_BASE/fold1": 80,
+    "R1_NO_BASE/fold2": 40,
+    "R2_NO_PARM/fold0": 80,
+    "R2_NO_PARM/fold1": 80,
+    "R2_NO_PARM/fold2": 40,
+    "R3_NO_DIFF/fold0": 80,
+    "R3_NO_DIFF/fold1": 40,
+    "R3_NO_DIFF/fold2": 80,
+    "R4_NO_COSINE/fold0": 40,
+    "R4_NO_COSINE/fold1": 40,
+    "R4_NO_COSINE/fold2": 80,
+    "R5_NO_DIFF_COSINE/fold0": 80,
+    "R5_NO_DIFF_COSINE/fold1": 40,
+    "R5_NO_DIFF_COSINE/fold2": 40,
+    "R6_ACTION_ONLY/fold0": 80,
+    "R6_ACTION_ONLY/fold1": 80,
+    "R6_ACTION_ONLY/fold2": 40,
+    "R7_ACTION_PLUS_DIFF/fold0": 40,
+    "R7_ACTION_PLUS_DIFF/fold1": 80,
+    "R7_ACTION_PLUS_DIFF/fold2": 80,
+    "R8_ACTION_PLUS_BASE_PARM/fold0": 80,
+    "R8_ACTION_PLUS_BASE_PARM/fold1": 40,
+    "R8_ACTION_PLUS_BASE_PARM/fold2": 40
+  },
+  "status": "COMPLETE",
+  "weight_decay": 0.0001
+}
