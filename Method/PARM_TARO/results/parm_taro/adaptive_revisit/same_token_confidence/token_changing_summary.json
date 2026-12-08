@@ -1,0 +1,303 @@
+{
+  "count": 64,
+  "endpoint_proxy_note": "Because w=0 and w=1 are candidate-grid endpoints, their absolute difference is an exact lower bound on each across-grid range; it is not the exact full-grid range.",
+  "exact_per_weight_distribution_metrics": {
+    "reason": "generation_state stores endpoint summary features and chosen tokens only; full base/guide vocabulary log-probabilities were not serialized, and the recorded Epoch-1 adapter is absent, so exact per-weight p1/p2/margin/entropy/KL/JS/shared-token-logprob/ranks cannot be recomputed",
+    "status": "NOT_IDENTIFIABLE"
+  },
+  "fraction": 0.256,
+  "group_comparison": {
+    "candidate_rank_disagreement": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": 0.10697788538371203,
+        "prompt_cluster_bootstrap_ci95": [
+          0.07709645358696411,
+          0.13575044454441274
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 0.38461539149284363,
+        "mean": 0.16769449386785748,
+        "median": 0.1526806503534317,
+        "min": 0.02222222276031971,
+        "q25": 0.1090909093618393,
+        "q75": 0.19999998807907104
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 0.38461539149284363,
+        "mean": 0.2746723792515695,
+        "median": 0.2967033088207245,
+        "min": 0.1090909093618393,
+        "q25": 0.19807692617177963,
+        "q75": 0.35164836049079895
+      }
+    },
+    "endpoint_confidence_delta": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": 0.13483801796614264,
+        "prompt_cluster_bootstrap_ci95": [
+          0.08554774969485486,
+          0.182673095879092
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 0.25636622309684753,
+        "mean": 0.05285368855762225,
+        "median": 0.04042728245258331,
+        "min": 1.2040138244628906e-05,
+        "q25": 0.013104770332574844,
+        "q75": 0.07418512552976608
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 0.4289942793548107,
+        "mean": 0.18769170652376488,
+        "median": 0.18335135281085968,
+        "min": 0.0026240944862365723,
+        "q25": 0.04266969487071037,
+        "q75": 0.2969423979520798
+      }
+    },
+    "js_divergence": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": 0.14412509922367683,
+        "prompt_cluster_bootstrap_ci95": [
+          0.10485444161336321,
+          0.1822387349398539
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 0.17103137075901031,
+        "mean": 0.01855218312011637,
+        "median": 0.011826216708868742,
+        "min": 3.649807922556647e-06,
+        "q25": 0.0042290062410756946,
+        "q75": 0.025137403514236212
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 0.3357471823692322,
+        "mean": 0.1626772823437932,
+        "median": 0.18429702520370483,
+        "min": 0.005474936682730913,
+        "q25": 0.04780110716819763,
+        "q75": 0.23715637251734734
+      }
+    },
+    "parm_entropy": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": 2.1809122015094484,
+        "prompt_cluster_bootstrap_ci95": [
+          1.6342206774800274,
+          2.649568587796512
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 4.330503463745117,
+        "mean": 1.7980478562110933,
+        "median": 1.6133753061294556,
+        "min": 0.00017365883104503155,
+        "q25": 0.6551325470209122,
+        "q75": 3.1046998500823975
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 5.437716484069824,
+        "mean": 3.978960057720542,
+        "median": 4.42641544342041,
+        "min": 1.1177237033843994,
+        "q25": 3.0667978525161743,
+        "q75": 4.756781697273254
+      }
+    },
+    "parm_top1_probability": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": -0.38218125028683436,
+        "prompt_cluster_bootstrap_ci95": [
+          -0.44762163715825254,
+          -0.3149902469618704
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 0.9999877214431763,
+        "mean": 0.6033641401157585,
+        "median": 0.5982584655284882,
+        "min": 0.07819868624210358,
+        "q25": 0.33229992538690567,
+        "q75": 0.8895116895437241
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 0.518815279006958,
+        "mean": 0.2211828898289241,
+        "median": 0.21025598049163818,
+        "min": 0.045111287385225296,
+        "q25": 0.13287687674164772,
+        "q75": 0.26767827570438385
+      }
+    },
+    "parm_top1_top2_margin": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": -0.401977827142854,
+        "prompt_cluster_bootstrap_ci95": [
+          -0.4582743809021125,
+          -0.3483515807038863
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 0.9999804496765137,
+        "mean": 0.5054348294613182,
+        "median": 0.42996586859226227,
+        "min": 0.0028721988201141357,
+        "q25": 0.17033406347036362,
+        "q75": 0.8479834198951721
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 0.32494816184043884,
+        "mean": 0.10345700231846422,
+        "median": 0.10017623752355576,
+        "min": 0.0,
+        "q25": 0.023517731577157974,
+        "q75": 0.1593250073492527
+      }
+    },
+    "symmetric_kl": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": 1.5575295136506064,
+        "prompt_cluster_bootstrap_ci95": [
+          1.0361068681231929,
+          2.0175787523192974
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 1.6322903633117676,
+        "mean": 0.11544344145009765,
+        "median": 0.05573659390211105,
+        "min": 2.378407953074202e-05,
+        "q25": 0.022603669203817844,
+        "q75": 0.11321114748716354
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 3.9516119956970215,
+        "mean": 1.672972955100704,
+        "median": 2.139727473258972,
+        "min": 0.022288382053375244,
+        "q25": 0.20521622151136398,
+        "q75": 2.7647087574005127
+      }
+    },
+    "top1_disagreement": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": 1.0,
+        "prompt_cluster_bootstrap_ci95": [
+          1.0,
+          1.0
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "q25": 0.0,
+        "q75": 0.0
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "q75": 1.0
+      }
+    },
+    "topk_overlap": {
+      "difference": {
+        "bootstrap_samples": 5000,
+        "contrast": "TOKEN_CHANGING minus SAME_TOKEN",
+        "observed": -0.11661626344086018,
+        "prompt_cluster_bootstrap_ci95": [
+          -0.15692486702127664,
+          -0.0620782675320322
+        ],
+        "unique_prompts": 10
+      },
+      "same_token": {
+        "count": 186,
+        "max": 1.0,
+        "mean": 0.8150537634408602,
+        "median": 0.8,
+        "min": 0.4,
+        "q25": 0.8,
+        "q75": 0.9
+      },
+      "token_changing": {
+        "count": 64,
+        "max": 1.0,
+        "mean": 0.6984375,
+        "median": 0.7,
+        "min": 0.5,
+        "q25": 0.6,
+        "q75": 0.8
+      }
+    }
+  },
+  "sequence_utility": {
+    "fixed_mip": {
+      "count": 64,
+      "max": 0.9285869992808837,
+      "mean": 0.60178208149443,
+      "median": 0.5928318310764848,
+      "min": 0.08343752583932387,
+      "q25": 0.5584427976177228,
+      "q75": 0.6753232833856043
+    },
+    "one_step_oracle_gain": {
+      "count": 64,
+      "max": 0.7686024339703483,
+      "mean": 0.05611560482791837,
+      "median": 0.0074159113008809285,
+      "min": 0.0,
+      "q25": 0.0,
+      "q75": 0.042915489059891676
+    },
+    "utility_actionable_count": 36
+  },
+  "state_class": "TOKEN_CHANGING"
+}

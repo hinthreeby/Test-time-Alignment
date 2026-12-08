@@ -1,0 +1,67 @@
+{
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "base_fingerprint_after": "73cc0aab80516f74f848ac7ee5f4468d9e0aa64df03bac631b8f98700605d31a",
+  "base_fingerprint_before": "73cc0aab80516f74f848ac7ee5f4468d9e0aa64df03bac631b8f98700605d31a",
+  "checkpoint_steps": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240,
+    280,
+    320,
+    360,
+    400,
+    440,
+    480
+  ],
+  "checks": {
+    "base_unchanged": true,
+    "epoch1_snapshot": true,
+    "epochs": true,
+    "final_checkpoint": true,
+    "finite": true,
+    "global_step": true,
+    "required_resume_steps": true,
+    "tensor_count": true
+  },
+  "dataset_provenance": {
+    "byte_equality_to_lost_artifact_is_not_a_success_criterion": true,
+    "created_utc": "2026-09-28T11:08:29.014501+00:00",
+    "dataset_manifest_sha256": "dff8b3ff4762d1c864763e365188df4efb8a52adb02309cf2d5712deb423e564",
+    "declared_optimizer_type": "paged_adamw_32bit",
+    "effective_historical_optimizer": "adamw_torch",
+    "git_commit": "9f8107893391cdcae1704c1588041fb0809259cd",
+    "label": "FRESH_2EPOCH_REPRODUCTION",
+    "lost_historical_epoch2_sha256": "73c91f162a970cc41c3b0b8ef83ede36ebd6fcda100a6712320482b4b657100b",
+    "reproduction_optimizer": "adamw_torch",
+    "train_sha256": "9a1ca7c8dc559cb6a78d4dc773c40eee085b61588f6edc8f0f87a1f9f9875285",
+    "validation_sha256": "cdbb914443591817d056e76ecd3cc59e28c7e95de526c5c0397c35763d2fc9ba"
+  },
+  "epoch": 1.9948051948051948,
+  "epoch1_adapter_sha256": "494a0a888bfec8b215d5b4e0c2f869d012670e4b15cb1d26f3ea41b1be8c2989",
+  "epoch_accounting": {
+    "absolute_difference": 0.0,
+    "consumed_micro_batches": 3840,
+    "derived_expected_trainer_epoch": 1.9948051948051948,
+    "filtered_training_examples": 7698,
+    "gradient_accumulation_steps": 8,
+    "micro_batch": 4,
+    "micro_batches_per_dataset_epoch": 1925,
+    "reported_trainer_epoch": 1.9948051948051948
+  },
+  "global_step": 480,
+  "intended_epoch_label": "2-epoch / 480-step reproduction",
+  "label": "FRESH_2EPOCH_REPRODUCTION",
+  "latest_checkpoint_hashes": {
+    "adapter_config.json": "9a27cbc4fcde02dd3eece2bbfb8d49570abb7871302286d4d18153a546abee7b",
+    "adapter_model.safetensors": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+    "optimizer.pt": "3eb6916c96b8219c1ad53e3bb130b4b7f4723129db559d34cd11f8ed31380ac1",
+    "rng_state.pth": "bed5b813b86e65526e55914ffb0bfb01d31af15d9ca6d389b88a692dfe49b442",
+    "scaler.pt": null,
+    "scheduler.pt": "8962f6edde01b22805d1861d88961cfa6d2ea45f3e95f05d24757a707579af87",
+    "trainer_state.json": "128396ceb1d8bf59a49a423adcfefa24d69561baf8100f35d453e026ffc3e9fb"
+  },
+  "status": "PASS"
+}

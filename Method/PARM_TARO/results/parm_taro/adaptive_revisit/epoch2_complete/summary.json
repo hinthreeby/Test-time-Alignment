@@ -1,0 +1,15 @@
+{
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "audit_status": "PASS",
+  "commands": {
+    "full_resume": "CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=/home/jupyter-iec2024se10/Test-time-Alignment/Method/Router_Apdative:/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO:/home/jupyter-iec2024se10/Test-time-Alignment /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10 PARM_TARO/adaptive_revisit/epoch2_complete/run_study.py --phase all --resume --min-free-mib 15000",
+    "pilot": "CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=/home/jupyter-iec2024se10/Test-time-Alignment/Method/Router_Apdative:/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO:/home/jupyter-iec2024se10/Test-time-Alignment /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10 PARM_TARO/adaptive_revisit/epoch2_complete/run_study.py --phase pilot --num-prompts 25 --resume --min-free-mib 15000",
+    "watcher": "MIN_FREE_MIB=15000 CHECK_INTERVAL=15 /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10 PARM_TARO/adaptive_revisit/epoch2_complete/watch_and_run.py"
+  },
+  "full_study_compute_estimate": "24-72 GPU-hours including full data, feature/router comparisons, up to two policy-improvement rounds, and one sealed holdout opening",
+  "long_gpu_run_started": false,
+  "pilot_compute_estimate": "2-6 GPU-hours; depends primarily on unique next-token continuations and Beaver scoring cache hits",
+  "report_path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/report.md",
+  "static_parity_status": "PASS",
+  "status": "READY"
+}

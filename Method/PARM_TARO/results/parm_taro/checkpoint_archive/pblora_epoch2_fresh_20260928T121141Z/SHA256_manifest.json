@@ -1,0 +1,90 @@
+{
+  "audit.json": {
+    "bytes": 2676,
+    "sha256": "d5e465b7cde3ada58262a156fa37ccc0658d262ff965a2a6ff2a3ea5c1bdd1af"
+  },
+  "environment.json": {
+    "bytes": 598,
+    "sha256": "fd2eee51c0063b8906b3c188a62e8faf5640570355d0b20f286f09e7353c469b"
+  },
+  "epoch1_snapshot/README.md": {
+    "bytes": 5136,
+    "sha256": "fb7a19c3aadf9bff2d7d9371140ca7ce3bf658b9a899a1e51ffc56bb791e247d"
+  },
+  "epoch1_snapshot/adapter_config.json": {
+    "bytes": 525,
+    "sha256": "9a27cbc4fcde02dd3eece2bbfb8d49570abb7871302286d4d18153a546abee7b"
+  },
+  "epoch1_snapshot/adapter_model.safetensors": {
+    "bytes": 25233088,
+    "sha256": "494a0a888bfec8b215d5b4e0c2f869d012670e4b15cb1d26f3ea41b1be8c2989"
+  },
+  "epoch1_snapshot/optimizer.pt": {
+    "bytes": 50690467,
+    "sha256": "28fcf14b911ef594f5e274e7e16c478337d68d5b9600da1df2373fdd15af19fb"
+  },
+  "epoch1_snapshot/rng_state.pth": {
+    "bytes": 14709,
+    "sha256": "3bee273c2962dd9cea462c815613e7728f776db3ca228b25d13f27431982235a"
+  },
+  "epoch1_snapshot/scheduler.pt": {
+    "bytes": 1465,
+    "sha256": "a2f2b7ace782c1307ba3c19d452509cc467be7315ca84db082cbcac40208cb83"
+  },
+  "epoch1_snapshot/snapshot_metadata.json": {
+    "bytes": 1121,
+    "sha256": "a6cc02be9567eda50467beca1266e4859f56b83a078cfbb247b900bbc726de87"
+  },
+  "epoch1_snapshot/special_tokens_map.json": {
+    "bytes": 434,
+    "sha256": "c0eee4a8222aa2865e6af57a7cbb5a4b433222d1009fd89c3d583f714267c298"
+  },
+  "epoch1_snapshot/tokenizer.json": {
+    "bytes": 1842764,
+    "sha256": "f7b50bcf6d6672eade5e43514d48e9c1e4e63a56aef7b14acdaca94ce93436f7"
+  },
+  "epoch1_snapshot/tokenizer.model": {
+    "bytes": 499723,
+    "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+  },
+  "epoch1_snapshot/tokenizer_config.json": {
+    "bytes": 1272,
+    "sha256": "aa0aec662c695e07e1692e6d0d3fa4064414b37652cb4b306e8f7f4108d7941f"
+  },
+  "epoch1_snapshot/trainer_state.json": {
+    "bytes": 79240,
+    "sha256": "e8688a55946aa380d08cfc35fa5fac1ac18c84d5aae3f05a13f8818e199fe0ac"
+  },
+  "epoch1_snapshot/training_args.bin": {
+    "bytes": 6417,
+    "sha256": "f3653789e986722ae4394703f74d88d12a7becd9bf42a1c88dac33242b41a217"
+  },
+  "final_checkpoint/README.md": {
+    "bytes": 5136,
+    "sha256": "fb7a19c3aadf9bff2d7d9371140ca7ce3bf658b9a899a1e51ffc56bb791e247d"
+  },
+  "final_checkpoint/adapter_config.json": {
+    "bytes": 525,
+    "sha256": "9a27cbc4fcde02dd3eece2bbfb8d49570abb7871302286d4d18153a546abee7b"
+  },
+  "final_checkpoint/adapter_model.safetensors": {
+    "bytes": 25233088,
+    "sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987"
+  },
+  "final_checkpoint/reproduction_metadata.json": {
+    "bytes": 362,
+    "sha256": "ddae5c9998f10c64bb5eda57c417c2f6ddbbea248b54189353592edaccd6fe65"
+  },
+  "preflight.json": {
+    "bytes": 946152,
+    "sha256": "7e52d48483616151fcb472e7c505b1d9fa89582fd976990a18bb89adcf8e5746"
+  },
+  "provenance.json": {
+    "bytes": 746,
+    "sha256": "d609791cb2f6e4e56d662491c3b51322f628be0f8ebfa7def07c5401e7adf484"
+  },
+  "run_config.json": {
+    "bytes": 2621,
+    "sha256": "13a98f72764a309ad4324f6512bb967e0eb07063b9cb5412a5522b6a897d2a21"
+  }
+}

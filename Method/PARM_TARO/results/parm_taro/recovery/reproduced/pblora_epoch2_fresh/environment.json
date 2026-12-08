@@ -1,0 +1,19 @@
+{
+  "bitsandbytes": "0.50.2",
+  "cuda_available": true,
+  "cuda_version": "12.8",
+  "executable": "/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10",
+  "expected": {
+    "bitsandbytes": "0.50.2",
+    "executable": "/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.39.3",
+    "trl": "0.9.6"
+  },
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+  "status": "PASS",
+  "torch": "2.7.1+cu128",
+  "transformers": "4.39.3",
+  "trl": "0.9.6"
+}

@@ -1,0 +1,9 @@
+{
+ "any_clipped_share_of_objective_values": 0.0015153281268213078,
+ "dev_reference": "0.3% helpfulness-low, <0.1% harmlessness on dev (22_kl_skew_and_power / 21 audit)",
+ "harmlessness_clipped_high": 0.0008159459144422427,
+ "harmlessness_clipped_low": 0.0003496911061895326,
+ "helpfulness_clipped_high": 0.0,
+ "helpfulness_clipped_low": 0.0018650192330108403,
+ "n_unique_responses": 8579
+}

@@ -1,0 +1,15 @@
+step,remaining,note
+unique prompts of full dataset (exact hash),39995,
+"- identical to a round0 prompt (5,929)",36930,3065 removed
+- identical to FINAL_HOLDOUT hash (300),36930,146 holdout hashes found in the dataset (all already inside round0)
+= clean pool (exact-hash),36930,
+round0 prompts found in full dataset (ratio),3065/5929 = 51.70%,
+round0_total,3065,
+round0_train,2453,
+round0_validation,145,
+round0_test(from manifests),467,
+FINAL_HOLDOUT(hash only),146,
+clean_confirm_dev_1,53,
+reserve483,268,
+touched200,98,
+dev91,47,

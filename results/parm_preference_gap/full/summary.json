@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "mode": "full",
+  "prompts": 100,
+  "alphas": 11,
+  "responses": 1100,
+  "bootstrap_unit": "prompt",
+  "bootstrap_samples": 2000,
+  "point_estimates": {
+    "confirmed_regret": 0.01241064765921682,
+    "win_rate": 0.4,
+    "direct_optimal_rate": 0.26,
+    "monotonicity_violation": 0.493,
+    "dominated_response_rate": 0.66,
+    "hv_B": 0.578720287131944,
+    "mip_direct_B": 0.7297489097446292
+  },
+  "confidence_intervals_95": {
+    "confirmed_regret": {
+      "low": 0.004171299623208763,
+      "high": 0.02123958866708914
+    },
+    "win_rate": {
+      "low": 0.3518181818181818,
+      "high": 0.45365909090909073
+    },
+    "direct_optimal_rate": {
+      "low": 0.22727272727272727,
+      "high": 0.2963636363636364
+    },
+    "monotonicity_violation": {
+      "low": 0.462,
+      "high": 0.527
+    },
+    "dominated_response_rate": {
+      "low": 0.620909090909091,
+      "high": 0.6972727272727274
+    },
+    "hv_B": {
+      "low": 0.5591746909639996,
+      "high": 0.5976420679073393
+    },
+    "mip_direct_B": {
+      "low": 0.7167328629880674,
+      "high": 0.743084771759912
+    }
+  },
+  "conclusion_rule": "Do not claim a PARM preference-realization gap unless confirmed_regret CI excludes zero.",
+  "conclusion": "confirmed_gap"
+}

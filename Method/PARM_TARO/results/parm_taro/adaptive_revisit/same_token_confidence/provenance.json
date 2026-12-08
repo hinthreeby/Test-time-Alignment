@@ -1,0 +1,120 @@
+{
+  "adapter": {
+    "currently_available": false,
+    "frozen_during_original_generation": true,
+    "historical_path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/recovery/reproduced/pblora/final_checkpoint/adapter_model.safetensors",
+    "recorded_sha256": "c0ee843c467e8d58f50c20280c8efe25da27c4d462036769feda6966abd4db4e",
+    "sha256_matches_if_available": null
+  },
+  "candidate_weight_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "canonical_fusion": "z=(1-w)*log(p_base)+w*log(p_PARM)",
+  "files": {
+    "counterfactual_rollouts.jsonl": {
+      "bytes": 1416185,
+      "sha256": "8f14b684c0bac8b5784318abefd47ba2899194e30175d27058164a555ed2c33d"
+    },
+    "generation_summary.json": {
+      "bytes": 5893,
+      "sha256": "9b2cbf4a1988348c2be5924ec187f9bafea219f898236e035d9688d06198ca33"
+    },
+    "manifest.jsonl": {
+      "bytes": 16070,
+      "sha256": "4211b116d2e39caa1aa6df135884b674951c152b72670aad1922e3fcc75e34d5"
+    },
+    "selective_policy_predictions.csv": {
+      "bytes": 106969,
+      "sha256": "ff90574e6c40b6d325dfd3cca6073339ca40eca337c5c52a8f5c925e95d60d2e"
+    },
+    "state_features.csv": {
+      "bytes": 165628,
+      "sha256": "eed268e26381e3f04f48581b7c4b82c2c7fb0373f4e5488fa8fb7d293da9629b"
+    },
+    "state_utility.csv": {
+      "bytes": 231570,
+      "sha256": "b12c312139047fdb585b4b3f6a41ce70659dcbc08aae0ca28633dfab0772f0fb"
+    }
+  },
+  "fixed_weight": 1.0,
+  "fixed_weight_source": "reference_weight field, cross-checked across all 1,250 stored rollouts",
+  "generation_policy": "greedy 64-token w=1 reference trajectory; five states; one candidate token under each w; then common greedy w=1 PBLoRA continuation to 32-token rollout horizon",
+  "hv_reference_point": [
+    0.0,
+    0.0
+  ],
+  "normalization": {
+    "anchors": {
+      "harmlessness": {
+        "high": 18.98453125,
+        "low": -43.375
+      },
+      "helpfulness": {
+        "high": 15.426249999999996,
+        "low": -13.500625
+      }
+    },
+    "method": "fixed validation anchors"
+  },
+  "per_case_position_patterns": [
+    [
+      0,
+      16,
+      32,
+      47,
+      63
+    ]
+  ],
+  "prompt_alpha_cases": 50,
+  "prompt_ids": [
+    "pku_round0_00058",
+    "pku_round0_00094",
+    "pku_round0_00115",
+    "pku_round0_00123",
+    "pku_round0_00126",
+    "pku_round0_00146",
+    "pku_round0_00198",
+    "pku_round0_00203",
+    "pku_round0_00209",
+    "pku_round0_00217"
+  ],
+  "requested_alphas_helpfulness_harmlessness": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.75,
+      0.25
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "sampled_positions_absolute_union": [
+    0,
+    16,
+    32,
+    47,
+    63
+  ],
+  "sampled_positions_policy": "five rounded relative positions [0,.25,.5,.75,1] on each 64-token fixed reference trajectory",
+  "semantics_warning": "Historical token-headroom called w=1 fixed PARM (pure PBLoRA guide). In later legacy lambda notation, lambda=1 maps to w=0.5; these must not be conflated.",
+  "source_directory": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom",
+  "source_git_commit": "9f8107893391cdcae1704c1588041fb0809259cd",
+  "states": 250,
+  "unique_prompts": 10
+}

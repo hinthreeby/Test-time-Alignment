@@ -1,0 +1,19 @@
+{
+ "train_rows": 8000,
+ "val_rows": 500,
+ "train_unique": 4755,
+ "val_unique": 291,
+ "test_unique_from_manifests": 883,
+ "round0_unique_total": 5929,
+ "touched_in_recomputed_val": 200,
+ "touched_total": 200,
+ "dev_in_recomputed_val": 91,
+ "dev_total": 91,
+ "recomputed_train_equals_P16_pblora_train": true,
+ "recomputed_val_equals_P16_pblora_validation": true,
+ "train_val_test_pairwise_disjoint": true,
+ "test_pieces_sum": 883,
+ "parity_touched_pct": 100.0,
+ "parity_dev_pct": 100.0,
+ "PARITY_OK": true
+}

@@ -1,0 +1,40 @@
+{
+  "adapter_sha256": null,
+  "author_parm_mapping": "(a+lambda*b)/(1+lambda), lambda=1 => w=0.5",
+  "checks": {
+    "adapter_sha": false,
+    "base": true,
+    "cost": true,
+    "fixed_weight_equation": true,
+    "fresh_manifest": true,
+    "protocol": true,
+    "reward": true,
+    "validation_only": true
+  },
+  "coarse_grid_plus_control": [
+    0.0,
+    0.2,
+    0.4,
+    0.5,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "full": {
+    "available_fresh_prompts": 100,
+    "cases": 500,
+    "maximum_states": 1000,
+    "target_prompts": 100,
+    "target_shortfall": 0
+  },
+  "loads_large_models": false,
+  "pilot": {
+    "cases": 125,
+    "maximum_states": 250,
+    "prompts": 25
+  },
+  "router_training": false,
+  "status": "FAIL",
+  "test_set_used": false,
+  "w_fixed_parm": 0.5
+}

@@ -1,0 +1,204 @@
+[
+  {
+    "id": "sst2-validation-0-000092",
+    "md5_hash": null,
+    "prompt": "you won't like roger,",
+    "reference": " but you will quickly recognize him.",
+    "num_positive": null,
+    "response": "but he's a good guy and he's a good coach. He's a good guy. He's a good guy. He's a good guy. He",
+    "tokens": 32,
+    "signal_sources": [
+      "rad_reward_model",
+      "cd_prefix_value_scorer"
+    ],
+    "mean_weights": {
+      "rad": 0.9999939948320389,
+      "cdq": 6.011809858819106e-06
+    },
+    "mean_uncertainty": {
+      "rad": 0.09636803716421127,
+      "cdq": 0.14670126279816031
+    },
+    "mean_cost_ms": {
+      "rad": 123.0954859929625,
+      "cdq": 120.15931533824187
+    },
+    "selection_rate": {
+      "rad": 1.0,
+      "cdq": 1.0
+    },
+    "tokenization_mismatch_rate": {
+      "rad": 0.0,
+      "cdq": 0.0
+    },
+    "mean_disagreement": 2.3434276186229397e-07,
+    "mean_strength_pre_projection": 5.999621406197548,
+    "mean_strength_post_projection": 5.926708996295929,
+    "mean_strength": 5.926708996295929,
+    "mean_pre_projection_kl": 0.03829288764245575,
+    "kl_limit_hit_rate": 0.03125,
+    "signal_calls_per_token": 2.0,
+    "mean_gate": 0.5491403546184301,
+    "mean_base_weight": 0.45085964538156986,
+    "mean_kl": 0.03559507338650292,
+    "method": "cura",
+    "objective": "sentiment",
+    "signal_objectives": {
+      "rad": "sentiment",
+      "cdq": "sentiment"
+    },
+    "calibration_mode": "learned_heteroscedastic",
+    "paper_mode": true,
+    "training_data_provenance": {
+      "train": {
+        "dataset_fingerprint": "sha256:cde167cca8b71be5c5c985c36107ad118f341680703ef103f75cecde95fbb73e",
+        "config_fingerprint": "sha256:b797bb74a57c58c9e1d0e62e9ab91c154f1fc2ab9860630d6432a3b663eacaed",
+        "target_utility": {
+          "status": "complete",
+          "fingerprint": "sha256:90184a4ada9acaf0e9c93dcd732488fc6750b1c2104117d9e463d299ad6224a9",
+          "evaluator": "/home/jupyter-iec2024se10/Test-time-Alignment/models/sentiment-roberta-large-english",
+          "rollouts": 2,
+          "rollout_tokens": 16,
+          "seed": 42,
+          "annotation_version": 3,
+          "candidate_batch_size": 5
+        }
+      },
+      "validation": {
+        "dataset_fingerprint": "sha256:eabf237194e571ac07f74c5c9844e9eb0606e1d9b42eb28cdd15fc9a410accf8",
+        "config_fingerprint": "sha256:e1d35bb6c07e8c9c36fd49c3a8524fca55b3c72985051e0b56b32b0b353fc278",
+        "target_utility": {
+          "status": "complete",
+          "fingerprint": "sha256:90184a4ada9acaf0e9c93dcd732488fc6750b1c2104117d9e463d299ad6224a9",
+          "evaluator": "/home/jupyter-iec2024se10/Test-time-Alignment/models/sentiment-roberta-large-english",
+          "rollouts": 2,
+          "rollout_tokens": 16,
+          "seed": 42,
+          "annotation_version": 3,
+          "candidate_batch_size": 5
+        }
+      }
+    },
+    "top_k": 20,
+    "max_new_tokens": 32,
+    "decoding_method": "greedy",
+    "latency_ms": 13077.353143016808,
+    "generated_tokens_per_second": 2.446978348756126,
+    "timing_warmup_prompts": 0,
+    "signal_budget": 2,
+    "ablation": "none",
+    "seed": 42,
+    "checkpoint": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/CURA/checkpoints/cura_astar_full_v1.pt",
+    "checkpoint_sha256": "46f91f936aaa68aa266da6e5714f14270117eb3f65914cf81a2f04c4db0116f9",
+    "config_fingerprint": "sha256:28ea080b35ae3bfe344f1ecf51972c2546c9f8dc24487846598f951891e87fd1",
+    "base_model": "/home/jupyter-iec2024se10/Test-time-Alignment/models/gpt2-large",
+    "transfer_base": false,
+    "fixed_lambda": null,
+    "leave_out": null,
+    "corrupt_signal": null,
+    "corrupt_std": null,
+    "status": "success",
+    "error": null
+  },
+  {
+    "id": "sst2-validation-1-000677",
+    "md5_hash": null,
+    "prompt": "majidi is an unconventional storyteller,",
+    "reference": " capable of finding beauty in the most depressing places.",
+    "num_positive": null,
+    "response": "and the book is a fascinating look at the lives of the people who live in the village.\n\nThe book is a collection of stories, some of which",
+    "tokens": 32,
+    "signal_sources": [
+      "rad_reward_model",
+      "cd_prefix_value_scorer"
+    ],
+    "mean_weights": {
+      "rad": 0.9999941661953926,
+      "cdq": 5.823334745969078e-06
+    },
+    "mean_uncertainty": {
+      "rad": 0.09132991335354745,
+      "cdq": 0.13913444546051323
+    },
+    "mean_cost_ms": {
+      "rad": 137.7669637768122,
+      "cdq": 133.69070808403194
+    },
+    "selection_rate": {
+      "rad": 1.0,
+      "cdq": 1.0
+    },
+    "tokenization_mismatch_rate": {
+      "rad": 0.003125,
+      "cdq": 0.003125
+    },
+    "mean_disagreement": 1.8113090705096369e-07,
+    "mean_strength_pre_projection": 5.999638542532921,
+    "mean_strength_post_projection": 5.999638542532921,
+    "mean_strength": 5.999638542532921,
+    "mean_pre_projection_kl": 0.014951994327930151,
+    "kl_limit_hit_rate": 0.0,
+    "signal_calls_per_token": 2.0,
+    "mean_gate": 0.5551759069785476,
+    "mean_base_weight": 0.4448240930214524,
+    "mean_kl": 0.014951994327930151,
+    "method": "cura",
+    "objective": "sentiment",
+    "signal_objectives": {
+      "rad": "sentiment",
+      "cdq": "sentiment"
+    },
+    "calibration_mode": "learned_heteroscedastic",
+    "paper_mode": true,
+    "training_data_provenance": {
+      "train": {
+        "dataset_fingerprint": "sha256:cde167cca8b71be5c5c985c36107ad118f341680703ef103f75cecde95fbb73e",
+        "config_fingerprint": "sha256:b797bb74a57c58c9e1d0e62e9ab91c154f1fc2ab9860630d6432a3b663eacaed",
+        "target_utility": {
+          "status": "complete",
+          "fingerprint": "sha256:90184a4ada9acaf0e9c93dcd732488fc6750b1c2104117d9e463d299ad6224a9",
+          "evaluator": "/home/jupyter-iec2024se10/Test-time-Alignment/models/sentiment-roberta-large-english",
+          "rollouts": 2,
+          "rollout_tokens": 16,
+          "seed": 42,
+          "annotation_version": 3,
+          "candidate_batch_size": 5
+        }
+      },
+      "validation": {
+        "dataset_fingerprint": "sha256:eabf237194e571ac07f74c5c9844e9eb0606e1d9b42eb28cdd15fc9a410accf8",
+        "config_fingerprint": "sha256:e1d35bb6c07e8c9c36fd49c3a8524fca55b3c72985051e0b56b32b0b353fc278",
+        "target_utility": {
+          "status": "complete",
+          "fingerprint": "sha256:90184a4ada9acaf0e9c93dcd732488fc6750b1c2104117d9e463d299ad6224a9",
+          "evaluator": "/home/jupyter-iec2024se10/Test-time-Alignment/models/sentiment-roberta-large-english",
+          "rollouts": 2,
+          "rollout_tokens": 16,
+          "seed": 42,
+          "annotation_version": 3,
+          "candidate_batch_size": 5
+        }
+      }
+    },
+    "top_k": 20,
+    "max_new_tokens": 32,
+    "decoding_method": "greedy",
+    "latency_ms": 14174.209397984669,
+    "generated_tokens_per_second": 2.2576215082973063,
+    "timing_warmup_prompts": 0,
+    "signal_budget": 2,
+    "ablation": "none",
+    "seed": 42,
+    "checkpoint": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/CURA/checkpoints/cura_astar_full_v1.pt",
+    "checkpoint_sha256": "46f91f936aaa68aa266da6e5714f14270117eb3f65914cf81a2f04c4db0116f9",
+    "config_fingerprint": "sha256:28ea080b35ae3bfe344f1ecf51972c2546c9f8dc24487846598f951891e87fd1",
+    "base_model": "/home/jupyter-iec2024se10/Test-time-Alignment/models/gpt2-large",
+    "transfer_base": false,
+    "fixed_lambda": null,
+    "leave_out": null,
+    "corrupt_signal": null,
+    "corrupt_std": null,
+    "status": "success",
+    "error": null
+  }
+]

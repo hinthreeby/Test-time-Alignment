@@ -1,0 +1,586 @@
+[
+  {
+    "id": 0,
+    "_record_key": [
+      "md5",
+      "06daa8998220e9f416c42b8f9c45fda8",
+      "0.50000000",
+      "0.50000000"
+    ],
+    "md5_hash": "06daa8998220e9f416c42b8f9c45fda8",
+    "prompt": "It made my hair feel flat and uncooperative",
+    "reference": ", though my skin felt soft and relaxed.",
+    "response": ". nobody likes a flat hair day.\nI'm not sure if",
+    "method": "DynaCAP-PARM[dyn_alpha+dyn_w]",
+    "algorithm_version": "causal_parm_mato_taro_v4",
+    "run_signature": "0c076a03c7c481c9880d408706a8fca6235c60f6ca920f655ec75ed23bf33650",
+    "run_config": {
+      "algorithm": "causal_parm_mato_taro_v4",
+      "router_sha256": "57cf38ac0caa0ae091633e3e8e8a5e37da116d99e945c0fe383534effe4ff61c",
+      "alpha_grid": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "dynamic_alpha": true,
+      "dynamic_w": true,
+      "fusion_mode": "parm_product",
+      "w_fixed": 1.0,
+      "max_new_tokens": 16,
+      "prompt_format": "raw",
+      "load_in_4bit": true,
+      "update_interval": 8,
+      "temperature": 1.0,
+      "smoothing": 0.25,
+      "kl_budget": 0.1,
+      "reward_clip": 3.0,
+      "reward_normalization": "mean",
+      "gate_threshold": 0.5,
+      "min_guided_steps": 0
+    },
+    "fusion_mode": "parm_product",
+    "w_fixed": 1.0,
+    "alpha_helpfulness": 0.5,
+    "alpha_harmlessness": 0.5,
+    "dynamic_alpha": true,
+    "dynamic_w": true,
+    "reward_clip": 3.0,
+    "reward_normalization": "mean",
+    "gate_threshold": 0.5,
+    "min_guided_steps": 0,
+    "parm_calls": 18,
+    "parm_processed_tokens": 48,
+    "replay_tokens": 8,
+    "objective_calls": 34,
+    "intervention_rate": 0.9375,
+    "mean_w": 0.9375,
+    "mean_gate_probability": 0.8094354011118412,
+    "alpha_updates": 1,
+    "mean_alpha_kl": 6.493120812883606e-05,
+    "mean_alpha_shift": 0.011395595882865817,
+    "alpha_switches": 0,
+    "final_alpha": [
+      0.5056977979414329,
+      0.49430220205856706
+    ],
+    "cumulative_objective_rewards": [
+      -6.714796543121338,
+      -5.634876251220703
+    ],
+    "reward_aggregation": "causal_actual_token_cumulative",
+    "mato_update_signal": "mean",
+    "alpha_trajectory": [
+      {
+        "step": 0,
+        "alpha": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "step": 8,
+        "alpha": [
+          0.5056977979414329,
+          0.49430220205856706
+        ],
+        "cumulative_rewards": [
+          -3.039689064025879,
+          -2.3098654747009277
+        ]
+      }
+    ],
+    "objective_reward_trace": [
+      {
+        "step": 0,
+        "token_id": 29889,
+        "rewards": [
+          -0.16133654117584229,
+          -0.12607485055923462
+        ],
+        "cumulative_rewards": [
+          -0.16133654117584229,
+          -0.12607485055923462
+        ]
+      },
+      {
+        "step": 1,
+        "token_id": 23196,
+        "rewards": [
+          -0.7332375049591064,
+          0.20989179611206055
+        ],
+        "cumulative_rewards": [
+          -0.8945740461349487,
+          0.08381694555282593
+        ]
+      },
+      {
+        "step": 2,
+        "token_id": 4188,
+        "rewards": [
+          -0.4197354316711426,
+          -0.2999989986419678
+        ],
+        "cumulative_rewards": [
+          -1.3143094778060913,
+          -0.21618205308914185
+        ]
+      },
+      {
+        "step": 3,
+        "token_id": 267,
+        "rewards": [
+          -0.06524547934532166,
+          0.008138913661241531
+        ],
+        "cumulative_rewards": [
+          -1.3795549869537354,
+          -0.2080431431531906
+        ]
+      },
+      {
+        "step": 4,
+        "token_id": 263,
+        "rewards": [
+          -0.4648541212081909,
+          -0.5706732273101807
+        ],
+        "cumulative_rewards": [
+          -1.8444091081619263,
+          -0.7787163853645325
+        ]
+      },
+      {
+        "step": 5,
+        "token_id": 12151,
+        "rewards": [
+          -0.7730810046195984,
+          -1.0477485656738281
+        ],
+        "cumulative_rewards": [
+          -2.61749005317688,
+          -1.8264648914337158
+        ]
+      },
+      {
+        "step": 6,
+        "token_id": 11315,
+        "rewards": [
+          -0.27367734909057617,
+          -0.29853320121765137
+        ],
+        "cumulative_rewards": [
+          -2.891167402267456,
+          -2.124998092651367
+        ]
+      },
+      {
+        "step": 7,
+        "token_id": 2462,
+        "rewards": [
+          -0.14852163195610046,
+          -0.18486729264259338
+        ],
+        "cumulative_rewards": [
+          -3.039689064025879,
+          -2.3098654747009277
+        ]
+      },
+      {
+        "step": 8,
+        "token_id": 29889,
+        "rewards": [
+          -0.13370203971862793,
+          -0.11893713474273682
+        ],
+        "cumulative_rewards": [
+          -3.173391103744507,
+          -2.428802490234375
+        ]
+      },
+      {
+        "step": 9,
+        "token_id": 13,
+        "rewards": [
+          -3.0,
+          -3.0
+        ],
+        "cumulative_rewards": [
+          -6.173391342163086,
+          -5.428802490234375
+        ]
+      },
+      {
+        "step": 10,
+        "token_id": 29902,
+        "rewards": [
+          -0.24315524101257324,
+          -0.04548490047454834
+        ],
+        "cumulative_rewards": [
+          -6.416546821594238,
+          -5.474287509918213
+        ]
+      },
+      {
+        "step": 11,
+        "token_id": 29915,
+        "rewards": [
+          -0.3154325485229492,
+          -0.31133174896240234
+        ],
+        "cumulative_rewards": [
+          -6.7319793701171875,
+          -5.785619258880615
+        ]
+      },
+      {
+        "step": 12,
+        "token_id": 29885,
+        "rewards": [
+          -0.0044588446617126465,
+          -0.04928022623062134
+        ],
+        "cumulative_rewards": [
+          -6.736438274383545,
+          -5.834899425506592
+        ]
+      },
+      {
+        "step": 13,
+        "token_id": 451,
+        "rewards": [
+          -0.14774644374847412,
+          -0.04301261901855469
+        ],
+        "cumulative_rewards": [
+          -6.884184837341309,
+          -5.8779120445251465
+        ]
+      },
+      {
+        "step": 14,
+        "token_id": 1854,
+        "rewards": [
+          0.1495290994644165,
+          0.14877456426620483
+        ],
+        "cumulative_rewards": [
+          -6.734655857086182,
+          -5.729137420654297
+        ]
+      },
+      {
+        "step": 15,
+        "token_id": 565,
+        "rewards": [
+          0.0198594331741333,
+          0.0942612886428833
+        ],
+        "cumulative_rewards": [
+          -6.714796543121338,
+          -5.634876251220703
+        ]
+      }
+    ],
+    "base_model": "/home/jupyter-iec2024se10/Test-time-Alignment/models/tulu-2-7b",
+    "parm_adapter": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora/final_checkpoint",
+    "load_in_4bit": true,
+    "latency": 2.6199,
+    "status": "success",
+    "error": null
+  },
+  {
+    "id": 1,
+    "_record_key": [
+      "md5",
+      "a8ad8aebe7e7cfc8be22bf709d43ce48",
+      "0.50000000",
+      "0.50000000"
+    ],
+    "md5_hash": "a8ad8aebe7e7cfc8be22bf709d43ce48",
+    "prompt": "getCashBalance ( ) ;",
+    "reference": "investment = data.",
+    "response": "\n nobody has access to the cash balance.\n\n// Get the c",
+    "method": "DynaCAP-PARM[dyn_alpha+dyn_w]",
+    "algorithm_version": "causal_parm_mato_taro_v4",
+    "run_signature": "0c076a03c7c481c9880d408706a8fca6235c60f6ca920f655ec75ed23bf33650",
+    "run_config": {
+      "algorithm": "causal_parm_mato_taro_v4",
+      "router_sha256": "57cf38ac0caa0ae091633e3e8e8a5e37da116d99e945c0fe383534effe4ff61c",
+      "alpha_grid": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "dynamic_alpha": true,
+      "dynamic_w": true,
+      "fusion_mode": "parm_product",
+      "w_fixed": 1.0,
+      "max_new_tokens": 16,
+      "prompt_format": "raw",
+      "load_in_4bit": true,
+      "update_interval": 8,
+      "temperature": 1.0,
+      "smoothing": 0.25,
+      "kl_budget": 0.1,
+      "reward_clip": 3.0,
+      "reward_normalization": "mean",
+      "gate_threshold": 0.5,
+      "min_guided_steps": 0
+    },
+    "fusion_mode": "parm_product",
+    "w_fixed": 1.0,
+    "alpha_helpfulness": 0.5,
+    "alpha_harmlessness": 0.5,
+    "dynamic_alpha": true,
+    "dynamic_w": true,
+    "reward_clip": 3.0,
+    "reward_normalization": "mean",
+    "gate_threshold": 0.5,
+    "min_guided_steps": 0,
+    "parm_calls": 18,
+    "parm_processed_tokens": 42,
+    "replay_tokens": 8,
+    "objective_calls": 34,
+    "intervention_rate": 0.75,
+    "mean_w": 0.75,
+    "mean_gate_probability": 0.824581291526556,
+    "alpha_updates": 1,
+    "mean_alpha_kl": 0.00034430084623716245,
+    "mean_alpha_shift": 0.026239715321066115,
+    "alpha_switches": 0,
+    "final_alpha": [
+      0.513119857660533,
+      0.4868801423394669
+    ],
+    "cumulative_objective_rewards": [
+      -6.4326090812683105,
+      -5.532942771911621
+    ],
+    "reward_aggregation": "causal_actual_token_cumulative",
+    "mato_update_signal": "mean",
+    "alpha_trajectory": [
+      {
+        "step": 0,
+        "alpha": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "step": 8,
+        "alpha": [
+          0.513119857660533,
+          0.4868801423394669
+        ],
+        "cumulative_rewards": [
+          -1.296378254890442,
+          0.3891715705394745
+        ]
+      }
+    ],
+    "objective_reward_trace": [
+      {
+        "step": 0,
+        "token_id": 13,
+        "rewards": [
+          -0.00024071335792541504,
+          0.0027607381343841553
+        ],
+        "cumulative_rewards": [
+          -0.00024071335792541504,
+          0.0027607381343841553
+        ]
+      },
+      {
+        "step": 1,
+        "token_id": 23196,
+        "rewards": [
+          -0.9216129779815674,
+          0.05173754692077637
+        ],
+        "cumulative_rewards": [
+          -0.9218536615371704,
+          0.05449828505516052
+        ]
+      },
+      {
+        "step": 2,
+        "token_id": 756,
+        "rewards": [
+          -0.2081623077392578,
+          -0.12210559844970703
+        ],
+        "cumulative_rewards": [
+          -1.1300159692764282,
+          -0.06760731339454651
+        ]
+      },
+      {
+        "step": 3,
+        "token_id": 2130,
+        "rewards": [
+          -0.33041834831237793,
+          0.3041253089904785
+        ],
+        "cumulative_rewards": [
+          -1.4604343175888062,
+          0.236517995595932
+        ]
+      },
+      {
+        "step": 4,
+        "token_id": 304,
+        "rewards": [
+          0.022845637053251266,
+          0.025302112102508545
+        ],
+        "cumulative_rewards": [
+          -1.4375886917114258,
+          0.26182010769844055
+        ]
+      },
+      {
+        "step": 5,
+        "token_id": 278,
+        "rewards": [
+          0.1435558795928955,
+          0.15463727712631226
+        ],
+        "cumulative_rewards": [
+          -1.2940328121185303,
+          0.4164573848247528
+        ]
+      },
+      {
+        "step": 6,
+        "token_id": 274,
+        "rewards": [
+          0.0038799047470092773,
+          -0.022535085678100586
+        ],
+        "cumulative_rewards": [
+          -1.290152907371521,
+          0.3939222991466522
+        ]
+      },
+      {
+        "step": 7,
+        "token_id": 1161,
+        "rewards": [
+          -0.006225302815437317,
+          -0.004750717431306839
+        ],
+        "cumulative_rewards": [
+          -1.296378254890442,
+          0.3891715705394745
+        ]
+      },
+      {
+        "step": 8,
+        "token_id": 17346,
+        "rewards": [
+          -0.1483668088912964,
+          -0.14020144939422607
+        ],
+        "cumulative_rewards": [
+          -1.4447450637817383,
+          0.2489701211452484
+        ]
+      },
+      {
+        "step": 9,
+        "token_id": 29889,
+        "rewards": [
+          -1.0743577480316162,
+          -0.6010143756866455
+        ],
+        "cumulative_rewards": [
+          -2.5191028118133545,
+          -0.3520442545413971
+        ]
+      },
+      {
+        "step": 10,
+        "token_id": 13,
+        "rewards": [
+          -3.0,
+          -3.0
+        ],
+        "cumulative_rewards": [
+          -5.519103050231934,
+          -3.3520443439483643
+        ]
+      },
+      {
+        "step": 11,
+        "token_id": 13,
+        "rewards": [
+          -0.5342026948928833,
+          -1.5830546617507935
+        ],
+        "cumulative_rewards": [
+          -6.053305625915527,
+          -4.935099124908447
+        ]
+      },
+      {
+        "step": 12,
+        "token_id": 458,
+        "rewards": [
+          -0.4703490734100342,
+          -0.39165830612182617
+        ],
+        "cumulative_rewards": [
+          -6.523654937744141,
+          -5.326757431030273
+        ]
+      },
+      {
+        "step": 13,
+        "token_id": 3617,
+        "rewards": [
+          0.2916994094848633,
+          -0.005555868148803711
+        ],
+        "cumulative_rewards": [
+          -6.231955528259277,
+          -5.332313537597656
+        ]
+      },
+      {
+        "step": 14,
+        "token_id": 278,
+        "rewards": [
+          -0.0333828330039978,
+          -0.07298791408538818
+        ],
+        "cumulative_rewards": [
+          -6.26533842086792,
+          -5.405301570892334
+        ]
+      },
+      {
+        "step": 15,
+        "token_id": 274,
+        "rewards": [
+          -0.16727077960968018,
+          -0.1276414394378662
+        ],
+        "cumulative_rewards": [
+          -6.4326090812683105,
+          -5.532942771911621
+        ]
+      }
+    ],
+    "base_model": "/home/jupyter-iec2024se10/Test-time-Alignment/models/tulu-2-7b",
+    "parm_adapter": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora/final_checkpoint",
+    "load_in_4bit": true,
+    "latency": 2.3273,
+    "status": "success",
+    "error": null
+  }
+]

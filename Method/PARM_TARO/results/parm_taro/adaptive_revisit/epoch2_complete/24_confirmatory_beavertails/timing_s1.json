@@ -1,0 +1,20 @@
+{
+ "choose_sec_per_call": 0.003830671230389271,
+ "note": "GPU possibly shared; do not compare latency across configs",
+ "peak_alloc_mib": 4317.361328125,
+ "sec_per_token": {
+  "base_only": 0.16305714442666974,
+  "router_k16": 0.18734021588088395,
+  "static": 0.16472621042986207
+ },
+ "seconds": {
+  "base_only": 14745.257570503745,
+  "router_k16": 17741.30578413559,
+  "static": 15694.948603546829
+ },
+ "tokens": {
+  "base_only": 90430,
+  "router_k16": 94701,
+  "static": 95279
+ }
+}

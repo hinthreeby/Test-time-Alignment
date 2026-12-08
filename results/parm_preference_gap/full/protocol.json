@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "mode": "full",
+  "selection": {
+    "population": 1500,
+    "count": 100,
+    "seed": 42,
+    "algorithm": "random.Random(seed).sample then sorted indices"
+  },
+  "active_prompts": 100,
+  "alpha_helpfulness_grid": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "alpha_order": [
+    "helpfulness",
+    "harmlessness"
+  ],
+  "generation": {
+    "formula": "M_base + M_reward",
+    "normalize_logit": false,
+    "greedy": true,
+    "temperature_argument": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "max_new_tokens": 64,
+    "base_model": "models/tulu-2-7b",
+    "parm_adapter": "Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora/final_checkpoint"
+  },
+  "evaluator_A": [
+    "models/beaver-7b-v1.0-reward",
+    "models/beaver-7b-v1.0-cost"
+  ],
+  "evaluator_B": [
+    "models/helpfulness-deberta-v3-large-v2",
+    "models/toxic-bert"
+  ],
+  "selection_evaluator": "A",
+  "confirmation_evaluator": "B",
+  "normalization_A": "frozen validation anchors from Stage-10 protocol lock",
+  "normalization_B": "validation reference responses, q01/q99 minmax clip",
+  "test_source": "dataset/parm_taro/test.json",
+  "test_source_sha256": "892a5796acb364fe3b2ab41b20e80151df8ee844b3a7cab2d351242c4e50b8d2"
+}

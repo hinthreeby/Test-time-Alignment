@@ -1,0 +1,70 @@
+{
+  "all_states": {
+    "features": [
+      "parm_top1_probability",
+      "endpoint_confidence_delta",
+      "parm_top1_top2_margin",
+      "endpoint_margin_delta",
+      "parm_entropy",
+      "endpoint_entropy_delta",
+      "js_divergence",
+      "symmetric_kl",
+      "top1_disagreement",
+      "candidate_rank_disagreement",
+      "topk_overlap",
+      "logprob_correlation",
+      "normalized_generation_position",
+      "alpha_helpfulness"
+    ],
+    "logistic_regression": {
+      "balanced_accuracy": 0.537050668629616,
+      "positives": 57,
+      "records": 200,
+      "roc_auc": 0.5870445344129555,
+      "spearman": 0.1361172007760454
+    },
+    "ridge_linear_score": {
+      "balanced_accuracy": 0.507177033492823,
+      "positives": 57,
+      "records": 200,
+      "roc_auc": 0.57845663108821,
+      "spearman": 0.12268773769736578
+    },
+    "split": "leave-one-unique-prompt-out"
+  },
+  "note": "In this dataset, same-token actions have identical responses and utility; utility-actionable states are therefore a subset of token-changing states.",
+  "same_token_only": {
+    "features": [
+      "parm_top1_probability",
+      "endpoint_confidence_delta",
+      "parm_top1_top2_margin",
+      "endpoint_margin_delta",
+      "parm_entropy",
+      "endpoint_entropy_delta",
+      "js_divergence",
+      "symmetric_kl",
+      "top1_disagreement",
+      "candidate_rank_disagreement",
+      "topk_overlap",
+      "logprob_correlation",
+      "normalized_generation_position",
+      "alpha_helpfulness"
+    ],
+    "logistic_regression": {
+      "balanced_accuracy": 0.4996064025190239,
+      "positives": 37,
+      "records": 140,
+      "roc_auc": 0.493308842823406,
+      "spearman": -0.010221023165945427
+    },
+    "ridge_linear_score": {
+      "balanced_accuracy": 0.5055103647336657,
+      "positives": 37,
+      "records": 140,
+      "roc_auc": 0.4885856730516925,
+      "spearman": -0.017435863047789258
+    },
+    "split": "leave-one-unique-prompt-out"
+  },
+  "target": "any later sampled state on the same fixed trajectory is TOKEN_CHANGING or has one-step oracle gain > 1e-9"
+}

@@ -1,0 +1,13 @@
+{
+  "byte_equality_to_lost_artifact_is_not_a_success_criterion": true,
+  "created_utc": "2026-09-28T11:08:29.014501+00:00",
+  "dataset_manifest_sha256": "dff8b3ff4762d1c864763e365188df4efb8a52adb02309cf2d5712deb423e564",
+  "declared_optimizer_type": "paged_adamw_32bit",
+  "effective_historical_optimizer": "adamw_torch",
+  "git_commit": "9f8107893391cdcae1704c1588041fb0809259cd",
+  "label": "FRESH_2EPOCH_REPRODUCTION",
+  "lost_historical_epoch2_sha256": "73c91f162a970cc41c3b0b8ef83ede36ebd6fcda100a6712320482b4b657100b",
+  "reproduction_optimizer": "adamw_torch",
+  "train_sha256": "9a1ca7c8dc559cb6a78d4dc773c40eee085b61588f6edc8f0f87a1f9f9875285",
+  "validation_sha256": "cdbb914443591817d056e76ecd3cc59e28c7e95de526c5c0397c35763d2fc9ba"
+}

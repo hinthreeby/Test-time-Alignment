@@ -1,0 +1,14 @@
+metric,value
+clean pool exact-hash,36930
+"- strong-normalized (lower/punct/space) match to a round0 prompt WITH usable text (5,146)",21
+after 4.1,36909
+- duplicates inside the pool after strong normalization,25
+after within-pool dedup,36884
+"TF-IDF word 1-2gram cosine, max similarity to round0 (5,146): full pool",
+  quantiles p50 / p90 / p99 / max,0.145 / 0.294 / 0.574 / 0.987
+  count > 0.9 (full pool),9
+  count > 0.8 (full pool),36
+sample 2000: quantiles p50/p90/p99/max,0.147 / 0.296 / 0.581 / 0.814
+sample 2000: count > 0.9,0
+BLOCKED_BY_HOLDOUT: near-dup against the 783 round0 test prompts without cached text (483 reserve + 300 FINAL_HOLDOUT),NOT_DONE
+pool after near-dup removal (exact-norm + within-pool dedup + cosine>0.9),36875

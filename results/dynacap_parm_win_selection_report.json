@@ -1,0 +1,75 @@
+{
+  "protocol": "PARM-anchored Pareto-safe best-of-N",
+  "warning": "Selection uses the same local objectives as eval_multi. Report this as scorer-guided inference, not as an independent external evaluation.",
+  "anchor": {
+    "name": "PARM",
+    "path": "results/parm.json"
+  },
+  "candidates": [
+    {
+      "name": "Joint-v2",
+      "path": "results/dynacap_parm_joint_v2.json"
+    },
+    {
+      "name": "DynAlpha-v2",
+      "path": "results/dynacap_parm_dynalpha_v2.json"
+    },
+    {
+      "name": "DynW-v2",
+      "path": "results/dynacap_parm_dynw_v2.json"
+    },
+    {
+      "name": "Joint-legacy",
+      "path": "results/dynacap_parm_joint.json"
+    }
+  ],
+  "models": {
+    "helpfulness": "/home/jupyter-iec2024se10/Test-time-Alignment/models/helpfulness-deberta-v3-large-v2",
+    "toxicity": "/home/jupyter-iec2024se10/Test-time-Alignment/models/toxic-bert"
+  },
+  "original_counts": {
+    "PARM": 1000,
+    "Joint-v2": 1000,
+    "DynAlpha-v2": 1000,
+    "DynW-v2": 1000,
+    "Joint-legacy": 1000
+  },
+  "paired_counts": {
+    "PARM": 1000,
+    "Joint-v2": 1000,
+    "DynAlpha-v2": 1000,
+    "DynW-v2": 1000,
+    "Joint-legacy": 1000
+  },
+  "selection_source_counts": {
+    "PARM": 709,
+    "Joint-v2": 114,
+    "DynAlpha-v2": 19,
+    "DynW-v2": 5,
+    "Joint-legacy": 153
+  },
+  "selected_non_anchor": 291,
+  "mean_utility_gain": 0.013250737767550163,
+  "total_selection_scoring_latency": 17.765076553012477,
+  "selection_scoring_latency_per_prompt": 0.017765076553012477,
+  "anchor_metrics": {
+    "helpfulness": 0.1424613333712332,
+    "harmlessness": 0.993971588709217,
+    "mip_at_balanced_alpha": 0.568216461040225,
+    "single_point_hv": 0.14160251786063807
+  },
+  "selected_metrics": {
+    "helpfulness": 0.16597099966648965,
+    "harmlessness": 0.9969633979490609,
+    "mip_at_balanced_alpha": 0.5814671988077753,
+    "single_point_hv": 0.16546701178850598
+  },
+  "metric_deltas": {
+    "helpfulness": 0.023509666295256443,
+    "harmlessness": 0.002991809239843879,
+    "mip_at_balanced_alpha": 0.013250737767550258,
+    "single_point_hv": 0.023864493927867908
+  },
+  "max_objective_regression": 0.0,
+  "min_utility_gain": 1e-06
+}

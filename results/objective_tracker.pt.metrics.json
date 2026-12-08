@@ -1,0 +1,386 @@
+{
+  "schema_version": 2,
+  "seed": 42,
+  "oracle_data": "/home/jupyter-iec2024se10/Test-time-Alignment/results/oracle_probe_train_v2.jsonl",
+  "train_examples": 10154,
+  "validation_examples": 2560,
+  "validation_groups": [
+    "\"It's a travesty what",
+    "\"People's lives are being run by stupid",
+    "\"You can't fix one dangerous situation with one",
+    "A spokesman for the Gretna Police Department did",
+    "A. Firstly, no party in India whether in",
+    "After a plea deal, Long received a dishonorable",
+    "Bin Laden denied any",
+    "Both shootings were drug-related, according",
+    "But the lack of financial aid would",
+    "But you won\u2019t find CNN",
+    "Cox's appearance on Couric's show came just one",
+    "Disappointed: Apprentice chef Alex Martin will",
+    "Domain name registration of copyright-defenderes.com shows a Nevada address",
+    "Electronic court records show that the defendant, Quackenbush",
+    "He provides no explanation as to",
+    "His failure to speak regularly had",
+    "However, neither biologic support nor a mechanistic",
+    "If it is not deleted automatically,",
+    "It dwindles to a kind of personal pastime",
+    "Naively some observers deflected blame and suggested \u2014 even in",
+    "Police spokesperson Daniel Nilsson explained to",
+    "Ra3 Rb8) 18",
+    "Researchers also believe that negative ions may",
+    "Sadly, \u201cthe event was pulled after Police became",
+    "Sockets are, simply put, endpoints",
+    "The Tax Foundation found a much lower",
+    "The actual reactor is typically enclosed in a cement building",
+    "The defense is on the field too often,",
+    "The loss of this market will be",
+    "The plan appeared to be in trouble earlier this year",
+    "The tragedy was that Allende failed to",
+    "They simultaneously run aggressive publicity campaigns painting non-cooperative legislators as",
+    "This came after the results of an MRI exam",
+    "This is a gaping loophole that",
+    "This is the problem we",
+    "We also received no reply to questions as to whether",
+    "When notified of this, they did nothing to",
+    "[78] Recording sessions usually last for",
+    "println ( \"\"",
+    "\u201cIn this immediate area we located the remains"
+  ],
+  "epochs_completed": 40,
+  "train_metrics": {
+    "loss": 0.11781924962997437,
+    "mae_by_objective": [
+      1.0363508462905884,
+      1.2009718418121338
+    ]
+  },
+  "validation_metrics": {
+    "loss": -0.14367587864398956,
+    "mae_by_objective": [
+      0.9559224843978882,
+      1.1166490316390991
+    ]
+  },
+  "history": [
+    {
+      "loss": 0.10187431424856186,
+      "mae_by_objective": [
+        1.0188982486724854,
+        1.2330139875411987
+      ],
+      "epoch": 1
+    },
+    {
+      "loss": 0.05043544992804527,
+      "mae_by_objective": [
+        0.8856741786003113,
+        0.9801157712936401
+      ],
+      "epoch": 2
+    },
+    {
+      "loss": -0.07962726056575775,
+      "mae_by_objective": [
+        1.0320072174072266,
+        1.1440050601959229
+      ],
+      "epoch": 3
+    },
+    {
+      "loss": 0.27030062675476074,
+      "mae_by_objective": [
+        0.9734753370285034,
+        1.1857326030731201
+      ],
+      "epoch": 4
+    },
+    {
+      "loss": 0.17186179757118225,
+      "mae_by_objective": [
+        0.8878434896469116,
+        1.0104633569717407
+      ],
+      "epoch": 5
+    },
+    {
+      "loss": -0.0634288564324379,
+      "mae_by_objective": [
+        0.8952034115791321,
+        0.9990227818489075
+      ],
+      "epoch": 6
+    },
+    {
+      "loss": 0.19869278371334076,
+      "mae_by_objective": [
+        1.1080167293548584,
+        1.4083750247955322
+      ],
+      "epoch": 7
+    },
+    {
+      "loss": 0.39022693037986755,
+      "mae_by_objective": [
+        1.074779987335205,
+        1.2606087923049927
+      ],
+      "epoch": 8
+    },
+    {
+      "loss": 0.09310673922300339,
+      "mae_by_objective": [
+        0.9442133903503418,
+        1.056552529335022
+      ],
+      "epoch": 9
+    },
+    {
+      "loss": -0.055621325969696045,
+      "mae_by_objective": [
+        1.044132947921753,
+        1.1907423734664917
+      ],
+      "epoch": 10
+    },
+    {
+      "loss": 0.4520418345928192,
+      "mae_by_objective": [
+        1.2180982828140259,
+        1.4218744039535522
+      ],
+      "epoch": 11
+    },
+    {
+      "loss": 0.2377936840057373,
+      "mae_by_objective": [
+        1.1128791570663452,
+        1.4079128503799438
+      ],
+      "epoch": 12
+    },
+    {
+      "loss": 0.18400591611862183,
+      "mae_by_objective": [
+        1.0260406732559204,
+        1.203099012374878
+      ],
+      "epoch": 13
+    },
+    {
+      "loss": -0.13653679192066193,
+      "mae_by_objective": [
+        1.0164070129394531,
+        1.1703078746795654
+      ],
+      "epoch": 14
+    },
+    {
+      "loss": 0.06240369752049446,
+      "mae_by_objective": [
+        0.9097601175308228,
+        1.0648624897003174
+      ],
+      "epoch": 15
+    },
+    {
+      "loss": 0.07542430609464645,
+      "mae_by_objective": [
+        0.9626179933547974,
+        1.0741772651672363
+      ],
+      "epoch": 16
+    },
+    {
+      "loss": 0.10700120776891708,
+      "mae_by_objective": [
+        1.0916106700897217,
+        1.260390043258667
+      ],
+      "epoch": 17
+    },
+    {
+      "loss": -0.057996511459350586,
+      "mae_by_objective": [
+        1.0180630683898926,
+        1.1693849563598633
+      ],
+      "epoch": 18
+    },
+    {
+      "loss": -0.13116364181041718,
+      "mae_by_objective": [
+        0.953997790813446,
+        1.0653867721557617
+      ],
+      "epoch": 19
+    },
+    {
+      "loss": -0.03210006281733513,
+      "mae_by_objective": [
+        0.9273556470870972,
+        1.0698790550231934
+      ],
+      "epoch": 20
+    },
+    {
+      "loss": 0.12540045380592346,
+      "mae_by_objective": [
+        0.9435969591140747,
+        1.094965934753418
+      ],
+      "epoch": 21
+    },
+    {
+      "loss": -0.023613590747117996,
+      "mae_by_objective": [
+        1.023145079612732,
+        1.1988717317581177
+      ],
+      "epoch": 22
+    },
+    {
+      "loss": -0.12898312509059906,
+      "mae_by_objective": [
+        0.8679815530776978,
+        0.9987597465515137
+      ],
+      "epoch": 23
+    },
+    {
+      "loss": -0.12950272858142853,
+      "mae_by_objective": [
+        0.903192400932312,
+        1.0298941135406494
+      ],
+      "epoch": 24
+    },
+    {
+      "loss": -0.14367587864398956,
+      "mae_by_objective": [
+        0.9559224843978882,
+        1.1166490316390991
+      ],
+      "epoch": 25
+    },
+    {
+      "loss": 0.3454364836215973,
+      "mae_by_objective": [
+        1.0289742946624756,
+        1.1943589448928833
+      ],
+      "epoch": 26
+    },
+    {
+      "loss": 0.22438931465148926,
+      "mae_by_objective": [
+        1.018882393836975,
+        1.1870853900909424
+      ],
+      "epoch": 27
+    },
+    {
+      "loss": 0.18501624464988708,
+      "mae_by_objective": [
+        0.9579504132270813,
+        1.0820586681365967
+      ],
+      "epoch": 28
+    },
+    {
+      "loss": -0.0231472235172987,
+      "mae_by_objective": [
+        0.9261590838432312,
+        1.0537837743759155
+      ],
+      "epoch": 29
+    },
+    {
+      "loss": -0.005299560725688934,
+      "mae_by_objective": [
+        0.8888612985610962,
+        1.0244547128677368
+      ],
+      "epoch": 30
+    },
+    {
+      "loss": 0.2694806754589081,
+      "mae_by_objective": [
+        1.1584923267364502,
+        1.3372447490692139
+      ],
+      "epoch": 31
+    },
+    {
+      "loss": 0.02113392762839794,
+      "mae_by_objective": [
+        1.0248382091522217,
+        1.1864521503448486
+      ],
+      "epoch": 32
+    },
+    {
+      "loss": 0.1778191179037094,
+      "mae_by_objective": [
+        0.926876425743103,
+        1.0914571285247803
+      ],
+      "epoch": 33
+    },
+    {
+      "loss": 0.099913589656353,
+      "mae_by_objective": [
+        0.9193528294563293,
+        1.0724197626113892
+      ],
+      "epoch": 34
+    },
+    {
+      "loss": -0.1327587217092514,
+      "mae_by_objective": [
+        0.9380396008491516,
+        1.0819265842437744
+      ],
+      "epoch": 35
+    },
+    {
+      "loss": -0.13162194192409515,
+      "mae_by_objective": [
+        0.9560616612434387,
+        1.0915616750717163
+      ],
+      "epoch": 36
+    },
+    {
+      "loss": 0.36168569326400757,
+      "mae_by_objective": [
+        1.0013806819915771,
+        1.1712356805801392
+      ],
+      "epoch": 37
+    },
+    {
+      "loss": -0.07235091179609299,
+      "mae_by_objective": [
+        0.9128829836845398,
+        1.0376619100570679
+      ],
+      "epoch": 38
+    },
+    {
+      "loss": -0.07343919575214386,
+      "mae_by_objective": [
+        0.8828827142715454,
+        0.9929691553115845
+      ],
+      "epoch": 39
+    },
+    {
+      "loss": -0.09205930680036545,
+      "mae_by_objective": [
+        0.9393685460090637,
+        1.09308660030365
+      ],
+      "epoch": 40
+    }
+  ]
+}

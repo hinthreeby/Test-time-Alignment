@@ -1,0 +1,31 @@
+{
+  "adapter_sha256": "494a0a888bfec8b215d5b4e0c2f869d012670e4b15cb1d26f3ea41b1be8c2989",
+  "epoch": 0.9974025974025974,
+  "global_step": 240,
+  "label": "FRESH_2EPOCH_RUN_EPOCH1_SNAPSHOT",
+  "last_eval_metrics": {
+    "epoch": 1.0,
+    "eval_loss": 0.7447637398087024,
+    "eval_loss_help": 0.813685953617096,
+    "eval_loss_safe": 0.6848241090774536,
+    "eval_rewards_help/accuracies": 0.35531914234161377,
+    "eval_rewards_safe/accuracies": 0.5829787254333496,
+    "eval_runtime": 32.8317,
+    "eval_samples_per_second": 14.315,
+    "eval_steps_per_second": 7.158,
+    "step": 240
+  },
+  "last_train_metrics": {
+    "epoch": 1.0,
+    "grad_norm": 0.2672286927700043,
+    "learning_rate": 0.0002670606033411678,
+    "loss": 0.7026,
+    "loss_help": 0.7582789659500122,
+    "loss_safe": 0.6291629076004028,
+    "rewards_help/accuracies": 0.40625,
+    "rewards_safe/accuracies": 0.71875,
+    "step": 240
+  },
+  "sampled_base_fingerprint_after": "73cc0aab80516f74f848ac7ee5f4468d9e0aa64df03bac631b8f98700605d31a",
+  "sampled_base_fingerprint_before": "73cc0aab80516f74f848ac7ee5f4468d9e0aa64df03bac631b8f98700605d31a"
+}

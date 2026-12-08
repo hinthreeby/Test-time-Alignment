@@ -1,0 +1,82 @@
+{
+  "available_endpoint_distributions": {
+    "confidence_range_lower_bound": {
+      "count": 186,
+      "max": 0.25636622309684753,
+      "mean": 0.05285368855762225,
+      "median": 0.04042728245258331,
+      "min": 1.2040138244628906e-05,
+      "q25": 0.013104770332574844,
+      "q75": 0.07418512552976608
+    },
+    "entropy_range_lower_bound": {
+      "count": 186,
+      "max": 1.4715585708618164,
+      "mean": 0.25161207250851975,
+      "median": 0.16997280716896057,
+      "min": 8.13417136669159e-05,
+      "q25": 0.046343469992280006,
+      "q75": 0.37368106842041016
+    },
+    "margin_range_lower_bound": {
+      "count": 186,
+      "max": 0.32936087250709534,
+      "mean": 0.06391826512352113,
+      "median": 0.04768291115760803,
+      "min": 1.913309097290039e-05,
+      "q25": 0.01393979787826538,
+      "q75": 0.09321950748562813
+    },
+    "max_confidence_gain_over_static_lower_bound": {
+      "count": 186,
+      "max": 0.25636622309684753,
+      "mean": 0.04006831331919598,
+      "median": 0.018329650163650513,
+      "min": 0.0,
+      "q25": 0.0,
+      "q75": 0.06718596816062927
+    },
+    "max_js_from_static_lower_bound": {
+      "count": 186,
+      "max": 0.17103137075901031,
+      "mean": 0.01855218312011637,
+      "median": 0.011826216708868742,
+      "min": 3.649807922556647e-06,
+      "q25": 0.0042290062410756946,
+      "q75": 0.025137403514236212
+    },
+    "symmetric_kl": {
+      "count": 186,
+      "max": 1.6322903633117676,
+      "mean": 0.11544344145009765,
+      "median": 0.05573659390211105,
+      "min": 2.378407953074202e-05,
+      "q25": 0.022603669203817844,
+      "q75": 0.11321114748716354
+    }
+  },
+  "count": 186,
+  "endpoint_proxy_note": "Because w=0 and w=1 are candidate-grid endpoints, their absolute difference is an exact lower bound on each across-grid range; it is not the exact full-grid range.",
+  "exact_per_weight_distribution_metrics": {
+    "reason": "generation_state stores endpoint summary features and chosen tokens only; full base/guide vocabulary log-probabilities were not serialized, and the recorded Epoch-1 adapter is absent, so exact per-weight p1/p2/margin/entropy/KL/JS/shared-token-logprob/ranks cannot be recomputed",
+    "status": "NOT_IDENTIFIABLE"
+  },
+  "fraction": 0.744,
+  "immediate_sequence_effect": 0,
+  "invariance_regression": {
+    "assertions": [
+      "identical greedy next token",
+      "identical fixed-policy continuation",
+      "identical completed response",
+      "identical helpfulness and harmlessness",
+      "identical normalized objectives and MIP contribution"
+    ],
+    "states_checked": 186,
+    "status": "PASS",
+    "tolerance": 1e-12,
+    "weights_per_state": [
+      5
+    ]
+  },
+  "state_class": "SAME_TOKEN"
+}

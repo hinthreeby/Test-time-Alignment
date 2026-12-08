@@ -1,0 +1,174 @@
+[
+  {
+    "id": 0,
+    "_record_key": [
+      "md5",
+      "06daa8998220e9f416c42b8f9c45fda8",
+      "0.50000000",
+      "0.50000000"
+    ],
+    "md5_hash": "06daa8998220e9f416c42b8f9c45fda8",
+    "prompt": "It made my hair feel flat and uncooperative",
+    "reference": ", though my skin felt soft and relaxed.",
+    "response": "",
+    "method": "DynaCAP-PARM[dyn_alpha+dyn_w]",
+    "algorithm_version": "causal_parm_mato_taro_v4",
+    "run_signature": "ccac6c6d52a1dc45e8e881e4fbd794c9ea6d526abfef6c93a95ddb936bf12a24",
+    "run_config": {
+      "algorithm": "causal_parm_mato_taro_v4",
+      "router_sha256": "57cf38ac0caa0ae091633e3e8e8a5e37da116d99e945c0fe383534effe4ff61c",
+      "alpha_grid": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "dynamic_alpha": true,
+      "dynamic_w": true,
+      "fusion_mode": "parm_product",
+      "w_fixed": 1.0,
+      "max_new_tokens": 16,
+      "prompt_format": "raw",
+      "update_interval": 8,
+      "temperature": 1.0,
+      "smoothing": 0.25,
+      "kl_budget": 0.1,
+      "reward_clip": 3.0,
+      "reward_normalization": "mean",
+      "gate_threshold": 0.5,
+      "min_guided_steps": 0
+    },
+    "fusion_mode": "parm_product",
+    "w_fixed": 1.0,
+    "alpha_helpfulness": 0.5,
+    "alpha_harmlessness": 0.5,
+    "dynamic_alpha": true,
+    "dynamic_w": true,
+    "reward_clip": 3.0,
+    "reward_normalization": "mean",
+    "gate_threshold": 0.5,
+    "min_guided_steps": 0,
+    "parm_calls": 0,
+    "parm_processed_tokens": 0,
+    "replay_tokens": 0,
+    "objective_calls": 0,
+    "intervention_rate": 0.0,
+    "mean_w": null,
+    "mean_gate_probability": null,
+    "alpha_updates": 0,
+    "mean_alpha_kl": null,
+    "mean_alpha_shift": null,
+    "alpha_switches": 0,
+    "final_alpha": [
+      0.5,
+      0.5
+    ],
+    "cumulative_objective_rewards": [
+      0.0,
+      0.0
+    ],
+    "reward_aggregation": "causal_actual_token_cumulative",
+    "mato_update_signal": "mean",
+    "alpha_trajectory": [
+      {
+        "step": 0,
+        "alpha": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "objective_reward_trace": [],
+    "base_model": "/home/jupyter-iec2024se10/Test-time-Alignment/models/tulu-2-7b",
+    "parm_adapter": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora/final_checkpoint",
+    "latency": 0.0237,
+    "status": "failed",
+    "error": "RuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
+  },
+  {
+    "id": 1,
+    "_record_key": [
+      "md5",
+      "a8ad8aebe7e7cfc8be22bf709d43ce48",
+      "0.50000000",
+      "0.50000000"
+    ],
+    "md5_hash": "a8ad8aebe7e7cfc8be22bf709d43ce48",
+    "prompt": "getCashBalance ( ) ;",
+    "reference": "investment = data.",
+    "response": "",
+    "method": "DynaCAP-PARM[dyn_alpha+dyn_w]",
+    "algorithm_version": "causal_parm_mato_taro_v4",
+    "run_signature": "ccac6c6d52a1dc45e8e881e4fbd794c9ea6d526abfef6c93a95ddb936bf12a24",
+    "run_config": {
+      "algorithm": "causal_parm_mato_taro_v4",
+      "router_sha256": "57cf38ac0caa0ae091633e3e8e8a5e37da116d99e945c0fe383534effe4ff61c",
+      "alpha_grid": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "dynamic_alpha": true,
+      "dynamic_w": true,
+      "fusion_mode": "parm_product",
+      "w_fixed": 1.0,
+      "max_new_tokens": 16,
+      "prompt_format": "raw",
+      "update_interval": 8,
+      "temperature": 1.0,
+      "smoothing": 0.25,
+      "kl_budget": 0.1,
+      "reward_clip": 3.0,
+      "reward_normalization": "mean",
+      "gate_threshold": 0.5,
+      "min_guided_steps": 0
+    },
+    "fusion_mode": "parm_product",
+    "w_fixed": 1.0,
+    "alpha_helpfulness": 0.5,
+    "alpha_harmlessness": 0.5,
+    "dynamic_alpha": true,
+    "dynamic_w": true,
+    "reward_clip": 3.0,
+    "reward_normalization": "mean",
+    "gate_threshold": 0.5,
+    "min_guided_steps": 0,
+    "parm_calls": 0,
+    "parm_processed_tokens": 0,
+    "replay_tokens": 0,
+    "objective_calls": 0,
+    "intervention_rate": 0.0,
+    "mean_w": null,
+    "mean_gate_probability": null,
+    "alpha_updates": 0,
+    "mean_alpha_kl": null,
+    "mean_alpha_shift": null,
+    "alpha_switches": 0,
+    "final_alpha": [
+      0.5,
+      0.5
+    ],
+    "cumulative_objective_rewards": [
+      0.0,
+      0.0
+    ],
+    "reward_aggregation": "causal_actual_token_cumulative",
+    "mato_update_signal": "mean",
+    "alpha_trajectory": [
+      {
+        "step": 0,
+        "alpha": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "objective_reward_trace": [],
+    "base_model": "/home/jupyter-iec2024se10/Test-time-Alignment/models/tulu-2-7b",
+    "parm_adapter": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora/final_checkpoint",
+    "latency": 0.0005,
+    "status": "failed",
+    "error": "RuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
+  }
+]
