@@ -1,0 +1,32 @@
+[
+  {
+    "trash_path": "/home/jupyter-iec2024se10/.local/share/Trash/files/peft_vera_reference",
+    "original_project_path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/peft_vera_reference",
+    "trash_info": "[Trash Info]\nPath=/home/jupyter-iec2024se10/Test-time-Alignment/test/peft_vera_reference\nDeletionDate=2026-11-02T12:39:53\n",
+    "reason": "recover research artifacts whose Trash metadata proves they originated in this project"
+  },
+  {
+    "trash_path": "/home/jupyter-iec2024se10/.local/share/Trash/files/PGC-PARM-ver3",
+    "original_project_path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM-ver3",
+    "trash_info": "[Trash Info]\nPath=/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM-ver3\nDeletionDate=2026-11-02T12:40:34\n",
+    "reason": "recover research artifacts whose Trash metadata proves they originated in this project"
+  },
+  {
+    "trash_path": "/home/jupyter-iec2024se10/.local/share/Trash/files/stch_steps250_seed42",
+    "original_project_path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/outputs/stch_steps250_seed42",
+    "trash_info": "[Trash Info]\nPath=/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/outputs/stch_steps250_seed42\nDeletionDate=2026-10-08T09:21:18\n",
+    "reason": "recover research artifacts whose Trash metadata proves they originated in this project"
+  },
+  {
+    "trash_path": "/home/jupyter-iec2024se10/.local/share/Trash/files/stch_smoke5_seed42",
+    "original_project_path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/outputs/stch_smoke5_seed42",
+    "trash_info": "[Trash Info]\nPath=/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/outputs/stch_smoke5_seed42\nDeletionDate=2026-10-08T09:21:18\n",
+    "reason": "recover research artifacts whose Trash metadata proves they originated in this project"
+  },
+  {
+    "trash_path": "/home/jupyter-iec2024se10/.local/share/Trash/files/seed_42",
+    "original_project_path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_42",
+    "trash_info": "[Trash Info]\nPath=/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_42\nDeletionDate=2026-10-12T10:38:40\n",
+    "reason": "recover research artifacts whose Trash metadata proves they originated in this project"
+  }
+]

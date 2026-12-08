@@ -1,0 +1,17 @@
+a91f6d4c5 add PGC-PARM experiments and full500 evaluation
+abcdfc958 test projected gradient correction on grid11
+14bf67b6b evaluate single STCH on eleven preferences
+59bfb7d3b evaluate preference-anchored STCH loop
+9636bebe7 evaluate STCH-PARM on dev100
+4b8e8d39a snapshot STCH-PARM experiments
+9f8107893 update
+d2dc22e42 update
+08bd4dd6a find root cause for lambda collapse
+73d150280 update
+d2912fa11 parm taro full eval
+55a767814 update sadedecoding
+159b4eca6 run full test of router
+91f48bb2d add router
+a0f0bf49d add data for router
+e3a05384c new CD
+6d9e82ecf Initial commit: test-time alignment project

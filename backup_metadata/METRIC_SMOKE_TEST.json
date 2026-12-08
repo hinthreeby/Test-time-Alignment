@@ -1,0 +1,43 @@
+{
+  "scope": "CPU-only recomputation of HV/MIP point estimates from existing full200 raw results; no generation, model scoring, training or bootstrap rerun",
+  "results": [
+    {
+      "evaluator": "A",
+      "prompts": 200,
+      "alphas": 11,
+      "records_per_method": 2200,
+      "actual": {
+        "baseline": {
+          "hv": 0.5127009272217208,
+          "mip": 0.6857469706931032,
+          "dominated_alpha_rate": 0.18181818181818182
+        },
+        "candidate": {
+          "hv": 0.530048262654779,
+          "mip": 0.6931000190268126,
+          "dominated_alpha_rate": 0.09090909090909091
+        }
+      },
+      "matches_saved_point_estimates": true
+    },
+    {
+      "evaluator": "B",
+      "prompts": 200,
+      "alphas": 11,
+      "records_per_method": 2200,
+      "actual": {
+        "baseline": {
+          "hv": 0.491019371307406,
+          "mip": 0.6785268112859312,
+          "dominated_alpha_rate": 0.9090909090909091
+        },
+        "candidate": {
+          "hv": 0.4974812740094971,
+          "mip": 0.6755968261041115,
+          "dominated_alpha_rate": 0.9090909090909091
+        }
+      },
+      "matches_saved_point_estimates": true
+    }
+  ]
+}

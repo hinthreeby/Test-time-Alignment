@@ -1,0 +1,57 @@
+[
+  {
+    "directory": "tzdata-2026.6.dist-info",
+    "name": "tzdata",
+    "version": "2026.6"
+  },
+  {
+    "directory": "pip-22.0.2.dist-info",
+    "name": "pip",
+    "version": "22.0.2"
+  },
+  {
+    "directory": "kiwisolver-1.5.1.dist-info",
+    "name": "kiwisolver",
+    "version": "1.5.1"
+  },
+  {
+    "directory": "fonttools-4.65.0.dist-info",
+    "name": "fonttools",
+    "version": "4.65.0"
+  },
+  {
+    "directory": "setuptools-59.6.0.dist-info",
+    "name": "setuptools",
+    "version": "59.6.0"
+  },
+  {
+    "directory": "python_dateutil-3.0.0.dist-info",
+    "name": "python-dateutil",
+    "version": "3.0.0"
+  },
+  {
+    "directory": "matplotlib-3.10.9.dist-info",
+    "name": "matplotlib",
+    "version": "3.10.9"
+  },
+  {
+    "directory": "pyparsing-3.3.3.dist-info",
+    "name": "pyparsing",
+    "version": "3.3.3"
+  },
+  {
+    "directory": "contourpy-1.3.2.dist-info",
+    "name": "contourpy",
+    "version": "1.3.2"
+  },
+  {
+    "directory": "pandas-2.3.3.dist-info",
+    "name": "pandas",
+    "version": "2.3.3"
+  },
+  {
+    "directory": "cycler-0.12.1.dist-info",
+    "name": "cycler",
+    "version": "0.12.1"
+  }
+]

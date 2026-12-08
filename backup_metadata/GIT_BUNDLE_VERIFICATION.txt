@@ -1,0 +1,5 @@
+/tmp/mord-backup-20261208/staging/backup_metadata/history/unpushed-commits.bundle is okay
+The bundle contains this ref:
+a91f6d4c50a30d152f85031815b6a1094292c4fe HEAD
+The bundle requires this ref:
+9f8107893391cdcae1704c1588041fb0809259cd 

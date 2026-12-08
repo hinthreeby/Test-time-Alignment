@@ -1,0 +1,93 @@
+[
+  {
+    "path": "PARM_TARO",
+    "target": "Method/PARM_TARO",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "results/router_v2",
+    "target": "../Method/PARM_TARO/results/router_v2",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/router_v2",
+    "exists": false,
+    "inside_project": true
+  },
+  {
+    "path": "results/parm_taro",
+    "target": "../Method/PARM_TARO/results/parm_taro",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "models/safe-rlhf-source/.dockerignore",
+    "target": ".gitignore",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/models/safe-rlhf-source/.gitignore",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "models/safe-rlhf-source/scripts/sft.sh",
+    "target": "sft-deepspeed.sh",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/models/safe-rlhf-source/scripts/sft-deepspeed.sh",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora_epoch2_fresh/preflight_work/data/train.json",
+    "target": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/train.json",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/train.json",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora_epoch2_fresh/preflight_work/data/dev.json",
+    "target": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/validation.json",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/validation.json",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora_epoch2_fresh/work/data/train.json",
+    "target": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/train.json",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/train.json",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora_epoch2_fresh/work/data/dev.json",
+    "target": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/validation.json",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/validation.json",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/.venv/lib64",
+    "target": "lib",
+    "resolved": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/.venv/lib",
+    "exists": true,
+    "inside_project": true
+  },
+  {
+    "path": "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/.venv/bin/python3.10",
+    "target": "python3",
+    "resolved": "/usr/bin/python3.10",
+    "exists": true,
+    "inside_project": false
+  },
+  {
+    "path": "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/.venv/bin/python",
+    "target": "python3",
+    "resolved": "/usr/bin/python3.10",
+    "exists": true,
+    "inside_project": false
+  },
+  {
+    "path": "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/.venv/bin/python3",
+    "target": "/usr/bin/python3",
+    "resolved": "/usr/bin/python3.10",
+    "exists": true,
+    "inside_project": false
+  }
+]

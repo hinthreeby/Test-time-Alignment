@@ -1,0 +1,8 @@
+{
+  "snapshot_entries": 21,
+  "unique_files": 21,
+  "unique_bytes": 26958452335,
+  "redownloadable": 21,
+  "pending_or_missing": [],
+  "scope": "all existing snapshot files in user-owned Hugging Face hub cache; Xet transport chunks and package caches are not trained artifacts"
+}

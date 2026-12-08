@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "custom_source": "recovered_git/VARM/62a2fc13f3eecc7b2ba962ea0b8473b7a680642d",
+  "tiny_cpu_forward": true,
+  "tiny_cpu_adapter_save_reload_logits_equal": true,
+  "trained_cached_adapter_files": 11,
+  "distinct_cached_weight_sha256": [
+    "8bcbeee0d36dd6b9339f8dbe570e5dfa7d4ba6c07a0773e2bba423b8d8688fc1"
+  ],
+  "trained_projection_tensors": {
+    "base_model.model.pref_vera_A": [
+      256,
+      4096
+    ],
+    "base_model.model.pref_vera_B": [
+      4096,
+      256
+    ]
+  },
+  "trained_tensor_count": 194,
+  "trained_tensors_finite": true,
+  "scope": "tiny randomly initialized CPU Llama smoke and inspection of real cached trained adapter tensors; no 7B model load, no real generation/evaluation/training resume tested"
+}

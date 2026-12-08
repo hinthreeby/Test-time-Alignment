@@ -1,0 +1,12 @@
+{
+  "original_environments_changed": false,
+  "restoration_lock": "genarm/environment-restoration.yml",
+  "only_pin_change": {
+    "package": "httpcore",
+    "original": "1.0.5",
+    "restoration": "1.0.9"
+  },
+  "reason": "original httpcore 1.0.5 requires h11<0.15 but prefix has h11 0.16.0",
+  "verification": "PYTHONNOUSERSITE=1, temporary httpcore overlay under /tmp: pip check reported No broken requirements found. Tiny CPU PrefVeRA passed with original isolated research packages. Full clean environment creation not executed.",
+  "disable_user_site": "PYTHONNOUSERSITE=1"
+}

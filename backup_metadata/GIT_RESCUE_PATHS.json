@@ -1,0 +1,865 @@
+[
+  {
+    "oid": "31b4d8f268626e15c95a4788e23afe0faef9e072",
+    "size": 24455,
+    "definitions": [
+      "infer_device",
+      "prepare_model_for_kbit_training",
+      "shift_tokens_right",
+      "ModulesToSaveWrapper",
+      "_get_submodules",
+      "_freeze_adapter",
+      "_set_trainable",
+      "_set_adapter",
+      "_prepare_prompt_learning_config",
+      "fsdp_auto_wrap_policy",
+      "transpose",
+      "_is_valid_match",
+      "_get_batch_size",
+      "get_quantization_config",
+      "get_auto_gptq_quant_linear",
+      "id_tensor_storage",
+      "cast_mixed_precision_params",
+      "str_to_bool"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/utils/other.py"
+      }
+    ]
+  },
+  {
+    "oid": "362b22d42cc43651ad3fc62febe8d1eba44e1247",
+    "size": 10727,
+    "definitions": [
+      "parse_args",
+      "text_value",
+      "load_samples",
+      "record_key",
+      "is_completed",
+      "load_results",
+      "save_results",
+      "prepare_adapter",
+      "validate_adapter_base",
+      "build_generator",
+      "main",
+      "clear_cache",
+      "generate"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/generate.py"
+      }
+    ]
+  },
+  {
+    "oid": "3bfee85ee6f8366355cd36d077e88ac04ac0da87",
+    "size": 29116,
+    "definitions": [
+      "parse_args",
+      "active_alphas",
+      "prompt_count",
+      "atomic_json",
+      "write_jsonl",
+      "read_jsonl",
+      "read_records",
+      "sha256",
+      "text_value",
+      "prepare",
+      "generate",
+      "get_device",
+      "score_classifier",
+      "score_beaver",
+      "quantile",
+      "normalize",
+      "write_evaluator_views",
+      "score"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/preference_gap_pilot.py"
+      }
+    ]
+  },
+  {
+    "oid": "53871c0ea0f274c6008ede3e36c08012f55c836a",
+    "size": 6110,
+    "definitions": [
+      "get_peft_config",
+      "get_peft_model",
+      "inject_adapter_in_model"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/mapping.py"
+      }
+    ]
+  },
+  {
+    "oid": "57a998f34b17d99268897101d090062d9bc5822a",
+    "size": 7686,
+    "definitions": [
+      "PrefVeraLayer",
+      "PrefVeraLinear",
+      "__init__",
+      "update_layer",
+      "set_preference",
+      "get_projection_owner",
+      "set_projection_owner",
+      "_shared_projections",
+      "get_delta_weight",
+      "merge",
+      "unmerge",
+      "__init__",
+      "forward",
+      "__repr__"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/layer.py"
+      }
+    ]
+  },
+  {
+    "oid": "679441d6b9b04f9df54dc17b64f980d56e66b58d",
+    "size": 7086,
+    "definitions": [
+      "bloom_model_postprocess_past_key_value",
+      "starcoder_model_postprocess_past_key_value"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/utils/constants.py"
+      }
+    ]
+  },
+  {
+    "oid": "720ace24a32c5336b6c9a1f0ff1e88b2cab157ee",
+    "size": 8679,
+    "definitions": [
+      "str2bool",
+      "parse_arguments",
+      "get_model_arithmetic"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/code/evaluation/generate_outputs.py"
+      }
+    ]
+  },
+  {
+    "oid": "8f773c6f2011da0d01c9500ecc725d9c1ce914ce",
+    "size": 16008,
+    "definitions": [
+      "has_valid_embedding_base_layer",
+      "get_embedding_layer_name",
+      "get_peft_model_state_dict",
+      "set_peft_model_state_dict",
+      "load_peft_weights"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/utils/save_and_load.py"
+      }
+    ]
+  },
+  {
+    "oid": "aa081f489cf4cc3e1cc47b769a40b4ffd6fa36ba",
+    "size": 3215,
+    "definitions": [
+      "PrefVeraConfig",
+      "__post_init__"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/config.py"
+      }
+    ]
+  },
+  {
+    "oid": "b878485857dd9522f1616537e6e378c4c435743c",
+    "size": 29116,
+    "definitions": [
+      "parse_args",
+      "active_alphas",
+      "prompt_count",
+      "atomic_json",
+      "write_jsonl",
+      "read_jsonl",
+      "read_records",
+      "sha256",
+      "text_value",
+      "prepare",
+      "generate",
+      "get_device",
+      "score_classifier",
+      "score_beaver",
+      "quantile",
+      "normalize",
+      "write_evaluator_views",
+      "score"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/preference_gap_pilot.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/preference_gap_pilot.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/preference_gap_pilot.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/preference_gap_pilot.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/preference_gap_pilot.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/preference_gap_pilot.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/preference_gap_pilot.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/preference_gap_pilot.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/preference_gap_pilot.py"
+      }
+    ]
+  },
+  {
+    "oid": "c0e2b8ac4d4445307ad9e1cd0da3caf39d59e526",
+    "size": 12714,
+    "definitions": [
+      "parse_args",
+      "text_value",
+      "load_samples",
+      "record_key",
+      "is_completed",
+      "load_results",
+      "save_results",
+      "prepare_adapter",
+      "validate_adapter_base",
+      "build_generator",
+      "main",
+      "clear_cache",
+      "generate"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/generate.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/generate.py"
+      }
+    ]
+  },
+  {
+    "oid": "ca688b6c3f8023352660f5fcaad8b4be17942813",
+    "size": 5046,
+    "definitions": [
+      "PrefVeraModel",
+      "_check_target_module_exists",
+      "_dimensions",
+      "_prepare_model",
+      "_create_and_replace",
+      "_mark_only_adapters_as_trainable",
+      "_prepare_adapter_config",
+      "_check_new_adapter_config",
+      "set_preference",
+      "set_adapter",
+      "__getattr__"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/tuners/pref_vera/model.py"
+      }
+    ]
+  },
+  {
+    "oid": "d05e91ecceb5fe4152aca13054dbaf740287eed9",
+    "size": 28617,
+    "definitions": [
+      "parse_args",
+      "active_alphas",
+      "prompt_count",
+      "atomic_json",
+      "write_jsonl",
+      "read_jsonl",
+      "read_records",
+      "sha256",
+      "text_value",
+      "prepare",
+      "generate",
+      "get_device",
+      "score_classifier",
+      "score_beaver",
+      "quantile",
+      "normalize",
+      "write_evaluator_views",
+      "score"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/preference_gap_pilot.py"
+      }
+    ]
+  },
+  {
+    "oid": "e01e8c76f3b26220bc51590596af505b177f141f",
+    "size": 2198,
+    "definitions": [
+      "PeftType",
+      "TaskType"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/utils/peft_types.py"
+      }
+    ]
+  },
+  {
+    "oid": "f79951a7b62727f226e516af6d697a74be5d4ba0",
+    "size": 11729,
+    "definitions": [
+      "ARMConfig",
+      "ScriptArguments",
+      "get_PKU_SafeRLHF",
+      "format_prompt_pku_safe_rlhf",
+      "return_prompt_and_responses"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/code/training/train_pref_arm.py"
+      }
+    ]
+  },
+  {
+    "oid": "fcdb63fc44d9d08f5cbc982254a4f4c36df34a66",
+    "size": 89614,
+    "definitions": [
+      "PeftModel",
+      "PeftModelForSequenceClassification",
+      "PeftModelForCausalLM",
+      "PeftModelForSeq2SeqLM",
+      "PeftModelForTokenClassification",
+      "PeftModelForQuestionAnswering",
+      "PeftModelForFeatureExtraction",
+      "__init__",
+      "peft_config",
+      "active_adapters",
+      "peft_config",
+      "save_pretrained",
+      "from_pretrained",
+      "_setup_prompt_encoder",
+      "_prepare_model_for_gradient_checkpointing",
+      "get_prompt_embedding_to_save",
+      "get_prompt",
+      "get_nb_trainable_parameters"
+    ],
+    "tree_paths": [
+      {
+        "root_tree": "f3943840077bf29054c45f417fba0cbf7acacfe5",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "82a40086247641de87ede92a43cc7001c86897cd",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "a1835e620212216069fcb38f6b64eb610a540cff",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "0cecef2bb5fdce0dd8691e0af9657dcb6a7eeb68",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "04a600b4dfa2ddbb42ff742d573060efaac1b3ee",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "3b3cd05c5ae35d791f7f381455c13a10ad0e70c7",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "8d601faec4094a71c353686b43f33aaffc6b2acc",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "023e6dc3f9ce08373243c1e980b12e812d99f8cf",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "4175f275a3356e08cc8fcc9cdaba519aa35fa504",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "55cdb6ea112fccb0dc1d961a4d97533222ead536",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      },
+      {
+        "root_tree": "9c501285f9843b84223ae0015faa337279532d1d",
+        "path": "test/VARM/peft/src/peft/peft_model.py"
+      }
+    ]
+  }
+]

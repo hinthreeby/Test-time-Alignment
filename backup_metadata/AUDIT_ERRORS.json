@@ -1,0 +1,6 @@
+[
+  {
+    "operation": "git-submodules.txt",
+    "error": "fatal: no submodule mapping found in .gitmodules for path 'Method/MOD'\n"
+  }
+]

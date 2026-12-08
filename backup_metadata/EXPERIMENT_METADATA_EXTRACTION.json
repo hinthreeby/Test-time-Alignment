@@ -1,0 +1,5 @@
+{
+  "directories_with_parsed_metadata": 831,
+  "total_directory_records_before_venv_filter": 1447,
+  "scope": "up to 12 small directly referenced config/protocol/summary JSON files per experiment; recorded statuses copied without inferring completed/failed from absence"
+}

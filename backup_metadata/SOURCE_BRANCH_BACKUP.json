@@ -1,0 +1,9 @@
+{
+  "branch": "backup/20261208-source",
+  "commit": "eb28f8fd95a6b7cd1b9b7857411fa52d5791802a",
+  "files": 2681,
+  "bytes": 21411398,
+  "push_status": "VERIFIED",
+  "verification_status": "LS_REMOTE_MATCH",
+  "purpose": "early source and protocol preservation while primary checkpoint batches continue"
+}

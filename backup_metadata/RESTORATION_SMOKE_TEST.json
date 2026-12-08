@@ -1,0 +1,9 @@
+{
+  "wrong_sha_rejected": true,
+  "existing_file_preserved": true,
+  "new_file_restored": true,
+  "absolute_internal_symlink_relocated": true,
+  "path_traversal_rejected": true,
+  "test_directory": "/tmp/mord-restore-smoke-ybljqfrr",
+  "syntax": "bash -n and Python AST parse passed"
+}

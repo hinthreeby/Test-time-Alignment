@@ -1,0 +1,5 @@
+WARNING: The directory '/home/jupyter-iec2024se10/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+datasets 5.2.0 has requirement tqdm>=4.66.3, but you have tqdm 4.66.2.
+httpcore 1.0.5 has requirement h11<0.15,>=0.13, but you have h11 0.16.0.
+tokenizers 0.15.2 has requirement huggingface_hub<1.0,>=0.16.4, but you have huggingface-hub 2.4.0.
+transformers 4.39.3 has requirement huggingface-hub<1.0,>=0.19.3, but you have huggingface-hub 2.4.0.

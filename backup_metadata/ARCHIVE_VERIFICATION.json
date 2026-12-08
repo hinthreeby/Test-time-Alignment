@@ -1,0 +1,12 @@
+{
+  "archive": "/tmp/mord-backup-20261208/transfer/critical-project-snapshot.tar.gz",
+  "archive_size_bytes": 23843630077,
+  "sha256": "faf78ffd1cb128f4144fde07ad383a9826dd85a2618be275b201092c015c39c4",
+  "entries": 242292,
+  "original_content_bytes": 33224499470,
+  "missing": [],
+  "mismatch": [],
+  "verified_against": "original audited SHA-256 manifest; symlinks hashed as original link text",
+  "external_transfer_status": "PENDING_TRANSFER",
+  "duration_seconds": 167.96734976768494
+}

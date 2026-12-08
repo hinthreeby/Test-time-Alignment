@@ -1,0 +1,16 @@
+{
+  "root": "/home/jupyter-iec2024se10/Test-time-Alignment",
+  "files": 249502,
+  "bytes": 100847341831,
+  "large_files": 40,
+  "large_bytes": 72448388941,
+  "checkpoints_or_tensor_directories": 729,
+  "experiment_directories": 1447,
+  "potential_secret_files": 2,
+  "tracked_missing": 9022,
+  "git_tracked": 10898,
+  "git_ignored": 115005,
+  "git_untracked": 132380,
+  "duration_seconds": 322.038569688797,
+  "errors": 1
+}

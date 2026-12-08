@@ -1,0 +1,12 @@
+external recovered batch 1 ef24f36c2965743bd5001745fa2653b4be91bab0
+external recovered batch 2 248745c509d47b70a8530e6e10dfb91b0fe5239b
+Traceback (most recent call last):
+  File "/tmp/mord-backup-20261208/recover_external.py", line 37, in <module>
+    commit=git('rev-parse','HEAD').strip();git('push','--porcelain','origin','HEAD:refs/heads/'+BRANCH,network=True)
+  File "/tmp/mord-backup-20261208/recover_external.py", line 10, in git
+    if p.returncode:raise RuntimeError((p.stdout+p.stderr).decode(errors='replace')[-3000:])
+RuntimeError: Done
+error: RPC failed; HTTP 500 curl 22 The requested URL returned error: 500
+send-pack: unexpected disconnect while reading sideband packet
+fatal: the remote end hung up unexpectedly
+

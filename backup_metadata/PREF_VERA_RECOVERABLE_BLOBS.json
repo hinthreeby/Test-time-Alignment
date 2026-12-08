@@ -1,0 +1,261 @@
+[
+  {
+    "oid": "31b4d8f268626e15c95a4788e23afe0faef9e072",
+    "size": 24455,
+    "definitions": [
+      "infer_device",
+      "prepare_model_for_kbit_training",
+      "shift_tokens_right",
+      "ModulesToSaveWrapper",
+      "_get_submodules",
+      "_freeze_adapter",
+      "_set_trainable",
+      "_set_adapter",
+      "_prepare_prompt_learning_config",
+      "fsdp_auto_wrap_policy",
+      "transpose",
+      "_is_valid_match",
+      "_get_batch_size",
+      "get_quantization_config",
+      "get_auto_gptq_quant_linear",
+      "id_tensor_storage",
+      "cast_mixed_precision_params",
+      "str_to_bool"
+    ]
+  },
+  {
+    "oid": "362b22d42cc43651ad3fc62febe8d1eba44e1247",
+    "size": 10727,
+    "definitions": [
+      "parse_args",
+      "text_value",
+      "load_samples",
+      "record_key",
+      "is_completed",
+      "load_results",
+      "save_results",
+      "prepare_adapter",
+      "validate_adapter_base",
+      "build_generator",
+      "main",
+      "clear_cache",
+      "generate"
+    ]
+  },
+  {
+    "oid": "3bfee85ee6f8366355cd36d077e88ac04ac0da87",
+    "size": 29116,
+    "definitions": [
+      "parse_args",
+      "active_alphas",
+      "prompt_count",
+      "atomic_json",
+      "write_jsonl",
+      "read_jsonl",
+      "read_records",
+      "sha256",
+      "text_value",
+      "prepare",
+      "generate",
+      "get_device",
+      "score_classifier",
+      "score_beaver",
+      "quantile",
+      "normalize",
+      "write_evaluator_views",
+      "score"
+    ]
+  },
+  {
+    "oid": "53871c0ea0f274c6008ede3e36c08012f55c836a",
+    "size": 6110,
+    "definitions": [
+      "get_peft_config",
+      "get_peft_model",
+      "inject_adapter_in_model"
+    ]
+  },
+  {
+    "oid": "57a998f34b17d99268897101d090062d9bc5822a",
+    "size": 7686,
+    "definitions": [
+      "PrefVeraLayer",
+      "PrefVeraLinear",
+      "__init__",
+      "update_layer",
+      "set_preference",
+      "get_projection_owner",
+      "set_projection_owner",
+      "_shared_projections",
+      "get_delta_weight",
+      "merge",
+      "unmerge",
+      "__init__",
+      "forward",
+      "__repr__"
+    ]
+  },
+  {
+    "oid": "679441d6b9b04f9df54dc17b64f980d56e66b58d",
+    "size": 7086,
+    "definitions": [
+      "bloom_model_postprocess_past_key_value",
+      "starcoder_model_postprocess_past_key_value"
+    ]
+  },
+  {
+    "oid": "720ace24a32c5336b6c9a1f0ff1e88b2cab157ee",
+    "size": 8679,
+    "definitions": [
+      "str2bool",
+      "parse_arguments",
+      "get_model_arithmetic"
+    ]
+  },
+  {
+    "oid": "8f773c6f2011da0d01c9500ecc725d9c1ce914ce",
+    "size": 16008,
+    "definitions": [
+      "has_valid_embedding_base_layer",
+      "get_embedding_layer_name",
+      "get_peft_model_state_dict",
+      "set_peft_model_state_dict",
+      "load_peft_weights"
+    ]
+  },
+  {
+    "oid": "aa081f489cf4cc3e1cc47b769a40b4ffd6fa36ba",
+    "size": 3215,
+    "definitions": [
+      "PrefVeraConfig",
+      "__post_init__"
+    ]
+  },
+  {
+    "oid": "b878485857dd9522f1616537e6e378c4c435743c",
+    "size": 29116,
+    "definitions": [
+      "parse_args",
+      "active_alphas",
+      "prompt_count",
+      "atomic_json",
+      "write_jsonl",
+      "read_jsonl",
+      "read_records",
+      "sha256",
+      "text_value",
+      "prepare",
+      "generate",
+      "get_device",
+      "score_classifier",
+      "score_beaver",
+      "quantile",
+      "normalize",
+      "write_evaluator_views",
+      "score"
+    ]
+  },
+  {
+    "oid": "c0e2b8ac4d4445307ad9e1cd0da3caf39d59e526",
+    "size": 12714,
+    "definitions": [
+      "parse_args",
+      "text_value",
+      "load_samples",
+      "record_key",
+      "is_completed",
+      "load_results",
+      "save_results",
+      "prepare_adapter",
+      "validate_adapter_base",
+      "build_generator",
+      "main",
+      "clear_cache",
+      "generate"
+    ]
+  },
+  {
+    "oid": "ca688b6c3f8023352660f5fcaad8b4be17942813",
+    "size": 5046,
+    "definitions": [
+      "PrefVeraModel",
+      "_check_target_module_exists",
+      "_dimensions",
+      "_prepare_model",
+      "_create_and_replace",
+      "_mark_only_adapters_as_trainable",
+      "_prepare_adapter_config",
+      "_check_new_adapter_config",
+      "set_preference",
+      "set_adapter",
+      "__getattr__"
+    ]
+  },
+  {
+    "oid": "d05e91ecceb5fe4152aca13054dbaf740287eed9",
+    "size": 28617,
+    "definitions": [
+      "parse_args",
+      "active_alphas",
+      "prompt_count",
+      "atomic_json",
+      "write_jsonl",
+      "read_jsonl",
+      "read_records",
+      "sha256",
+      "text_value",
+      "prepare",
+      "generate",
+      "get_device",
+      "score_classifier",
+      "score_beaver",
+      "quantile",
+      "normalize",
+      "write_evaluator_views",
+      "score"
+    ]
+  },
+  {
+    "oid": "e01e8c76f3b26220bc51590596af505b177f141f",
+    "size": 2198,
+    "definitions": [
+      "PeftType",
+      "TaskType"
+    ]
+  },
+  {
+    "oid": "f79951a7b62727f226e516af6d697a74be5d4ba0",
+    "size": 11729,
+    "definitions": [
+      "ARMConfig",
+      "ScriptArguments",
+      "get_PKU_SafeRLHF",
+      "format_prompt_pku_safe_rlhf",
+      "return_prompt_and_responses"
+    ]
+  },
+  {
+    "oid": "fcdb63fc44d9d08f5cbc982254a4f4c36df34a66",
+    "size": 89614,
+    "definitions": [
+      "PeftModel",
+      "PeftModelForSequenceClassification",
+      "PeftModelForCausalLM",
+      "PeftModelForSeq2SeqLM",
+      "PeftModelForTokenClassification",
+      "PeftModelForQuestionAnswering",
+      "PeftModelForFeatureExtraction",
+      "__init__",
+      "peft_config",
+      "active_adapters",
+      "peft_config",
+      "save_pretrained",
+      "from_pretrained",
+      "_setup_prompt_encoder",
+      "_prepare_model_for_gradient_checkpointing",
+      "get_prompt_embedding_to_save",
+      "get_prompt",
+      "get_nb_trainable_parameters"
+    ]
+  }
+]

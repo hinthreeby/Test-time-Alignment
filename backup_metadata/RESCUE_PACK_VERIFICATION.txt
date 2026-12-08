@@ -1,0 +1,6 @@
+non delta: 547 objects
+chain length = 1: 201 objects
+chain length = 2: 149 objects
+chain length = 3: 89 objects
+chain length = 4: 52 objects
+chain length = 5: 8 objects

@@ -1,0 +1,377 @@
+{
+  "blob_count": 126186,
+  "uncompressed_blob_bytes": 4721395295,
+  "large_blobs": [
+    {
+      "oid": "1c34592ac9909f053daffa907ccae348d887ebad",
+      "size_bytes": 429676447,
+      "path": "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/17_component_k_interaction/internal/full/generations.jsonl",
+      "unpublished": false
+    },
+    {
+      "oid": "27cc956ea2299bbe185e2fb0efe6f7e77fba3e52",
+      "size_bytes": 433652581,
+      "path": "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/17_component_k_interaction/internal/full/onpolicy_label_rollouts/rollouts.jsonl",
+      "unpublished": false
+    },
+    {
+      "oid": "65653226975c70b1358004f9a1b67468aaef959f",
+      "size_bytes": 240121676,
+      "path": "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/16_router_data_scaling/02_state_cache/dev/action_distributions.jsonl",
+      "unpublished": false
+    }
+  ],
+  "potential_secret_blobs": [
+    {
+      "oid": "f751c7b6857ab492acda1ce4c3df15f4bd90231a",
+      "path": "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/23_external_pool/download/data/Alpaca3-8B/train.jsonl",
+      "unpublished": false
+    }
+  ],
+  "pref_vera_references": [
+    {
+      "oid": "024e34de527b32f391ac95bae65961ef85320799",
+      "path": "test/context.md",
+      "size": 35102
+    },
+    {
+      "oid": "0280f574665ec13ff4f7697488e4ba88cc6a5323",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p8_s0p2/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "0397de272e45d239f87ae061fde61ad77cfadc7d",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 4995
+    },
+    {
+      "oid": "0fa02ce7077d9b946dc174f55e5d566be9b01970",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0_s1/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "10adeeb29d1fd6face17d6041e754fcb48b02e5f",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/scored_records_evaluator_A.jsonl",
+      "size": 2175879
+    },
+    {
+      "oid": "1201a52b6bda38e35c3c632758dae7fe19b72454",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p4_s0p6/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "12516d6a8424bf527464ea86b94c075302e398b6",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p9_s0p1/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "21d1f03bfdf4984c7197cdd0b2b928b21422a233",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.9.json",
+      "size": 158495
+    },
+    {
+      "oid": "245a7782e9d426ba45861cd4beec90830727255e",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/scored_records_evaluator_B.jsonl",
+      "size": 2211740
+    },
+    {
+      "oid": "2f7db6f6ce5ca5ca80672faf19e91a3ad0a6b90f",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 2111557
+    },
+    {
+      "oid": "2fd3c9330281309f480d8a908a09423c2da89b7a",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.4.json",
+      "size": 158312
+    },
+    {
+      "oid": "30389b81dcb3ce39687f17e6182d7602f69dddaf",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 2066
+    },
+    {
+      "oid": "3121d6aef6e37d57a4b0de6a797f16870bbea268",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/scored_records.jsonl",
+      "size": 2433320
+    },
+    {
+      "oid": "31b4d8f268626e15c95a4788e23afe0faef9e072",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 24455
+    },
+    {
+      "oid": "33bd6ac6ffda8d9c092401ba306e189a5093c5d2",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p6_s0p4/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "362b22d42cc43651ad3fc62febe8d1eba44e1247",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 10727
+    },
+    {
+      "oid": "3bfee85ee6f8366355cd36d077e88ac04ac0da87",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 29116
+    },
+    {
+      "oid": "40ea742cda4f69e002b451acd6c2057b9ce05f4d",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.5.json",
+      "size": 158608
+    },
+    {
+      "oid": "45fdb112fc1a026f778ab57f0ec35e348b2ed26a",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 1371
+    },
+    {
+      "oid": "4734b63ff41f8a17f74794244801028404b30325",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151900
+    },
+    {
+      "oid": "53871c0ea0f274c6008ede3e36c08012f55c836a",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 6110
+    },
+    {
+      "oid": "57a998f34b17d99268897101d090062d9bc5822a",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 7686
+    },
+    {
+      "oid": "5c46ea9f04e83d3283c6cae35642b16ad5ddf06e",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p3_s0p7/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "6222cc8334cd169ee51e07c7c67837930071b4df",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 2549
+    },
+    {
+      "oid": "64066b0d83aaac517cbebfd51e98381f785865ef",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p1_s0p9/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "679441d6b9b04f9df54dc17b64f980d56e66b58d",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 7086
+    },
+    {
+      "oid": "6d2ec9b304b4991ff0a80c45f9170781dcf6e47b",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/protocol.json",
+      "size": 1407
+    },
+    {
+      "oid": "70c7bf9e892a2b85cf40e47dbd9a77605d0ea034",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_100_full/protocol.json",
+      "size": 1399
+    },
+    {
+      "oid": "720ace24a32c5336b6c9a1f0ff1e88b2cab157ee",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 8679
+    },
+    {
+      "oid": "724dc2196145339e3196133fc83bacd460c0c4e6",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.2.json",
+      "size": 158415
+    },
+    {
+      "oid": "748d34d4c47c16e1b538e5727cfc62c962f97416",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151745
+    },
+    {
+      "oid": "87688fe65089bcfbf70d96d922d05b2402b1e0a7",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.7.json",
+      "size": 158621
+    },
+    {
+      "oid": "8d85e02f84be35186e0b12a66d8793d3bd631205",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151912
+    },
+    {
+      "oid": "8f773c6f2011da0d01c9500ecc725d9c1ce914ce",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 16008
+    },
+    {
+      "oid": "8fc3e68409bf5db9c717acacb449deafebcbdee0",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h1.0.json",
+      "size": 158401
+    },
+    {
+      "oid": "9103cb95d2c6128a2f78873e80aef6d00cba4b8c",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 2588
+    },
+    {
+      "oid": "93bfc25e4c8825e210a7d356d3d1edc2715b116e",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.8.json",
+      "size": 158389
+    },
+    {
+      "oid": "95449b88454d378262b31e9f3fae8c77ac3c70eb",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p2_s0p8/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "9681b6f19aed8cf255f032e034edab329792e9b2",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 2148067
+    },
+    {
+      "oid": "99e7084a027a5cbf1cbe89a56651b2544dbb76c7",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151760
+    },
+    {
+      "oid": "a780a22bc7b890a6c2ece0baa21247245fe70774",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151903
+    },
+    {
+      "oid": "a8dad586bb5a390d0e7ffb5f5753e6b10fb02c04",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h1_s0/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "a8e20c9d021a6dfb70a132aa45d447f79bbf7ccd",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.3.json",
+      "size": 158591
+    },
+    {
+      "oid": "aa081f489cf4cc3e1cc47b769a40b4ffd6fa36ba",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 3215
+    },
+    {
+      "oid": "af3698ab8fb9475eba4090e08e0c8be21d55dacd",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151940
+    },
+    {
+      "oid": "b0bc3ecc57a4ff976c92a22c5e3b0a650f55beac",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151948
+    },
+    {
+      "oid": "b0c8936f91321786cc8f740f8cb5a7eec50fc4af",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 4677
+    },
+    {
+      "oid": "b23ec7fc703c4c5a222a0d3f45b6483bc863fe03",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.1.json",
+      "size": 158297
+    },
+    {
+      "oid": "b2fe96713268db6528872aa5de8542b8de0cfd3e",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151748
+    },
+    {
+      "oid": "b793f81405aa8e636510bc9ae4505609e5dc35dd",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151860
+    },
+    {
+      "oid": "b878485857dd9522f1616537e6e378c4c435743c",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 29116
+    },
+    {
+      "oid": "ba897f96987512ec1c629b1cbea1ba015ae8815f",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_records.jsonl",
+      "size": 1734299
+    },
+    {
+      "oid": "bcdb7e91af1936273da34f489fe54989a1ec4ab6",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 152128
+    },
+    {
+      "oid": "c0e2b8ac4d4445307ad9e1cd0da3caf39d59e526",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 12714
+    },
+    {
+      "oid": "c2269abcbc66bf6104ba15041fdea8cb49b23225",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.0.json",
+      "size": 158391
+    },
+    {
+      "oid": "c6373ac6d9a3c530d5a145f7d07f3423574d734b",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 219
+    },
+    {
+      "oid": "ca688b6c3f8023352660f5fcaad8b4be17942813",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 5046
+    },
+    {
+      "oid": "d05e91ecceb5fe4152aca13054dbaf740287eed9",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 28617
+    },
+    {
+      "oid": "d30dbd94cbe042424594ea4acfc3de6758b30a9a",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p7_s0p3/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "de6bf00657e2bf2cf72ba8604b1fd0c22caace7f",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 1635
+    },
+    {
+      "oid": "dfd372e1e69fd998cc5b650e4eb05f420d3b6f0e",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/adapter_cache/h0p5_s0p5/adapter_config.json",
+      "size": 547
+    },
+    {
+      "oid": "e01e8c76f3b26220bc51590596af505b177f141f",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 2198
+    },
+    {
+      "oid": "e029b4c165347163557895ef2c5c707640c18835",
+      "path": "test/results/varm_alpaca_pku_test_hv_mip_200_4bit/generation_by_alpha/alpha_h0.6.json",
+      "size": 158601
+    },
+    {
+      "oid": "e46435a161af3ad1cbaa816e8f09506c38cef033",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 2368934
+    },
+    {
+      "oid": "ede9a54f3976a6bb877876b82428cabb2a7e6368",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 151868
+    },
+    {
+      "oid": "f78961037ad0eb584de1d0fd54b78eb4703bc33d",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 1670690
+    },
+    {
+      "oid": "f79951a7b62727f226e516af6d697a74be5d4ba0",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 11729
+    },
+    {
+      "oid": "fcdb63fc44d9d08f5cbc982254a4f4c36df34a66",
+      "path": "UNREACHABLE_OR_UNKNOWN",
+      "size": 89614
+    }
+  ],
+  "original_head": "a91f6d4c50a30d152f85031815b6a1094292c4fe",
+  "remote_base": "9f8107893391cdcae1704c1588041fb0809259cd",
+  "unpushed_commits": "6",
+  "scope": "all available objects including unreachable; strong token/private key patterns; heuristic scan cannot prove absence of every secret"
+}

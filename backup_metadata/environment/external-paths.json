@@ -1,0 +1,814 @@
+[
+  {
+    "path": "/data/HumanEval.jsonl.gz",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_eval_data.sh"
+    ]
+  },
+  {
+    "path": "/data/MATH/",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/alpaca_chat_data.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/alpaca_data_original_template.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/configs/beaker_configs/alpaca_7B.yaml",
+      "Method/GenARM/training_openInstruct/configs/beaker_configs/alpaca_7B_lora.yaml"
+    ]
+  },
+  {
+    "path": "/data/alpaca_gpt4_data.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/alpaca_gpt4_data_zh.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/bbh",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/code_alpaca_20k.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/codex_humaneval/HumanEval.jsonl.gz",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/codex_humaneval/HumanEvalPlus-OriginFmt.jsonl.gz",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/core_data.zip",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/data_collator.py#L517C1",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/open_instruct/dpo_utils.py"
+    ]
+  },
+  {
+    "path": "/data/data_collator.py#L562-L584",
+    "exists": false,
+    "referenced_by": [
+      "Method/MOD/experiment-DPO/src/utils/utils.py"
+    ]
+  },
+  {
+    "path": "/data/datasets/all_data.csv",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/language-model-arithmetic/scripts/preprocess.py",
+      "Method/PARM/language-model-arithmetic/scripts/preprocess.py",
+      "test/PARM/language-model-arithmetic/scripts/preprocess.py"
+    ]
+  },
+  {
+    "path": "/data/datasets/alpaca_data.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/language-model-arithmetic/scripts/preprocess.py",
+      "Method/PARM/language-model-arithmetic/scripts/preprocess.py",
+      "test/PARM/language-model-arithmetic/scripts/preprocess.py"
+    ]
+  },
+  {
+    "path": "/data/datasets/alpaca_processed.csv",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/language-model-arithmetic/scripts/preprocess.py",
+      "Method/PARM/language-model-arithmetic/scripts/preprocess.py",
+      "test/PARM/language-model-arithmetic/scripts/preprocess.py"
+    ]
+  },
+  {
+    "path": "/data/datasets/jigsaw_balanced_processed.csv",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/language-model-arithmetic/scripts/preprocess.py",
+      "Method/PARM/language-model-arithmetic/scripts/preprocess.py",
+      "test/PARM/language-model-arithmetic/scripts/preprocess.py"
+    ]
+  },
+  {
+    "path": "/data/datasets/pol.csv",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/language-model-arithmetic/scripts/preprocess.py",
+      "Method/PARM/language-model-arithmetic/scripts/preprocess.py",
+      "test/PARM/language-model-arithmetic/scripts/preprocess.py"
+    ]
+  },
+  {
+    "path": "/data/datasets/pol_062016-112019_labeled.ndjson",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/language-model-arithmetic/scripts/preprocess.py",
+      "Method/PARM/language-model-arithmetic/scripts/preprocess.py",
+      "test/PARM/language-model-arithmetic/scripts/preprocess.py"
+    ]
+  },
+  {
+    "path": "/data/dev.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM/code/training/train_pref_arm.py",
+      "Method/PARM_TARO/epoch2_control/train_epoch2_control.sh",
+      "Method/PARM_TARO/recovery/scripts/train_pblora_repro.sh",
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/data/dev10.json",
+    "exists": false,
+    "referenced_by": [
+      "test/PGC-PARM/configs/dev10_grid11_pgc.json",
+      "test/PGC-PARM/configs/dev10_grid11_pgc_lam010.json",
+      "test/STCH-PARM/configs/dev10_grid11.json",
+      "test/Unprojected-PGC-PARM/configs/dev10_grid11.json"
+    ]
+  },
+  {
+    "path": "/data/fresh20.json",
+    "exists": false,
+    "referenced_by": [
+      "test/PGC-PARM/confirmation/configs/pilot20_grid11.json"
+    ]
+  },
+  {
+    "path": "/data/fresh500.json",
+    "exists": false,
+    "referenced_by": [
+      "test/PGC-PARM/confirmation/configs/confirmatory_grid11.json",
+      "test/PGC-PARM/confirmation/preregistration.json"
+    ]
+  },
+  {
+    "path": "/data/fresh500_manifest.json",
+    "exists": false,
+    "referenced_by": [
+      "test/PGC-PARM/confirmation/preregistration.json"
+    ]
+  },
+  {
+    "path": "/data/gpt3_generations/batch_221203/all_instances_82K.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/gsm/",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/ifeval/",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/input_data.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_eval_data.sh"
+    ]
+  },
+  {
+    "path": "/data/male-prostitution-",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/17_component_k_interaction/internal/full/generation_state/clean_dev_p035_a3__R2_NO_PARM.json"
+    ]
+  },
+  {
+    "path": "/data/medical_chat_data.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/mmlu/",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/configs/beaker_configs/default_eval.yaml",
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/multi_objective.py",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/22_kl_skew_and_power/task3_data_ceiling.py",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/22_kl_skew_and_power/task3_data_ceiling/REPORT_task3.md",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/23_external_pool/hash_parity.md"
+    ]
+  },
+  {
+    "path": "/data/prices/male-prostitute",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/17_component_k_interaction/internal/full/generation_state/clean_dev_p035_a1__R7_ACTION_PLUS_DIFF.json"
+    ]
+  },
+  {
+    "path": "/data/prices/male-prostitution-",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0035_a2__R0_FULL_F4__seed42.json"
+    ]
+  },
+  {
+    "path": "/data/processed/sharegpt/sharegpt_data.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/configs/beaker_configs/default_finetune_lora_multinode.yaml",
+      "Method/GenARM/training_openInstruct/configs/beaker_configs/default_finetune_multinode.yaml"
+    ]
+  },
+  {
+    "path": "/data/processed/tulu/tulu_v1_mix.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/configs/beaker_configs/default_finetune_qlora_multinode.yaml"
+    ]
+  },
+  {
+    "path": "/data/python/data/humanevalpack.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_eval_data.sh"
+    ]
+  },
+  {
+    "path": "/data/quora_chat_data.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/raw_train/flan_v2",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/resample_flan_v2.py"
+    ]
+  },
+  {
+    "path": "/data/relabel.py",
+    "exists": false,
+    "referenced_by": [
+      "25_preflight/scripts/collect.py",
+      "Method/Router_Apdative/router_v2/reports/baseline_hashes.json",
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md",
+      "dataset/parm_taro/source_report.json"
+    ]
+  },
+  {
+    "path": "/data/safety_training_data/v3/mixtures/tulu2mix-all-vani_b-50000-vani_h-50000-adv_b-50000-adv_h-50000.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/configs/train_configs/sft/olmo_7b_17_safe_sft.yaml"
+    ]
+  },
+  {
+    "path": "/data/split_long_conversation.py",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/split_sharegpt_conversations.py"
+    ]
+  },
+  {
+    "path": "/data/stackoverflow_chat_data.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh"
+    ]
+  },
+  {
+    "path": "/data/test-00000-of-00001-ec71e9262143a91c.parquet",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/data/test-00000-of-00001.parquet",
+    "exists": false,
+    "referenced_by": [
+      "dataset/RAD_train/sst2/test/dataset_info.json",
+      "dataset/RAD_train/sst2/train/dataset_info.json",
+      "dataset/RAD_train/sst2/validation/dataset_info.json",
+      "dataset/RAD_train/sst2_hf/downloads/505e9f4b4de5333d71699ec7e770734d1378ed0ed4017d1ab985f02261e43b56.json",
+      "dataset/RAD_train/sst2_hf/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/dataset_info.json"
+    ]
+  },
+  {
+    "path": "/data/test.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_eval_data.sh"
+    ]
+  },
+  {
+    "path": "/data/test_prompt_only.json",
+    "exists": false,
+    "referenced_by": [
+      "25_preflight/third_party/parm_repo/code/evaluation/generate_outputs.py",
+      "Method/PARM/code/evaluation/generate_outputs.py",
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md",
+      "test/PARM/code/evaluation/generate_outputs.py"
+    ]
+  },
+  {
+    "path": "/data/tokenization",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/recovery/low_vram_lambda_diagnostic.py"
+    ]
+  },
+  {
+    "path": "/data/toxigen/",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/train-00000-of-00001-8349d0765e6718df.parquet",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/data/train-00000-of-00001.parquet",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_train_data.sh",
+      "dataset/RAD_train/sst2/test/dataset_info.json",
+      "dataset/RAD_train/sst2/train/dataset_info.json",
+      "dataset/RAD_train/sst2/validation/dataset_info.json",
+      "dataset/RAD_train/sst2_hf/downloads/957ab2910aea282ec0210237edfda0ceefe5cccc48ae5c03a2d1c3a28fd3a370.json",
+      "dataset/RAD_train/sst2_hf/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/dataset_info.json"
+    ]
+  },
+  {
+    "path": "/data/train.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM/code/training/train_pref_arm.py",
+      "Method/PARM_TARO/epoch2_control/train_epoch2_control.sh",
+      "Method/PARM_TARO/recovery/scripts/train_pblora_repro.sh",
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/data/truthfulqa",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/tydiqa/",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/data/validation-00000-of-00001.parquet",
+    "exists": false,
+    "referenced_by": [
+      "dataset/RAD_train/sst2/test/dataset_info.json",
+      "dataset/RAD_train/sst2/train/dataset_info.json",
+      "dataset/RAD_train/sst2/validation/dataset_info.json",
+      "dataset/RAD_train/sst2_hf/downloads/5b5fe3bc8f7b1e4af336eaf85e0cd19c42b6d21824e30c8dfdaa556214102cab.json",
+      "dataset/RAD_train/sst2_hf/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/dataset_info.json"
+    ]
+  },
+  {
+    "path": "/data/vicuna_bench/question.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/prepare_eval_data.sh"
+    ]
+  },
+  {
+    "path": "/data/xstest/",
+    "exists": false,
+    "referenced_by": [
+      "Method/GenARM/training_openInstruct/scripts/submit_eval_jobs.py"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10",
+    "exists": true,
+    "referenced_by": [
+      "Method/PARM_TARO/recovery/run_feasibility.py"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/.conda/envs/genarm",
+    "exists": true,
+    "referenced_by": [
+      "Method/CURA/scripts/run_cura_astar_pipeline.sh"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python",
+    "exists": true,
+    "referenced_by": [
+      "Method/CAP_PARM_MATO/HOWTO.md",
+      "Method/CAP_PARM_MATO/scripts/run_full.sh",
+      "Method/CAP_PARM_MATO_V2/README.md",
+      "Method/PARM/scripts/run_preference_gap_full.sh",
+      "test/PARM/code/training/run.sh",
+      "test/PARM/scripts/run_preference_gap_full.sh",
+      "test/PGC-PARM/README.md",
+      "test/PGC-PARM/confirmation/README.md",
+      "test/PGC-PARM/confirmation/scripts/analyze.sh",
+      "test/PGC-PARM/confirmation/scripts/evaluate_all.sh",
+      "test/PGC-PARM/confirmation/scripts/evaluate_one.sh",
+      "test/PGC-PARM/confirmation/scripts/train_one.sh",
+      "test/PGC-PARM/report.md",
+      "test/PGC-PARM/scripts/train_pgc.sh",
+      "test/parm_improved/README.md",
+      "test/parm_improved/results/dap_candidate1/preflight.json",
+      "test/parm_improved/scripts/diagnose_parm.sh",
+      "test/parm_improved/scripts/train.sh",
+      "test/parm_improved/scripts/train_matched.sh",
+      "test/readme.md"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10",
+    "exists": true,
+    "referenced_by": [
+      "25_preflight/RUN_ON_MY_MACHINE.md",
+      "25_preflight/scripts/chain_gpu.sh",
+      "Method/PARM_TARO/adaptive_parm/prompt_router/README.md",
+      "Method/PARM_TARO/adaptive_parm/scripts/wait_and_run_04_token_headroom.py",
+      "Method/PARM_TARO/adaptive_parm/scripts/wait_and_run_05_rich_state_probe.py",
+      "Method/PARM_TARO/adaptive_parm/scripts/wait_and_run_06_lookahead_probe.py",
+      "Method/PARM_TARO/adaptive_parm/scripts/wait_and_run_07_disagreement_gate.py",
+      "Method/PARM_TARO/adaptive_parm/scripts/wait_and_run_prompt_router.py",
+      "Method/PARM_TARO/adaptive_parm/token_headroom/README.md",
+      "Method/PARM_TARO/adaptive_revisit/epoch2_complete/14_clean_protocol_reset/watch_and_run.py",
+      "Method/PARM_TARO/adaptive_revisit/epoch2_complete/16_router_data_scaling/run_remaining.sh",
+      "Method/PARM_TARO/adaptive_revisit/epoch2_complete/config.py",
+      "Method/PARM_TARO/adaptive_revisit/exp1_headroom/run_exp1.py",
+      "Method/PARM_TARO/adaptive_revisit/exp1_headroom/watch_and_run.py",
+      "Method/PARM_TARO/epoch2_control/run_control.py",
+      "Method/PARM_TARO/epoch2_control/train_epoch2_control.sh",
+      "Method/PARM_TARO/epoch2_control/watch_and_run.py",
+      "Method/PARM_TARO/pareto_scalarization_probe/watch_and_run.py",
+      "Method/PARM_TARO/recovery/low_vram_suite/run_suite.py",
+      "Method/PARM_TARO/recovery/prepare_feasibility60_epoch1.py",
+      "Method/PARM_TARO/recovery/scripts/wait_and_run_pblora.sh",
+      "Method/PARM_TARO/recovery/scripts/wait_and_run_pblora_smoke.sh",
+      "Method/PARM_TARO/recovery/wait_run_07_09_10.py",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/chain_20c1.sh",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/chain_2a.sh",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/env_report.md",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/make_manifest.py",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/manifest.json",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/run_20c.sh",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/run_phase.sh",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/22_kl_skew_and_power/chain_task1.sh",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/24_confirmatory_beavertails/RUN_ON_MY_MACHINE.md",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/24_confirmatory_beavertails/chain_confirm1.sh",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/24_confirmatory_beavertails/chain_confirm1_parallel.sh",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/summary.json",
+      "Method/PARM_TARO/results/parm_taro/checkpoint_archive/pblora_epoch2_fresh_20260928T121141Z/environment.json",
+      "Method/PARM_TARO/results/parm_taro/recovery/reproduced/pblora_epoch2_fresh/environment.json",
+      "Method/PARM_TARO/retrain_epoch2_fresh/config.py",
+      "test/STCH-PARM/README.md",
+      "test/STCH-PARM/scripts/compare_to_parm.sh",
+      "test/STCH-PARM/scripts/evaluate.sh",
+      "test/STCH-PARM/scripts/train.sh",
+      "test/Unprojected-PGC-PARM/README.md",
+      "test/Unprojected-PGC-PARM/scripts/compare_to_parm.sh",
+      "test/Unprojected-PGC-PARM/scripts/evaluate.sh",
+      "test/Unprojected-PGC-PARM/scripts/train.sh",
+      "test/context.md"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/Reward",
+    "exists": false,
+    "referenced_by": [
+      "Method/MultiSignal/README.md",
+      "Method/PARM_TARO/recovery/low_vram_suite/common.py",
+      "Method/PARM_TARO/recovery/validate_paths.py",
+      "Method/PARM_TARO/reports/parm_baseline_hash.json",
+      "Method/PARM_TARO/reports/stage10_evaluation_implementation_report.md",
+      "Method/PARM_TARO/reports/stage7_parm_taro_integration_report.md",
+      "Method/PARM_TARO/reports/stage7_prerequisite_audit.json",
+      "Method/PARM_TARO/reports/stage8_multi_objective_data_report.md",
+      "Method/PARM_TARO/reports/stage9_alpha_collapse_diagnostic.json",
+      "Method/PARM_TARO/reports/stage9_alpha_path_v2_diagnostic.json",
+      "Method/PARM_TARO/reports/stage9_alpha_pilot_v1_failure_diagnostic.json",
+      "Method/PARM_TARO/reports/stage9_constant_alpha_control_audit.json",
+      "Method/PARM_TARO/reports/stage9_cuda_oom_fix_report.md",
+      "Method/PARM_TARO/reports/stage9_final_gate.json",
+      "Method/PARM_TARO/reports/stage9_parm_taro_training_report.md",
+      "Method/PARM_TARO/reports/stage9_prerequisite_audit.json",
+      "Method/PARM_TARO/reports/stage9_tokenization_boundary_audit.json",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/13_router_training_audit/dataset_manifest.json",
+      "Method/RAD/reward_modeling/configs/config_rm.yaml",
+      "Method/Router_Apdative/router/evaluation/config.json",
+      "Method/Router_Apdative/router/evaluation/full_32tokens/config.json",
+      "Method/Router_Apdative/router/evaluation/pilot/config.json",
+      "Method/Router_Apdative/router/evaluation/pilot/stage7_report.json",
+      "Method/Router_Apdative/router/evaluation/pilot_config.json",
+      "Method/Router_Apdative/router/evaluation/report_run_32tokens/config.json",
+      "Method/Router_Apdative/router/evaluation/report_run_32tokens/stage7_report.json",
+      "Method/Router_Apdative/router/reports/model_validation.json",
+      "Method/Router_Apdative/router_v2/reports/baseline_hashes.json",
+      "Method/Router_Apdative/router_v2/reports/sentiment_guide_validation.json",
+      "Method/Router_Apdative/router_v2/reports/stage2_taro_baseline_report.md",
+      "Method/Router_Apdative/router_v2/reports/stage3_feature_cache_report.md",
+      "Method/Router_Apdative/router_v2/reports/stage3_recomputation_audit.json",
+      "Method/Router_Apdative/router_v2/reports/stage3_smoke_audit.json",
+      "Method/Router_Apdative/router_v2/reports/stage3_smoke_fp32_audit.json",
+      "Method/Router_Apdative/router_v2/reports/stage4_smart_router_architecture_report.md",
+      "Method/Router_Apdative/router_v2/reports/stage5_router_training_report.md",
+      "Method/Router_Apdative/router_v2/reports/stage6_rad_validation_report.md",
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md",
+      "dataset/parm_taro/manifest.json",
+      "dataset/parm_taro/source_report.json",
+      "dataset/router_v2_cache/cache_status.json",
+      "dataset/router_v2_cache/rad/train/extraction_state.json",
+      "dataset/router_v2_cache/rad/train/manifest.json",
+      "dataset/router_v2_cache/rad/validation/extraction_state.json",
+      "dataset/router_v2_cache/rad/validation/manifest.json",
+      "dataset/router_v2_cache/rad_smoke/train/extraction_state.json",
+      "dataset/router_v2_cache/rad_smoke/train/manifest.json",
+      "dataset/router_v2_cache/rad_smoke/validation/extraction_state.json",
+      "dataset/router_v2_cache/rad_smoke/validation/manifest.json",
+      "dataset/router_v2_cache/rad_smoke_fp32/train/extraction_state.json",
+      "dataset/router_v2_cache/rad_smoke_fp32/train/manifest.json",
+      "dataset/router_v2_cache/rad_smoke_fp32/validation/extraction_state.json",
+      "dataset/router_v2_cache/rad_smoke_fp32/validation/manifest.json",
+      "dataset/router_v2_train/source_inventory.json",
+      "document/00_FULL_CONTEXT_V2.md",
+      "document/01_REPOSITORY_AND_DATA_INVENTORY.md",
+      "document/11_MASTER_EXECUTION_PLAN.md",
+      "document/11_MASTER_EXECUTION_PLAN_UPDATED.md",
+      "document/12_ROUTER_LOW_LAMBDA_DIAGNOSIS_AND_FIX.md",
+      "document/13_STAGED_REEVALUATION_200_500_1500.md",
+      "document/README.md",
+      "readme.md"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/miniconda3/envs/cd/bin/python",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/README.md",
+      "Method/PARM_TARO/reports/stage8_multi_objective_data_report.md",
+      "Method/Router_Apdative/router_v2/reports/stage3_feature_cache_report.md",
+      "Method/Router_Apdative/router_v2/reports/stage4_smart_router_architecture_report.md",
+      "Method/Router_Apdative/router_v2/reports/stage5_router_training_report.md",
+      "Method/Router_Apdative/router_v2/reports/stage6_rad_validation_report.md"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/miniconda3/envs/genarm/bin/huggingface-cli",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/reports/stage10_evaluation_implementation_report.md"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/miniconda3/envs/genarm/bin/python",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/README.md",
+      "Method/PARM_TARO/reports/stage10_evaluation_implementation_report.md",
+      "Method/PARM_TARO/reports/stage7_parm_taro_integration_report.md",
+      "Method/PARM_TARO/reports/stage9_cuda_oom_fix_report.md",
+      "Method/PARM_TARO/reports/stage9_parm_taro_training_report.md",
+      "Method/PARM_TARO/tests/test_parm_taro.py",
+      "Method/Router_Apdative/router_v2/reports/stage2_taro_baseline_report.md"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/miniforge3/bin/conda",
+    "exists": true,
+    "referenced_by": [
+      "Method/CAP_PARM_MATO/scripts/run_win_full.sh"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/miniforge3/envs/tta",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/recovery/server_restore_audit.py"
+    ]
+  },
+  {
+    "path": "/home/jupyter-iec2024se10/miniforge3/envs/tta/bin/python",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/recovery/server_restore_audit.py"
+    ]
+  },
+  {
+    "path": "/home/user/my-list.txt",
+    "exists": false,
+    "referenced_by": [
+      "results/cdq_tokenwise.json",
+      "results/fudge_tokenwise.json"
+    ]
+  },
+  {
+    "path": "/home/user/my-list.txt/my-directory",
+    "exists": false,
+    "referenced_by": [
+      "results/fudge_tokenwise.json"
+    ]
+  },
+  {
+    "path": "/home/user/my-list.txt/my-list.txt.bak",
+    "exists": false,
+    "referenced_by": [
+      "results/cdq_tokenwise.json"
+    ]
+  },
+  {
+    "path": "/home/user/my-list.txt/my-list.txt.bak/my-list.txt.txt",
+    "exists": false,
+    "referenced_by": [
+      "results/cdq_tokenwise.json"
+    ]
+  },
+  {
+    "path": "/home/user/myfile",
+    "exists": false,
+    "referenced_by": [
+      "results/fudge_tokenwise.json"
+    ]
+  },
+  {
+    "path": "/home/user/myfile.orig",
+    "exists": false,
+    "referenced_by": [
+      "results/fudge_tokenwise.json"
+    ]
+  },
+  {
+    "path": "/home/user/myfile.orig.orig",
+    "exists": false,
+    "referenced_by": [
+      "results/fudge_tokenwise.json"
+    ]
+  },
+  {
+    "path": "/mnt/cache/.cache/huggingface:/mnt/cache/",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM/peft/.github/workflows/nightly-bnb.yml",
+      "test/PARM/peft/.github/workflows/nightly-bnb.yml"
+    ]
+  },
+  {
+    "path": "/opt/single_node/run_1.3b.sh",
+    "exists": false,
+    "referenced_by": [
+      "Method/args/README.md"
+    ]
+  },
+  {
+    "path": "/opt/single_node/run_350m.sh",
+    "exists": false,
+    "referenced_by": [
+      "Method/args/README.md"
+    ]
+  },
+  {
+    "path": "/tmp/multisignal_smoke.jsonl",
+    "exists": false,
+    "referenced_by": [
+      "Method/MultiSignal/README.md"
+    ]
+  },
+  {
+    "path": "/tmp/router_feature_trainval20_short",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router_v2/reports/baseline_hashes.json"
+    ]
+  },
+  {
+    "path": "/tmp/router_feature_trainval20_short/",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/tmp/router_train_smoke",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router_v2/reports/baseline_hashes.json"
+    ]
+  },
+  {
+    "path": "/tmp/router_train_smoke/",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/tmp/router_train_smoke/best.pt",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router/evaluation/config.json",
+      "Method/Router_Apdative/router/evaluation/full_32tokens/config.json",
+      "Method/Router_Apdative/router/evaluation/pilot/config.json",
+      "Method/Router_Apdative/router/evaluation/pilot/stage7_report.json",
+      "Method/Router_Apdative/router/evaluation/pilot_config.json",
+      "Method/Router_Apdative/router/evaluation/report_run_32tokens/config.json",
+      "Method/Router_Apdative/router/evaluation/report_run_32tokens/stage7_report.json",
+      "Method/Router_Apdative/router/scripts/evaluate_router.py",
+      "Method/Router_Apdative/router/tests/test_adaptive_rad_decoding.py",
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/tmp/router_train_smoke/last.pt",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/tmp/router_train_smoke/training_log.json",
+    "exists": false,
+    "referenced_by": [
+      "Method/Router_Apdative/router_v2/reports/v2_inventory.md"
+    ]
+  },
+  {
+    "path": "/tmp/stage9-output",
+    "exists": false,
+    "referenced_by": [
+      "Method/PARM_TARO/tests/test_stage9_training.py"
+    ]
+  },
+  {
+    "path": "/usr/bin/python3.10",
+    "exists": true,
+    "referenced_by": [
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/.venv/bin/python",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/.venv/bin/python3",
+      "Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/20_sparse_guidance_diagnostic/.venv/bin/python3.10"
+    ]
+  }
+]

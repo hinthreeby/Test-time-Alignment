@@ -1,0 +1,21 @@
+{
+  "original_path": "/home/jupyter-iec2024se10/.local/share/Trash/files/peft_vera_reference",
+  "head": "85be3f3a1a58c4d153ffc4631c57196430af87a4",
+  "remotes": [
+    {
+      "remote": "origin",
+      "url": "https://github.com/huggingface/peft.git",
+      "direction": "(fetch)"
+    },
+    {
+      "remote": "origin",
+      "url": "https://github.com/huggingface/peft.git",
+      "direction": "(push)"
+    }
+  ],
+  "local_branches": [
+    "main 85be3f3a1a58c4d153ffc4631c57196430af87a4"
+  ],
+  "tracked_changes": [],
+  "backup": "flattened source in recovered_external/peft_vera_reference; full upstream history re-downloadable at recorded revision only after upstream access verification"
+}
