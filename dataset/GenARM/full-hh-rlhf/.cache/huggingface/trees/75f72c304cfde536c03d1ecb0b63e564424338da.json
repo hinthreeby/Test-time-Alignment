@@ -1,0 +1,31 @@
+{
+ "format_version": 1,
+ "files": {
+  ".gitattributes": {
+   "size": 2265,
+   "blob_id": "f4f3945bd7150d3e12988485c42da1f8c29c59f8"
+  },
+  "README.md": {
+   "size": 478,
+   "blob_id": "8e5623d55e53a70c9aadca80431c6abaebcada7a"
+  },
+  "data/test-00000-of-00001-ec71e9262143a91c.parquet": {
+   "size": 13642039,
+   "blob_id": "5577bb81e5dbb7678a2e2176f04977e15085a2e5",
+   "lfs_sha256": "903da5d09608e9dd4eeeba1e34164bd2110f2c9f2bdff4f1f55a05783b6a24b2",
+   "lfs_size": 13642039,
+   "xet_hash": "a52fed214acd3b2009e389d969a89c6480060effdfb61fbfe9fc4fc099a009fa"
+  },
+  "data/train-00000-of-00001-8349d0765e6718df.parquet": {
+   "size": 122508703,
+   "blob_id": "53fd3f96e36322f40b8397ce3cc81696f2e5b5d7",
+   "lfs_sha256": "fd464e8ef54c2c4937904265c3a3e7638abb34481af8237754a781dadb6188b7",
+   "lfs_size": 122508703,
+   "xet_hash": "8f473fad6e6380c95724b5331292da546101f58113278c99d5ffccc93cd0cb6a"
+  },
+  "dataset_infos.json": {
+   "size": 930,
+   "blob_id": "f7171d6d15bdd93904cc236c05075fa62349f1aa"
+  }
+ }
+}
