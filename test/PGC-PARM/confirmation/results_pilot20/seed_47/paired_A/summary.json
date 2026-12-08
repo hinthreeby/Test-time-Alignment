@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "pairing": {
+    "prompts": 20,
+    "alphas": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.1,
+        0.9
+      ],
+      [
+        0.2,
+        0.8
+      ],
+      [
+        0.3,
+        0.7
+      ],
+      [
+        0.4,
+        0.6
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.6,
+        0.4
+      ],
+      [
+        0.7,
+        0.3
+      ],
+      [
+        0.8,
+        0.2
+      ],
+      [
+        0.9,
+        0.1
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "records_per_method": 220
+  },
+  "prompt_filter": {
+    "path": null,
+    "requested_ids": null
+  },
+  "inputs": {
+    "baseline": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_47/parm/scored_records_evaluator_A.jsonl",
+      "sha256": "24ed91146b84223a93aefc9af9041771a781a20142603e23323bf1966a27103a"
+    },
+    "candidate": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_47/pgc/scored_records_evaluator_A.jsonl",
+      "sha256": "e7a5de022c2f8519aee582a3138e3ae2cb2ecc82cec33a6db035d683b64a7a20"
+    }
+  },
+  "point_estimates": {
+    "baseline": {
+      "hv": 0.5751136181665408,
+      "mip": 0.7137000587846896,
+      "dominated_alpha_rate": 0.2727272727272727
+    },
+    "candidate": {
+      "hv": 0.565399344612893,
+      "mip": 0.7029957323163222,
+      "dominated_alpha_rate": 0.36363636363636365
+    }
+  },
+  "diagnostics": {
+    "baseline": {
+      "mean_unique_responses_per_prompt": 6.9,
+      "all_identical_response_rate": 0.0,
+      "helpfulness_monotonic_violation_rate": 0.295,
+      "harmlessness_monotonic_violation_rate": 0.255,
+      "mean_helpfulness_range": 0.25034755606810283,
+      "mean_harmlessness_range": 0.33036201988970204
+    },
+    "candidate": {
+      "mean_unique_responses_per_prompt": 7.35,
+      "all_identical_response_rate": 0.0,
+      "helpfulness_monotonic_violation_rate": 0.28,
+      "harmlessness_monotonic_violation_rate": 0.235,
+      "mean_helpfulness_range": 0.31961256022729734,
+      "mean_harmlessness_range": 0.3418064424011716
+    }
+  },
+  "paired_bootstrap": {
+    "hv": {
+      "mean": -0.011758752394136377,
+      "ci95_low": -0.046713391063169435,
+      "ci95_high": 0.02079594850393584,
+      "p_improvement": 0.2438
+    },
+    "mip": {
+      "mean": -0.01071293943506237,
+      "ci95_low": -0.02603891153647906,
+      "ci95_high": 0.0038093579104259106,
+      "p_improvement": 0.073
+    },
+    "dominated_alpha_rate": {
+      "mean": -0.029072727272727274,
+      "ci95_low": -0.36363636363636365,
+      "ci95_high": 0.2727272727272727,
+      "p_improvement": 0.4516
+    }
+  },
+  "decision": {
+    "status": "FAIL",
+    "rule": "point deltas exceed locked minima (screening only; CI is diagnostic)",
+    "minimum_deltas": {
+      "hv": 0.0,
+      "mip": 0.0
+    }
+  }
+}

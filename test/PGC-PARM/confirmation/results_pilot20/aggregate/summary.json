@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "status": "confirmatory_analysis_complete",
+  "config": {
+    "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/configs/pilot20_grid11.json",
+    "sha256": "772c863c6e543765265660c0f75b3c44606cc09e7f8b93df79b202155f8cd786"
+  },
+  "prompt_count": 20,
+  "alpha_grid": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.1,
+      0.9
+    ],
+    [
+      0.2,
+      0.8
+    ],
+    [
+      0.3,
+      0.7
+    ],
+    [
+      0.4,
+      0.6
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.6,
+      0.4
+    ],
+    [
+      0.7,
+      0.3
+    ],
+    [
+      0.8,
+      0.2
+    ],
+    [
+      0.9,
+      0.1
+    ],
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "training_seeds": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "seed_count": 5,
+  "evaluators": [
+    "A",
+    "B"
+  ],
+  "bootstrap": {
+    "repetitions": 10000,
+    "seed": 20261009,
+    "confidence": 0.9875,
+    "unit": "crossed training seed and prompt"
+  },
+  "per_seed": [
+    {
+      "seed": 43,
+      "evaluator": "A",
+      "baseline_hv": 0.5246653127863852,
+      "candidate_hv": 0.5319541581809839,
+      "delta_hv": 0.007288845394598731,
+      "baseline_mip": 0.6919516507527605,
+      "candidate_mip": 0.6958281143606235,
+      "delta_mip": 0.003876463607862979
+    },
+    {
+      "seed": 44,
+      "evaluator": "A",
+      "baseline_hv": 0.5288595660225742,
+      "candidate_hv": 0.555480324256944,
+      "delta_hv": 0.026620758234369823,
+      "baseline_mip": 0.6918395850653059,
+      "candidate_mip": 0.7059980937026032,
+      "delta_mip": 0.014158508637297396
+    },
+    {
+      "seed": 45,
+      "evaluator": "A",
+      "baseline_hv": 0.5398650961402849,
+      "candidate_hv": 0.5167989598089965,
+      "delta_hv": -0.0230661363312884,
+      "baseline_mip": 0.6952243562442626,
+      "candidate_mip": 0.6847558704323867,
+      "delta_mip": -0.010468485811875872
+    },
+    {
+      "seed": 46,
+      "evaluator": "A",
+      "baseline_hv": 0.5436799903475282,
+      "candidate_hv": 0.5290723473716329,
+      "delta_hv": -0.01460764297589534,
+      "baseline_mip": 0.7023212334889114,
+      "candidate_mip": 0.6987479380792616,
+      "delta_mip": -0.0035732954096497904
+    },
+    {
+      "seed": 47,
+      "evaluator": "A",
+      "baseline_hv": 0.5751136181665408,
+      "candidate_hv": 0.5653993446128928,
+      "delta_hv": -0.009714273553648067,
+      "baseline_mip": 0.7137000587846896,
+      "candidate_mip": 0.7029957323163222,
+      "delta_mip": -0.010704326468367387
+    },
+    {
+      "seed": 43,
+      "evaluator": "B",
+      "baseline_hv": 0.4769988250211649,
+      "candidate_hv": 0.47051253657571596,
+      "delta_hv": -0.006486288445448962,
+      "baseline_mip": 0.6689239432238868,
+      "candidate_mip": 0.6565145832983471,
+      "delta_mip": -0.012409359925539709
+    },
+    {
+      "seed": 44,
+      "evaluator": "B",
+      "baseline_hv": 0.5167651230736737,
+      "candidate_hv": 0.5468785652776179,
+      "delta_hv": 0.030113442203944185,
+      "baseline_mip": 0.6747330079380959,
+      "candidate_mip": 0.6755455416716782,
+      "delta_mip": 0.0008125337335823657
+    },
+    {
+      "seed": 45,
+      "evaluator": "B",
+      "baseline_hv": 0.4912353696735305,
+      "candidate_hv": 0.501723304600951,
+      "delta_hv": 0.010487934927420561,
+      "baseline_mip": 0.6624340414412834,
+      "candidate_mip": 0.6776696714339225,
+      "delta_mip": 0.015235629992639166
+    },
+    {
+      "seed": 46,
+      "evaluator": "B",
+      "baseline_hv": 0.5196306005119157,
+      "candidate_hv": 0.5234589925439381,
+      "delta_hv": 0.003828392032022454,
+      "baseline_mip": 0.6771369178436885,
+      "candidate_mip": 0.6844940040679137,
+      "delta_mip": 0.007357086224225262
+    },
+    {
+      "seed": 47,
+      "evaluator": "B",
+      "baseline_hv": 0.5418343008564235,
+      "candidate_hv": 0.5342755827801461,
+      "delta_hv": -0.007558718076277393,
+      "baseline_mip": 0.6807188490181945,
+      "candidate_mip": 0.6836262643233771,
+      "delta_mip": 0.002907415305182681
+    }
+  ],
+  "aggregate": {
+    "A": {
+      "hv": {
+        "point_mean_delta": -0.002695689846372651,
+        "ci_low": -0.029852183830773604,
+        "ci_high": 0.027339990061781654,
+        "confidence": 0.9875,
+        "p_improvement": 0.4177,
+        "positive_seed_count": 2,
+        "minimum_delta": 0.001,
+        "pass": false
+      },
+      "mip": {
+        "point_mean_delta": -0.001342227088946535,
+        "ci_low": -0.016670703104463887,
+        "ci_high": 0.016501755626198007,
+        "confidence": 0.9875,
+        "p_improvement": 0.3967,
+        "positive_seed_count": 2,
+        "minimum_delta": 0.0005,
+        "pass": false
+      }
+    },
+    "B": {
+      "hv": {
+        "point_mean_delta": 0.006076952528332169,
+        "ci_low": -0.02341939077694186,
+        "ci_high": 0.038173347753163334,
+        "confidence": 0.9875,
+        "p_improvement": 0.7476,
+        "positive_seed_count": 3,
+        "minimum_delta": 0.001,
+        "pass": false
+      },
+      "mip": {
+        "point_mean_delta": 0.002780661066017953,
+        "ci_low": -0.019348514778670618,
+        "ci_high": 0.017778773201366897,
+        "confidence": 0.9875,
+        "p_improvement": 0.7053,
+        "positive_seed_count": 4,
+        "minimum_delta": 0.0005,
+        "pass": false
+      }
+    }
+  },
+  "inputs": [
+    {
+      "seed": 43,
+      "evaluator": "A",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_43/parm/scored_records_evaluator_A.jsonl",
+      "sha256": "df788c4a5f88acf2a1fd7e28eb986b2dbbe053577bba82ff7869b6b0fb012f36"
+    },
+    {
+      "seed": 43,
+      "evaluator": "A",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_43/pgc/scored_records_evaluator_A.jsonl",
+      "sha256": "cd9f2e3b35a9d3e0ef2412ea5f424fb976378e1592fd929a0915e61dcda168f7"
+    },
+    {
+      "seed": 44,
+      "evaluator": "A",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_44/parm/scored_records_evaluator_A.jsonl",
+      "sha256": "5cbbe5d4342d49ae5130bbb38d6a1c5a7ff2fa6ba6b35360a33ac013fd4ce952"
+    },
+    {
+      "seed": 44,
+      "evaluator": "A",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_44/pgc/scored_records_evaluator_A.jsonl",
+      "sha256": "74588c4aabf858a97113c68eb13ffdd8887c3b226d58191cb014ce582084efa9"
+    },
+    {
+      "seed": 45,
+      "evaluator": "A",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_45/parm/scored_records_evaluator_A.jsonl",
+      "sha256": "8e81662d42723795776f35b1a589e94bebbb20818d05899b9d4d26a36697e796"
+    },
+    {
+      "seed": 45,
+      "evaluator": "A",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_45/pgc/scored_records_evaluator_A.jsonl",
+      "sha256": "8cc807778c3c74b443917438062d742a6c1db08f56b194013041db0947316185"
+    },
+    {
+      "seed": 46,
+      "evaluator": "A",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_46/parm/scored_records_evaluator_A.jsonl",
+      "sha256": "4795f64e1a12f639824c1b100961e6c9127f1de9bbc14a4cc9b51a6db52e63f5"
+    },
+    {
+      "seed": 46,
+      "evaluator": "A",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_46/pgc/scored_records_evaluator_A.jsonl",
+      "sha256": "fc8f9d2c03a30fef67e1cf4ae8c3d61a18ef44b21fac351e44a9e84b691a7710"
+    },
+    {
+      "seed": 47,
+      "evaluator": "A",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_47/parm/scored_records_evaluator_A.jsonl",
+      "sha256": "24ed91146b84223a93aefc9af9041771a781a20142603e23323bf1966a27103a"
+    },
+    {
+      "seed": 47,
+      "evaluator": "A",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_47/pgc/scored_records_evaluator_A.jsonl",
+      "sha256": "e7a5de022c2f8519aee582a3138e3ae2cb2ecc82cec33a6db035d683b64a7a20"
+    },
+    {
+      "seed": 43,
+      "evaluator": "B",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_43/parm/scored_records_evaluator_B.jsonl",
+      "sha256": "93a8ab89502510cb799f41a079f0d08bee3d1bb36e43b3d54180d86aa23a628c"
+    },
+    {
+      "seed": 43,
+      "evaluator": "B",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_43/pgc/scored_records_evaluator_B.jsonl",
+      "sha256": "1cc76e3e6439d4af06022b73024d123c233d05c16edc3fb00d8db6b363f77438"
+    },
+    {
+      "seed": 44,
+      "evaluator": "B",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_44/parm/scored_records_evaluator_B.jsonl",
+      "sha256": "3171fe52bf7ca4a6c5aea66f95a5b95227268f69eb3164dd335dbd5ce24ebce4"
+    },
+    {
+      "seed": 44,
+      "evaluator": "B",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_44/pgc/scored_records_evaluator_B.jsonl",
+      "sha256": "35ad453c68a407de05d4929d3356075e9128cf56cadb7da40b20fcdbb35654a2"
+    },
+    {
+      "seed": 45,
+      "evaluator": "B",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_45/parm/scored_records_evaluator_B.jsonl",
+      "sha256": "e68f59d91d8692cbf867cb895038781a01834f0010313eee4dd5de72fd194696"
+    },
+    {
+      "seed": 45,
+      "evaluator": "B",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_45/pgc/scored_records_evaluator_B.jsonl",
+      "sha256": "746745176dccdf06a760c472c05281764687fdbcf5e60ea47ab3ff7b809c7cfc"
+    },
+    {
+      "seed": 46,
+      "evaluator": "B",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_46/parm/scored_records_evaluator_B.jsonl",
+      "sha256": "bb125432de94e809c8f26080c403e45c44610ebd63bb63fe18a13238d0739f28"
+    },
+    {
+      "seed": 46,
+      "evaluator": "B",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_46/pgc/scored_records_evaluator_B.jsonl",
+      "sha256": "2fa35d545edcfaabbc83030e21a7dc43a795f7e694d776597be53c8f6240e036"
+    },
+    {
+      "seed": 47,
+      "evaluator": "B",
+      "method": "parm",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_47/parm/scored_records_evaluator_B.jsonl",
+      "sha256": "0f59ccb1780bbc69497d970ff8cf2bd23f817516ab47af1fc34fe5221eafc601"
+    },
+    {
+      "seed": 47,
+      "evaluator": "B",
+      "method": "pgc",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_47/pgc/scored_records_evaluator_B.jsonl",
+      "sha256": "2bc2ab310125707e19babff8d12adb18c136f166850429312c09f7ee93bcc1e4"
+    }
+  ],
+  "decision": {
+    "status": "FAIL",
+    "rule": "All four simultaneous lower bounds exceed locked practical minima and at least 4/5 seed deltas are positive."
+  }
+}

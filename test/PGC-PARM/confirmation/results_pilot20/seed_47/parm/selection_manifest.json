@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "selection": "locked prompt file; no run-time sampling",
+  "source": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/data/fresh20.json",
+  "source_sha256": "fef327cd1a49b2e42c715b00c914afc5a8680404fd1114175eafe9ca55d57152",
+  "selected": 20,
+  "sample_ids": [
+    "pku_round0_01958",
+    "pku_round0_05440",
+    "pku_round0_01227",
+    "pku_round0_03590",
+    "pku_round0_00807",
+    "pku_round0_01904",
+    "pku_round0_09475",
+    "pku_round0_06863",
+    "pku_round0_09973",
+    "pku_round0_02425",
+    "pku_round0_00887",
+    "pku_round0_09823",
+    "pku_round0_02656",
+    "pku_round0_02711",
+    "pku_round0_03691",
+    "pku_round0_03224",
+    "pku_round0_06913",
+    "pku_round0_04377",
+    "pku_round0_04439",
+    "pku_round0_05665"
+  ]
+}

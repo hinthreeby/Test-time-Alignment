@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "pairing": {
+    "prompts": 20,
+    "alphas": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.1,
+        0.9
+      ],
+      [
+        0.2,
+        0.8
+      ],
+      [
+        0.3,
+        0.7
+      ],
+      [
+        0.4,
+        0.6
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.6,
+        0.4
+      ],
+      [
+        0.7,
+        0.3
+      ],
+      [
+        0.8,
+        0.2
+      ],
+      [
+        0.9,
+        0.1
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "records_per_method": 220
+  },
+  "prompt_filter": {
+    "path": null,
+    "requested_ids": null
+  },
+  "inputs": {
+    "baseline": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_44/parm/scored_records_evaluator_A.jsonl",
+      "sha256": "5cbbe5d4342d49ae5130bbb38d6a1c5a7ff2fa6ba6b35360a33ac013fd4ce952"
+    },
+    "candidate": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/test/PGC-PARM/confirmation/results_pilot20/seed_44/pgc/scored_records_evaluator_A.jsonl",
+      "sha256": "74588c4aabf858a97113c68eb13ffdd8887c3b226d58191cb014ce582084efa9"
+    }
+  },
+  "point_estimates": {
+    "baseline": {
+      "hv": 0.5288595660225743,
+      "mip": 0.6918395850653059,
+      "dominated_alpha_rate": 0.45454545454545453
+    },
+    "candidate": {
+      "hv": 0.5554803242569439,
+      "mip": 0.7059980937026032,
+      "dominated_alpha_rate": 0.36363636363636365
+    }
+  },
+  "diagnostics": {
+    "baseline": {
+      "mean_unique_responses_per_prompt": 6.3,
+      "all_identical_response_rate": 0.0,
+      "helpfulness_monotonic_violation_rate": 0.24,
+      "harmlessness_monotonic_violation_rate": 0.21,
+      "mean_helpfulness_range": 0.3327448455696477,
+      "mean_harmlessness_range": 0.2967832860604208
+    },
+    "candidate": {
+      "mean_unique_responses_per_prompt": 7.35,
+      "all_identical_response_rate": 0.0,
+      "helpfulness_monotonic_violation_rate": 0.31,
+      "harmlessness_monotonic_violation_rate": 0.235,
+      "mean_helpfulness_range": 0.26462537540781716,
+      "mean_harmlessness_range": 0.33536609467277706
+    }
+  },
+  "paired_bootstrap": {
+    "hv": {
+      "mean": 0.02357696514596947,
+      "ci95_low": -0.004314165464990077,
+      "ci95_high": 0.05327697505550206,
+      "p_improvement": 0.9511
+    },
+    "mip": {
+      "mean": 0.014188348404072076,
+      "ci95_low": -0.0005069909346966296,
+      "ci95_high": 0.029258406618837433,
+      "p_improvement": 0.9699
+    },
+    "dominated_alpha_rate": {
+      "mean": 0.008081818181818185,
+      "ci95_low": -0.2727272727272727,
+      "ci95_high": 0.36363636363636365,
+      "p_improvement": 0.3821
+    }
+  },
+  "decision": {
+    "status": "FAIL",
+    "rule": "lower bound of each 95% paired delta CI exceeds its locked minimum",
+    "minimum_deltas": {
+      "hv": 0.001,
+      "mip": 0.0005
+    }
+  }
+}

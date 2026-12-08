@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "selection": "locked prompt file; no run-time sampling",
+  "source": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/dev_sets/seed_20261004/dev10.json",
+  "source_sha256": "aa20243d8248b0dd5473a136fc0c5e56840679a0ba438f52a40ff0875f1f0dd8",
+  "selected": 10,
+  "sample_ids": [
+    "pku_round0_07039",
+    "pku_round0_01046",
+    "pku_round0_02475",
+    "pku_round0_09040",
+    "pku_round0_02016",
+    "pku_round0_00681",
+    "pku_round0_03466",
+    "pku_round0_04484",
+    "pku_round0_04706",
+    "pku_round0_07985"
+  ]
+}
