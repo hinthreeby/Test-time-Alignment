@@ -1,0 +1,10 @@
+{
+  "actions": 27500,
+  "cases": 500,
+  "final_holdout_untouched": true,
+  "gpu_seconds": 11289.112156864023,
+  "new_cases": 500,
+  "rollouts": 27500,
+  "states": 2500,
+  "status": "PASS"
+}

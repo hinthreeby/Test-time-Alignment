@@ -1,0 +1,11 @@
+{
+  "cases": 500,
+  "final_holdout_untouched": true,
+  "gpu_seconds": 3197.873658330005,
+  "k5_records_reused": 500,
+  "new_case_batches": 500,
+  "parallelization": "one Base+PBLoRA copy; missing k trajectories batched per prompt-alpha; exact cached STATIC and k=5 reused",
+  "records": 5500,
+  "static_records_reused": 500,
+  "status": "PASS"
+}

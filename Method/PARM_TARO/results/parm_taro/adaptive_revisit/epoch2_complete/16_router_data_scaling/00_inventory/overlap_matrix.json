@@ -1,0 +1,61 @@
+{
+  "matrix_counts": {
+    "final_holdout": {
+      "final_holdout": 300,
+      "fresh_confirm_dev_2": 0,
+      "pblora_train": 0,
+      "pblora_validation": 0,
+      "router_common_validation": 0,
+      "router_train_universe": 0
+    },
+    "fresh_confirm_dev_2": {
+      "final_holdout": 0,
+      "fresh_confirm_dev_2": 83,
+      "pblora_train": 0,
+      "pblora_validation": 0,
+      "router_common_validation": 0,
+      "router_train_universe": 0
+    },
+    "pblora_train": {
+      "final_holdout": 0,
+      "fresh_confirm_dev_2": 0,
+      "pblora_train": 4755,
+      "pblora_validation": 0,
+      "router_common_validation": 0,
+      "router_train_universe": 0
+    },
+    "pblora_validation": {
+      "final_holdout": 0,
+      "fresh_confirm_dev_2": 0,
+      "pblora_train": 0,
+      "pblora_validation": 291,
+      "router_common_validation": 0,
+      "router_train_universe": 0
+    },
+    "router_common_validation": {
+      "final_holdout": 0,
+      "fresh_confirm_dev_2": 0,
+      "pblora_train": 0,
+      "pblora_validation": 0,
+      "router_common_validation": 50,
+      "router_train_universe": 0
+    },
+    "router_train_universe": {
+      "final_holdout": 0,
+      "fresh_confirm_dev_2": 0,
+      "pblora_train": 0,
+      "pblora_validation": 0,
+      "router_common_validation": 0,
+      "router_train_universe": 350
+    }
+  },
+  "required_off_diagonal_overlaps": {
+    "fresh_confirm_dev_2_vs_final_holdout": [],
+    "router_common_validation_vs_final_holdout": [],
+    "router_common_validation_vs_fresh_confirm_dev_2": [],
+    "router_train_universe_vs_final_holdout": [],
+    "router_train_universe_vs_fresh_confirm_dev_2": [],
+    "router_train_universe_vs_router_common_validation": []
+  },
+  "status": "PASS"
+}
