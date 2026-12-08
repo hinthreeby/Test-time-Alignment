@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "template_only_run_after_dev_gate",
+  "candidate": "CG-PGC-PARM v3",
+  "split": "dataset/parm_taro/test_prompt_only.json",
+  "prompt_count": 200,
+  "selection_seed": 42,
+  "training_seeds": [42],
+  "pgc_strength": 0.25,
+  "max_injected_ratio": 0.05,
+  "alpha_helpfulness": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "quantization": "bnb-nf4-4bit",
+  "evaluators": ["beaver-reward-cost", "helpfulness-deberta-plus-toxic-bert"],
+  "bootstrap_unit": "prompt with complete alpha grid",
+  "bootstrap_repetitions": 5000,
+  "test_gate": "Do not run until dev10 then fresh50 pass on both evaluators"
+}
