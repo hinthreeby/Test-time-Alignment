@@ -1,0 +1,15 @@
+{
+  "fraction_hv_difference_positive": 0.0386,
+  "fraction_mip_difference_positive": 0.0066,
+  "hv_difference_ci95": [
+    -0.10567348247514433,
+    0.005442691112487288
+  ],
+  "mip_difference_ci95": [
+    -0.08639883365706233,
+    -0.008283742828975564
+  ],
+  "samples": 5000,
+  "unique_prompts": 20,
+  "unit": "unique prompt"
+}

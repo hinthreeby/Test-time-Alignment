@@ -1,0 +1,14 @@
+{
+  "delta_hv_ci95": [
+    -0.026114317950465357,
+    0.016700556025196576
+  ],
+  "delta_mip_ci95": [
+    -0.009130674060044502,
+    0.017849442497880157
+  ],
+  "fraction_delta_hv_positive": 0.3094,
+  "fraction_delta_mip_positive": 0.7058,
+  "replicates": 5000,
+  "unit": "unique prompt"
+}

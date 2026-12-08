@@ -1,0 +1,18 @@
+{
+  "P1_minus_P3_mip": 0.008801368314393154,
+  "note": "The optional check requires positive P1 and a consistent P3 degradation in both MIP and HV; P3 was statistically indistinguishable from static and HV did not decrease.",
+  "offline_group_q_selected_true_advantage": 0.005637351334095001,
+  "online_sequence_hv_delta": {
+    "P1": 0.008386058139822017,
+    "P2": 0.032936801202409605,
+    "P3": 0.0001827894258036311
+  },
+  "online_sequence_utility_delta": {
+    "P1": 0.008787088995265813,
+    "P2": 0.02173421276012566,
+    "P3": -1.4279319127341594e-05
+  },
+  "optional_tiny_on_policy_triggered": false,
+  "status": "PASS",
+  "verdict": "SEQUENTIAL_MISMATCH_NOT_ESTABLISHED"
+}

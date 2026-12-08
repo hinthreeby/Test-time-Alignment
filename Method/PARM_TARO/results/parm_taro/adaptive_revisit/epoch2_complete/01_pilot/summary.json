@@ -1,0 +1,49 @@
+{
+  "confidence_surrogate": {
+    "agreement_rate": 0.0192,
+    "mean_absolute_weight_error": 0.45232,
+    "mean_utility_regret": 0.015430700951514808
+  },
+  "counterfactual_label": "ONE-STEP COUNTERFACTUAL RETURN",
+  "not_true_adaptive_policy_q": true,
+  "one_step_oracle": {
+    "hv": 0.45251706828586136,
+    "mip": 0.6529117037101781
+  },
+  "oracle_gain": {
+    "hv": 0.02072461703756895,
+    "mip": 0.016006231151390216
+  },
+  "pilot_gate_basis": "positive MIP/HV direction or substantial same-token distributional signal; no p-value threshold",
+  "pilot_scale_recommended": true,
+  "prompt_bootstrap": {
+    "fraction_hv_positive": 0.9996,
+    "fraction_mip_positive": 1.0,
+    "hv_difference_ci95": [
+      0.008951442782291298,
+      0.03143552515274624
+    ],
+    "mip_difference_ci95": [
+      0.01040998391915308,
+      0.022292285734627267
+    ],
+    "samples": 5000,
+    "unit": "unique prompt"
+  },
+  "same_token_distribution": {
+    "mean_absolute_delta_confidence": 0.0,
+    "mean_js": 7.301057861163513e-10,
+    "mean_tv": 0.0,
+    "states": 525
+  },
+  "same_token_fraction": 0.84,
+  "stage": "pilot",
+  "states": 625,
+  "static": {
+    "hv": 0.4317924512482924,
+    "mip": 0.6369054725587879
+  },
+  "status": "PASS",
+  "token_changing_fraction": 0.16000000000000003,
+  "unique_prompts": 25
+}

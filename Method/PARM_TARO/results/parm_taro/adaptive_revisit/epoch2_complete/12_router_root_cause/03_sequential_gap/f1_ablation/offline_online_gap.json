@@ -1,0 +1,13 @@
+{
+  "P1_minus_P3_mip": -0.045436116711304764,
+  "note": "Tiny on-policy check is required only when trigger is true.",
+  "offline_group_q_selected_true_advantage": 0.0043837673664093016,
+  "online_sequence_utility_delta": {
+    "P1": -0.001983506168700022,
+    "P2": 0.02378107549172681,
+    "P3": 0.04345261054260474
+  },
+  "optional_tiny_on_policy_triggered": false,
+  "status": "PASS",
+  "verdict": "NOT_ONLY_SEQUENTIAL_COMPOUNDING"
+}

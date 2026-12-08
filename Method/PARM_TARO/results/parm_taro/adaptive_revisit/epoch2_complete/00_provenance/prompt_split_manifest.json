@@ -1,0 +1,81 @@
+{
+  "counts": {
+    "dev": 20,
+    "holdout": 20,
+    "train": 60
+  },
+  "excluded_unique_prompt_hashes": 100,
+  "exclusion_sources": [
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/cost_scores.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/counterfactual_rollouts.jsonl",
+      "unique_prompt_hashes": 10
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/manifest.jsonl",
+      "unique_prompt_hashes": 10
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/oracle_actions.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/position_analysis.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/reward_scores.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/state_features.csv",
+      "unique_prompt_hashes": 10
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/state_utility.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/tie_aware/advantage_dataset.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/tie_aware/selective_policy_predictions.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/tie_aware/tie_aware_oracle.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_parm/04_token_headroom/weight_distribution.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/exp1_headroom/manifest.jsonl",
+      "unique_prompt_hashes": 100
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/exp1_headroom/prompt_hashes.json",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/same_token_confidence/future_actionability.csv",
+      "unique_prompt_hashes": 0
+    },
+    {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/same_token_confidence/state_metrics.csv",
+      "unique_prompt_hashes": 10
+    }
+  ],
+  "fresh_unique_prompts": 100,
+  "holdout_policy": "metrics unavailable until method_freeze.json exists",
+  "holdout_sealed": true,
+  "seed": 42,
+  "source_split": "validation",
+  "target_shortfall": 0,
+  "test_set_used": false
+}

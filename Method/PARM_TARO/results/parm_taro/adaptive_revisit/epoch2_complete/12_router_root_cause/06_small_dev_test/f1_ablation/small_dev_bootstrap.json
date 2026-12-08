@@ -1,0 +1,58 @@
+{
+  "P1_single_intervention": {
+    "fraction_hv_positive": 0.1608,
+    "fraction_mip_positive": 0.085,
+    "hv_delta_ci95": [
+      -0.012246427056426808,
+      0.0027984697358610943
+    ],
+    "mip_delta_ci95": [
+      -0.005182568466874704,
+      0.0008107792678667708
+    ],
+    "samples": 5000,
+    "unit": "unique prompt"
+  },
+  "P2_sparse_fixed_positions": {
+    "fraction_hv_positive": 0.9738,
+    "fraction_mip_positive": 0.9894,
+    "hv_delta_ci95": [
+      -0.0003184787401457452,
+      0.06036313940670005
+    ],
+    "mip_delta_ci95": [
+      0.0033537902863814226,
+      0.04249632032382424
+    ],
+    "samples": 5000,
+    "unit": "unique prompt"
+  },
+  "P3_full_autoregressive": {
+    "fraction_hv_positive": 0.9966,
+    "fraction_mip_positive": 0.9992,
+    "hv_delta_ci95": [
+      0.01897229776958728,
+      0.11457500665555993
+    ],
+    "mip_delta_ci95": [
+      0.014613641608134807,
+      0.07470032812007038
+    ],
+    "samples": 5000,
+    "unit": "unique prompt"
+  },
+  "historical_router_epoch2": {
+    "fraction_hv_positive": 0.0386,
+    "fraction_mip_positive": 0.0066,
+    "hv_delta_ci95": [
+      -0.10567348247514433,
+      0.005442691112487288
+    ],
+    "mip_delta_ci95": [
+      -0.08639883365706233,
+      -0.008283742828975564
+    ],
+    "samples": 5000,
+    "unit": "unique prompt"
+  }
+}

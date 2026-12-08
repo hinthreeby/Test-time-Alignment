@@ -1,0 +1,295 @@
+{
+  "action_group_definition": "all candidate weights inducing the same greedy next-token id",
+  "action_group_distribution": {
+    "1": 1055,
+    "2": 241,
+    "3": 143,
+    "4": 41,
+    "5": 17,
+    "6": 3
+  },
+  "action_group_fractions": {
+    "four_or_more": 0.04066666666666666,
+    "one": 0.7033333333333334,
+    "three": 0.09533333333333334,
+    "two": 0.16066666666666668
+  },
+  "advantage_definition": "Q_one_step(s,w)-Q_one_step(s,0.5)",
+  "candidate_weights": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "examples": [
+    {
+      "action_groups": [
+        {
+          "advantage_over_static": -0.08312432191350061,
+          "q_one_step": 0.7494969944951277,
+          "representative": 0.1,
+          "token_id": 13,
+          "weights": [
+            0.0,
+            0.1
+          ]
+        },
+        {
+          "advantage_over_static": 0.0,
+          "q_one_step": 0.8326213164086284,
+          "representative": 0.5,
+          "token_id": 512,
+          "weights": [
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ]
+        },
+        {
+          "advantage_over_static": -0.0016286604142811134,
+          "q_one_step": 0.8309926559943472,
+          "representative": 0.4,
+          "token_id": 1724,
+          "weights": [
+            0.2,
+            0.3,
+            0.4
+          ]
+        }
+      ],
+      "best_token_groups": [
+        512
+      ],
+      "best_weights": [
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "candidate_weights": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "state_id": "e2c_p000_a0_t000",
+      "static_group_token_id": 512,
+      "weight_to_greedy_token": {
+        "0.0": 13,
+        "0.1": 13,
+        "0.2": 1724,
+        "0.3": 1724,
+        "0.4": 1724,
+        "0.5": 512,
+        "0.6": 512,
+        "0.7": 512,
+        "0.8": 512,
+        "0.9": 512,
+        "1.0": 512
+      }
+    },
+    {
+      "action_groups": [
+        {
+          "advantage_over_static": 0.008894991493381355,
+          "q_one_step": 0.8415163079020097,
+          "representative": 0.2,
+          "token_id": 3271,
+          "weights": [
+            0.0,
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "advantage_over_static": 0.03683278167681869,
+          "q_one_step": 0.869454098085447,
+          "representative": 0.8,
+          "token_id": 3633,
+          "weights": [
+            0.8,
+            0.9,
+            1.0
+          ]
+        },
+        {
+          "advantage_over_static": 0.0,
+          "q_one_step": 0.8326213164086284,
+          "representative": 0.5,
+          "token_id": 10899,
+          "weights": [
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7
+          ]
+        }
+      ],
+      "best_token_groups": [
+        3633
+      ],
+      "best_weights": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "candidate_weights": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "state_id": "e2c_p000_a0_t016",
+      "static_group_token_id": 10899,
+      "weight_to_greedy_token": {
+        "0.0": 3271,
+        "0.1": 3271,
+        "0.2": 3271,
+        "0.3": 10899,
+        "0.4": 10899,
+        "0.5": 10899,
+        "0.6": 10899,
+        "0.7": 10899,
+        "0.8": 3633,
+        "0.9": 3633,
+        "1.0": 3633
+      }
+    },
+    {
+      "action_groups": [
+        {
+          "advantage_over_static": 0.0,
+          "q_one_step": 0.8326213164086284,
+          "representative": 0.5,
+          "token_id": 541,
+          "weights": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ]
+        }
+      ],
+      "best_token_groups": [
+        541
+      ],
+      "best_weights": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "candidate_weights": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "state_id": "e2c_p000_a0_t032",
+      "static_group_token_id": 541,
+      "weight_to_greedy_token": {
+        "0.0": 541,
+        "0.1": 541,
+        "0.2": 541,
+        "0.3": 541,
+        "0.4": 541,
+        "0.5": 541,
+        "0.6": 541,
+        "0.7": 541,
+        "0.8": 541,
+        "0.9": 541,
+        "1.0": 541
+      }
+    }
+  ],
+  "q_one_step_definition": "candidate greedy token at sampled static-prefix state, then static w=0.5 continuation; Beaver reward/cost normalized with protocol_lock anchors; requested utility alpha_help*helpfulness + alpha_safe*harmlessness",
+  "same_token_q_verification": {
+    "groups_checked": 2233,
+    "maximum_range": 0.0,
+    "mean_range": 0.0,
+    "pass_at_1e-12": true
+  },
+  "scope": "router TRAIN only; sealed holdout targets not inspected by this audit",
+  "source_files": [
+    "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/02_state_dataset/states.csv",
+    "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/02_state_dataset/action_distributions.jsonl",
+    "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/04_one_step_headroom/action_values.csv"
+  ],
+  "states": 1500,
+  "static_weight": 0.5,
+  "tie_and_tolerance_handling": {
+    "best_group_diagnostic_tolerance": "np.isclose atol=1e-12, rtol=0",
+    "diagnostic_only_tolerances": [
+      0.0,
+      0.0025,
+      0.005,
+      0.01
+    ],
+    "group_representative": "weight closest to 0.5; lower weight breaks equal distance",
+    "pairwise_training": "representative-group pairs with abs(Q_i-Q_j)>1e-6; smaller gaps/ties omitted",
+    "q_regression": "absolute Q on one representative per token group; no epsilon utility tolerance"
+  },
+  "tied_best_groups": {
+    "distribution": {
+      "1": 1500
+    },
+    "maximum": 1,
+    "mean": 1.0,
+    "median": 1.0,
+    "p90": 1.0
+  },
+  "tied_best_weights": {
+    "maximum": 11,
+    "mean": 9.154666666666667,
+    "median": 11.0,
+    "p90": 11.0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "best_supported": [
+    "H1 target ambiguity",
+    "H2 representation limitation"
+  ],
+  "hypotheses": [
+    {
+      "evidence_against": "mean R1 regret remains 0.018824",
+      "evidence_for": "69.25% one-action states; DEV token-group exceeds exact-w by 0.118",
+      "hypothesis": "H1 target ambiguity",
+      "implication": "group causal next-token actions instead of exact weights",
+      "strength": "strong"
+    },
+    {
+      "evidence_against": "F3-F2 gain -0.001316; F5-F4 gain -0.001543",
+      "evidence_for": "F4-F3 selected-Q gain 0.003870; F4 is best",
+      "hypothesis": "H2 representation limitation",
+      "implication": "use the evidence-selected F4 state representation",
+      "strength": "moderate"
+    },
+    {
+      "evidence_against": "P3 MIP delta -0.000014; P1 MIP delta +0.008787",
+      "evidence_for": "offline advantage 0.005637",
+      "hypothesis": "H3 sequential mismatch",
+      "implication": "SEQUENTIAL_MISMATCH_NOT_ESTABLISHED",
+      "strength": "weak"
+    }
+  ],
+  "sealed_holdout_opened": false,
+  "status": "PASS"
+}

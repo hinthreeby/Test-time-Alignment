@@ -1,0 +1,21 @@
+{
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "dev_unique_prompts": 20,
+  "gpu_after": {
+    "free_mib": 11901,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "total_mib": 32607,
+    "used_mib": 20209,
+    "utilization_pct": 1
+  },
+  "gpu_wall_seconds": 1231.3192789010354,
+  "methods": [
+    "P1_single_intervention",
+    "P2_sparse_fixed_positions",
+    "P3_full_autoregressive"
+  ],
+  "new_records": 300,
+  "records": 300,
+  "sealed_holdout_opened": false,
+  "status": "PASS"
+}

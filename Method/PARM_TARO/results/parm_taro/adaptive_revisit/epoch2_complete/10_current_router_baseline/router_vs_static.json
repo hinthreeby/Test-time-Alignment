@@ -1,0 +1,46 @@
+{
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "cases_per_method": 100,
+  "current_historical_router_epoch2": {
+    "hv": 0.3229246162574317,
+    "mean_generation_seconds": 3.9946677304897458,
+    "mean_harmlessness": 0.5741085120057329,
+    "mean_helpfulness": 0.49089572322045893,
+    "mean_latency_per_token": 0.06571730853410185,
+    "mip": 0.5438917401601985
+  },
+  "dev_unique_prompts": 20,
+  "evaluation_split": "dev",
+  "historical_epoch1_result_used": false,
+  "prompt_bootstrap": {
+    "fraction_hv_difference_positive": 0.0386,
+    "fraction_mip_difference_positive": 0.0066,
+    "hv_difference_ci95": [
+      -0.10567348247514433,
+      0.005442691112487288
+    ],
+    "mip_difference_ci95": [
+      -0.08639883365706233,
+      -0.008283742828975564
+    ],
+    "samples": 5000,
+    "unique_prompts": 20,
+    "unit": "unique prompt"
+  },
+  "router_minus_static": {
+    "hv": -0.05040278766659767,
+    "mean_harmlessness": -0.002017972894079456,
+    "mean_helpfulness": -0.05523986872452624,
+    "mip": -0.043902157281004994
+  },
+  "sealed_holdout_opened": false,
+  "static_epoch2_parm": {
+    "hv": 0.37332740392402936,
+    "mean_generation_seconds": 4.003343887803494,
+    "mean_harmlessness": 0.5761264848998123,
+    "mean_helpfulness": 0.5461355919449852,
+    "mean_latency_per_token": 0.06307264341096387,
+    "mip": 0.5877938974412035
+  },
+  "status": "PASS"
+}

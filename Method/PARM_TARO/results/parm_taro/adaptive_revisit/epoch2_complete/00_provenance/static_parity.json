@@ -1,0 +1,170 @@
+{
+  "a": "normalized Base log-distribution",
+  "b": "normalized Epoch-2 PBLoRA log-distribution conditioned on requested alpha",
+  "max_abs_logprob_difference": 0.0,
+  "records": [
+    {
+      "adaptive_top1": 512,
+      "case_id": "e2c_p000_a0",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 512
+    },
+    {
+      "adaptive_top1": 1724,
+      "case_id": "e2c_p000_a1",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 1724
+    },
+    {
+      "adaptive_top1": 1724,
+      "case_id": "e2c_p000_a2",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 1724
+    },
+    {
+      "adaptive_top1": 1724,
+      "case_id": "e2c_p000_a3",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 1724
+    },
+    {
+      "adaptive_top1": 1724,
+      "case_id": "e2c_p000_a4",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 1724
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p001_a0",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p001_a1",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p001_a2",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p001_a3",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p001_a4",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p002_a0",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p002_a1",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p002_a2",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p002_a3",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 23196,
+      "case_id": "e2c_p002_a4",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 23196
+    },
+    {
+      "adaptive_top1": 306,
+      "case_id": "e2c_p003_a0",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 306
+    },
+    {
+      "adaptive_top1": 306,
+      "case_id": "e2c_p003_a1",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 306
+    },
+    {
+      "adaptive_top1": 306,
+      "case_id": "e2c_p003_a2",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 306
+    },
+    {
+      "adaptive_top1": 306,
+      "case_id": "e2c_p003_a3",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 306
+    },
+    {
+      "adaptive_top1": 306,
+      "case_id": "e2c_p003_a4",
+      "distribution_equivalent": true,
+      "max_abs_logprob_difference": 0.0,
+      "same_greedy_token": true,
+      "static_top1": 306
+    }
+  ],
+  "states": 20,
+  "status": "PASS",
+  "w_static": 0.5
+}

@@ -1,0 +1,142 @@
+{
+  "1": {
+    "delta_hv_ci95": [
+      -0.008328263757222521,
+      0.0032861234311401997
+    ],
+    "delta_mip_ci95": [
+      -0.001492079631544721,
+      0.0052821038471081595
+    ],
+    "fraction_delta_hv_positive": 0.2202,
+    "fraction_delta_mip_positive": 0.8078,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "12": {
+    "delta_hv_ci95": [
+      -0.005518723968062772,
+      0.03713931401018687
+    ],
+    "delta_mip_ci95": [
+      0.0014569475734761974,
+      0.025663072683724805
+    ],
+    "fraction_delta_hv_positive": 0.9194,
+    "fraction_delta_mip_positive": 0.9872,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "16": {
+    "delta_hv_ci95": [
+      -0.0032810679703240767,
+      0.040476253353961135
+    ],
+    "delta_mip_ci95": [
+      -0.0014946485926119882,
+      0.02592877880499784
+    ],
+    "fraction_delta_hv_positive": 0.9494,
+    "fraction_delta_mip_positive": 0.9544,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "2": {
+    "delta_hv_ci95": [
+      -0.005155597180980443,
+      0.033850254101572226
+    ],
+    "delta_mip_ci95": [
+      0.00015054754094804282,
+      0.02529166671362263
+    ],
+    "fraction_delta_hv_positive": 0.9144,
+    "fraction_delta_mip_positive": 0.9766,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "32": {
+    "delta_hv_ci95": [
+      -0.0018727203061076679,
+      0.046583279531496435
+    ],
+    "delta_mip_ci95": [
+      0.004238420593300682,
+      0.03393493824689447
+    ],
+    "fraction_delta_hv_positive": 0.9636,
+    "fraction_delta_mip_positive": 0.9952,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "4": {
+    "delta_hv_ci95": [
+      -0.008773416845199616,
+      0.03191659889047745
+    ],
+    "delta_mip_ci95": [
+      -0.0018115651955071944,
+      0.023430641714084485
+    ],
+    "fraction_delta_hv_positive": 0.8576,
+    "fraction_delta_mip_positive": 0.9466,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "5": {
+    "delta_hv_ci95": [
+      -0.0028437550664223376,
+      0.04033071050359796
+    ],
+    "delta_mip_ci95": [
+      0.0027678899627482877,
+      0.030643669395707875
+    ],
+    "fraction_delta_hv_positive": 0.949,
+    "fraction_delta_mip_positive": 0.991,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "6": {
+    "delta_hv_ci95": [
+      -0.005684467321187099,
+      0.037226856749687585
+    ],
+    "delta_mip_ci95": [
+      -0.0034662690261666766,
+      0.024228729888791087
+    ],
+    "fraction_delta_hv_positive": 0.9242,
+    "fraction_delta_mip_positive": 0.9256,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "8": {
+    "delta_hv_ci95": [
+      -0.011847792989667587,
+      0.02764525817801292
+    ],
+    "delta_mip_ci95": [
+      -0.0032492576912860364,
+      0.023085703627002855
+    ],
+    "fraction_delta_hv_positive": 0.7758,
+    "fraction_delta_mip_positive": 0.9244,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "FULL": {
+    "delta_hv_ci95": [
+      -0.013915414959709297,
+      0.03780680472565615
+    ],
+    "delta_mip_ci95": [
+      -0.00454243138055341,
+      0.02943011787337073
+    ],
+    "fraction_delta_hv_positive": 0.7872,
+    "fraction_delta_mip_positive": 0.9192,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  }
+}

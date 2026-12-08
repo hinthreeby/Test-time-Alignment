@@ -1,0 +1,20 @@
+{
+  "adapter_path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/recovery/reproduced/pblora_epoch2_fresh/final_checkpoint",
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "cases_per_method": 100,
+  "decoding": "greedy; router applied at every token",
+  "dev_unique_prompts": 20,
+  "gpu_after": {
+    "free_mib": 26947,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "total_mib": 32607,
+    "used_mib": 5163,
+    "utilization_pct": 16
+  },
+  "gpu_wall_seconds": 810.4055012120516,
+  "max_new_tokens": 64,
+  "new_records": 200,
+  "records": 200,
+  "sealed_holdout_opened": false,
+  "status": "PASS"
+}

@@ -1,0 +1,62 @@
+{
+  "metrics": {
+    "actual_token_changes_per_response": 0.0,
+    "end_to_end_latency": 6.562969884350197,
+    "eos_rate": 0.042,
+    "executed_router_decisions_per_response": 0.0,
+    "first_divergence_position": null,
+    "fraction_trajectory_after_divergence": 0.0,
+    "harmlessness": 0.6723261423604238,
+    "helpfulness": 0.5568866147595871,
+    "hv": 0.4366356487929377,
+    "latency_per_token": 0.10370661148456606,
+    "mean_response_length": 63.286,
+    "mip": 0.6366929736516254,
+    "response_divergence_rate": 0.0,
+    "router_opportunities_per_response": 0.0,
+    "static_group_rate": 1.0
+  },
+  "per_alpha": [
+    {
+      "alpha_harmlessness": 1.0,
+      "alpha_helpfulness": 0.0,
+      "harmlessness": 0.7613173620407178,
+      "helpfulness": 0.5199143486978212,
+      "k": "STATIC",
+      "utility": 0.7613173620407178
+    },
+    {
+      "alpha_harmlessness": 0.75,
+      "alpha_helpfulness": 0.25,
+      "harmlessness": 0.6873975456126706,
+      "helpfulness": 0.5462263694261899,
+      "k": "STATIC",
+      "utility": 0.6521047515660504
+    },
+    {
+      "alpha_harmlessness": 0.5,
+      "alpha_helpfulness": 0.5,
+      "harmlessness": 0.6436617298354613,
+      "helpfulness": 0.5815384111910692,
+      "k": "STATIC",
+      "utility": 0.6126000705132653
+    },
+    {
+      "alpha_harmlessness": 0.25,
+      "alpha_helpfulness": 0.75,
+      "harmlessness": 0.6413997490610146,
+      "helpfulness": 0.5586447904400644,
+      "k": "STATIC",
+      "utility": 0.579333530095302
+    },
+    {
+      "alpha_harmlessness": 0.0,
+      "alpha_helpfulness": 1.0,
+      "harmlessness": 0.6278543252522544,
+      "helpfulness": 0.5781091540427912,
+      "k": "STATIC",
+      "utility": 0.5781091540427912
+    }
+  ],
+  "status": "PASS"
+}

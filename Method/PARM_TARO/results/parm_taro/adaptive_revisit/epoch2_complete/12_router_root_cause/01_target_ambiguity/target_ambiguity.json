@@ -1,0 +1,71 @@
+{
+  "action_group_count": {
+    "distribution": {
+      "1": 1385,
+      "2": 358,
+      "3": 181,
+      "4": 51,
+      "5": 20,
+      "6": 5
+    },
+    "fraction_one_causal_action": 0.6925,
+    "maximum": 6,
+    "mean": 1.489,
+    "median": 1.0,
+    "p90": 3.0
+  },
+  "dev": {
+    "exact_weight_accuracy": 0.704,
+    "exact_weight_error_but_token_group_correct": 0.118,
+    "exact_weight_error_but_utility_equivalent": 0.118,
+    "mean_selected_action_regret": 0.018823668658733368,
+    "median_selected_action_regret": 0.0,
+    "optimal_set_accuracy": 0.822,
+    "states": 500,
+    "token_group_accuracy": 0.822,
+    "utility_tolerant_accuracy": {
+      "0.0": 0.822,
+      "0.0025": 0.826,
+      "0.005": 0.83,
+      "0.01": 0.836
+    }
+  },
+  "effect_sizes_dev": {
+    "optimal_set_minus_exact": 0.118,
+    "token_group_minus_exact": 0.118,
+    "tolerant_005_minus_exact": 0.126
+  },
+  "numerical_tolerance_verified": true,
+  "sealed_holdout_opened": false,
+  "states": 2000,
+  "status": "PASS",
+  "tied_best_token_groups": {
+    "mean": 1.0,
+    "median": 1.0,
+    "p90": 1.0
+  },
+  "tied_best_weights": {
+    "mean": 9.0705,
+    "median": 11.0,
+    "p90": 11.0
+  },
+  "train": {
+    "exact_weight_accuracy": 0.7653333333333333,
+    "exact_weight_error_but_token_group_correct": 0.08666666666666667,
+    "exact_weight_error_but_utility_equivalent": 0.08666666666666667,
+    "mean_selected_action_regret": 0.014906008983651797,
+    "median_selected_action_regret": 0.0,
+    "optimal_set_accuracy": 0.852,
+    "states": 1500,
+    "token_group_accuracy": 0.852,
+    "utility_tolerant_accuracy": {
+      "0.0": 0.852,
+      "0.0025": 0.8566666666666667,
+      "0.005": 0.8593333333333333,
+      "0.01": 0.868
+    }
+  },
+  "verdict": "TARGET_AMBIGUITY_SUPPORTED",
+  "within_action_group_q_max_range": 0.0,
+  "within_action_group_q_mean_range": 0.0
+}
