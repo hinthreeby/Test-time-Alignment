@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "locked_before_dev100_new50_generation",
+  "selection_data": "dev50_new40",
+  "validation_data": "dev100_new50",
+  "stch_alpha_helpfulness": [0.0],
+  "parm_alpha_helpfulness": [0.25, 0.5, 0.75, 1.0],
+  "no_further_rule_adjustment": true,
+  "promotion_thresholds": {
+    "delta_hv": 0.001,
+    "delta_mip": 0.0005,
+    "evaluators": ["A", "B"],
+    "comparison": "strictly_greater_than"
+  },
+  "selection_point_deltas": {
+    "A": {"hv": 0.003242, "mip": 0.001531},
+    "B": {"hv": 0.008688, "mip": 0.000894}
+  },
+  "interpretation": "Two-checkpoint inference router, not a single checkpoint."
+}

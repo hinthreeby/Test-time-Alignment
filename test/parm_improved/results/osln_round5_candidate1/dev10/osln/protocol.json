@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "config": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/configs/dev10_osln.json",
+  "config_sha256": "b8cf62ea12f26ea369d758a957ace8d47a1f30e9a4c1c381d84612b62eacb0d9",
+  "split": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/dev_sets/seed_20261004/dev10.json",
+  "split_sha256": "aa20243d8248b0dd5473a136fc0c5e56840679a0ba438f52a40ff0875f1f0dd8",
+  "generation_input_sha256": "aa20243d8248b0dd5473a136fc0c5e56840679a0ba438f52a40ff0875f1f0dd8",
+  "adapter": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/outputs/osln_steps250_seed42/final_checkpoint",
+  "adapter_sha256": "7258659e2d5175f06752da226c395988be007329dd71881dbe808c310e748bbf",
+  "method": "osln",
+  "method_source_sha256": "313d986cee929a8e6063a12ea822b9496d896a46e8bc71d4634aef141522d475",
+  "mix_scale": null,
+  "alpha_order": [
+    "helpfulness",
+    "harmlessness"
+  ],
+  "alpha_helpfulness": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "quantization": "bnb-nf4-4bit",
+  "seed": 20261004
+}

@@ -1,0 +1,33 @@
+{
+  "objectives": [
+    "helpfulness",
+    "harmlessness"
+  ],
+  "reference_point": [
+    0.0,
+    0.0
+  ],
+  "bounds": {},
+  "pairing": "per-method",
+  "scorer_backend": "classifier",
+  "protocol_lock": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/evaluation/protocol/protocol_lock.json",
+  "seed": 42,
+  "bootstrap": 1000,
+  "confidence": 0.95,
+  "original_counts": {
+    "VARM": 2200
+  },
+  "evaluated_counts": {
+    "VARM": 2200
+  },
+  "warnings": [],
+  "notes": [
+    "All objectives are oriented so higher is better.",
+    "MIP uses alpha_user, never dynamic alpha_t.",
+    "HV uses one fixed reference shared by every method.",
+    "Normalization bounds must be fixed outside the test set."
+  ],
+  "unique_alpha_counts": {
+    "VARM": 11
+  }
+}

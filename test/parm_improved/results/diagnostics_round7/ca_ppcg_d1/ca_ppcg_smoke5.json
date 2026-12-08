@@ -1,0 +1,1684 @@
+{
+  "alpha_logits": {
+    "adjacent": [
+      {
+        "fused_decode": {
+          "logprob_rms": 0.03333312273025513,
+          "symmetric_kl_mean": 7.847051892895252e-05,
+          "top1_change_rate": 0.0
+        },
+        "left_help": "0.00",
+        "reward_model": {
+          "logprob_rms": 0.0666687935590744,
+          "symmetric_kl_mean": 0.0003158892795909196,
+          "top1_change_rate": 0.03125
+        },
+        "right_help": "0.25"
+      },
+      {
+        "fused_decode": {
+          "logprob_rms": 0.030069703236222267,
+          "symmetric_kl_mean": 0.0001086362826754339,
+          "top1_change_rate": 0.0
+        },
+        "left_help": "0.25",
+        "reward_model": {
+          "logprob_rms": 0.06015757471323013,
+          "symmetric_kl_mean": 0.00043532042764127254,
+          "top1_change_rate": 0.03125
+        },
+        "right_help": "0.50"
+      },
+      {
+        "fused_decode": {
+          "logprob_rms": 0.03986627981066704,
+          "symmetric_kl_mean": 0.00010605998249957338,
+          "top1_change_rate": 0.0
+        },
+        "left_help": "0.50",
+        "reward_model": {
+          "logprob_rms": 0.07972487807273865,
+          "symmetric_kl_mean": 0.00042490658233873546,
+          "top1_change_rate": 0.0
+        },
+        "right_help": "0.75"
+      },
+      {
+        "fused_decode": {
+          "logprob_rms": 0.042299434542655945,
+          "symmetric_kl_mean": 0.00012385580339469016,
+          "top1_change_rate": 0.0
+        },
+        "left_help": "0.75",
+        "reward_model": {
+          "logprob_rms": 0.08456238359212875,
+          "symmetric_kl_mean": 0.0004967232816852629,
+          "top1_change_rate": 0.0
+        },
+        "right_help": "1.00"
+      }
+    ],
+    "endpoints": {
+      "fused_decode": {
+        "logprob_rms": 0.03670604154467583,
+        "symmetric_kl_mean": 8.747191168367863e-05,
+        "top1_change_rate": 0.0
+      },
+      "reward_model": {
+        "logprob_rms": 0.07334983348846436,
+        "symmetric_kl_mean": 0.0003489780647214502,
+        "top1_change_rate": 0.0
+      }
+    },
+    "response_positions": 32
+  },
+  "checkpoint_loading": {
+    "all_finite": true,
+    "checkpoint_tensors": 384,
+    "matched_tensors": 384,
+    "max_abs_loaded_difference": 0.0,
+    "missing_checkpoint_keys": [],
+    "nonzero_B_tensors": 96,
+    "unexpected_keys": []
+  },
+  "effective_updates": {
+    "layers": [
+      {
+        "endpoint_delta_norm": 0.007519118022173643,
+        "endpoint_delta_over_shared": 0.7123739815576332,
+        "layer": "base_model.model.model.layers.0.self_attn.k_proj",
+        "shared_norm": 0.010555014945566654,
+        "specific_help_norm": 0.004844926297664642,
+        "specific_safe_norm": 0.006160968914628029
+      },
+      {
+        "endpoint_delta_norm": 0.007224625442177057,
+        "endpoint_delta_over_shared": 0.724891327729478,
+        "layer": "base_model.model.model.layers.0.self_attn.q_proj",
+        "shared_norm": 0.009966494515538216,
+        "specific_help_norm": 0.006336260586977005,
+        "specific_safe_norm": 0.004354768432676792
+      },
+      {
+        "endpoint_delta_norm": 0.010539262555539608,
+        "endpoint_delta_over_shared": 0.5516378649240616,
+        "layer": "base_model.model.model.layers.0.self_attn.v_proj",
+        "shared_norm": 0.019105400890111923,
+        "specific_help_norm": 0.006770778447389603,
+        "specific_safe_norm": 0.004528038203716278
+      },
+      {
+        "endpoint_delta_norm": 0.005165054462850094,
+        "endpoint_delta_over_shared": 0.4200144454551534,
+        "layer": "base_model.model.model.layers.1.self_attn.k_proj",
+        "shared_norm": 0.012297325767576694,
+        "specific_help_norm": 0.004062908235937357,
+        "specific_safe_norm": 0.003787093795835972
+      },
+      {
+        "endpoint_delta_norm": 0.006187372375279665,
+        "endpoint_delta_over_shared": 0.47082889220241353,
+        "layer": "base_model.model.model.layers.1.self_attn.q_proj",
+        "shared_norm": 0.013141445815563202,
+        "specific_help_norm": 0.004467259161174297,
+        "specific_safe_norm": 0.006186550483107567
+      },
+      {
+        "endpoint_delta_norm": 0.008855240419507027,
+        "endpoint_delta_over_shared": 0.5928209021284958,
+        "layer": "base_model.model.model.layers.1.self_attn.v_proj",
+        "shared_norm": 0.014937463216483593,
+        "specific_help_norm": 0.005743443965911865,
+        "specific_safe_norm": 0.004423759877681732
+      },
+      {
+        "endpoint_delta_norm": 0.007141131442040205,
+        "endpoint_delta_over_shared": 0.4970529716387901,
+        "layer": "base_model.model.model.layers.10.self_attn.k_proj",
+        "shared_norm": 0.014366942457854748,
+        "specific_help_norm": 0.0057164691388607025,
+        "specific_safe_norm": 0.004306045360863209
+      },
+      {
+        "endpoint_delta_norm": 0.006547544617205858,
+        "endpoint_delta_over_shared": 0.48248725817293886,
+        "layer": "base_model.model.model.layers.10.self_attn.q_proj",
+        "shared_norm": 0.013570399023592472,
+        "specific_help_norm": 0.00624378165230155,
+        "specific_safe_norm": 0.0038415626622736454
+      },
+      {
+        "endpoint_delta_norm": 0.008375695906579494,
+        "endpoint_delta_over_shared": 0.6102504688670195,
+        "layer": "base_model.model.model.layers.10.self_attn.v_proj",
+        "shared_norm": 0.013725013472139835,
+        "specific_help_norm": 0.005468436516821384,
+        "specific_safe_norm": 0.005353372078388929
+      },
+      {
+        "endpoint_delta_norm": 0.005298694595694542,
+        "endpoint_delta_over_shared": 0.36995161341398175,
+        "layer": "base_model.model.model.layers.11.self_attn.k_proj",
+        "shared_norm": 0.014322669245302677,
+        "specific_help_norm": 0.004620185121893883,
+        "specific_safe_norm": 0.0049524856731295586
+      },
+      {
+        "endpoint_delta_norm": 0.00851974543184042,
+        "endpoint_delta_over_shared": 0.720817813988488,
+        "layer": "base_model.model.model.layers.11.self_attn.q_proj",
+        "shared_norm": 0.01181955449283123,
+        "specific_help_norm": 0.005699614528566599,
+        "specific_safe_norm": 0.006833764258772135
+      },
+      {
+        "endpoint_delta_norm": 0.008241742849349976,
+        "endpoint_delta_over_shared": 0.6190419729085055,
+        "layer": "base_model.model.model.layers.11.self_attn.v_proj",
+        "shared_norm": 0.013313706032931805,
+        "specific_help_norm": 0.00495188869535923,
+        "specific_safe_norm": 0.0061320289969444275
+      },
+      {
+        "endpoint_delta_norm": 0.008237655274569988,
+        "endpoint_delta_over_shared": 0.7808832208520036,
+        "layer": "base_model.model.model.layers.12.self_attn.k_proj",
+        "shared_norm": 0.010549151338636875,
+        "specific_help_norm": 0.006137315183877945,
+        "specific_safe_norm": 0.00666702538728714
+      },
+      {
+        "endpoint_delta_norm": 0.009192142635583878,
+        "endpoint_delta_over_shared": 0.8454597130675852,
+        "layer": "base_model.model.model.layers.12.self_attn.q_proj",
+        "shared_norm": 0.010872360318899155,
+        "specific_help_norm": 0.007735387422144413,
+        "specific_safe_norm": 0.006738988682627678
+      },
+      {
+        "endpoint_delta_norm": 0.009353162720799446,
+        "endpoint_delta_over_shared": 0.8338681483118725,
+        "layer": "base_model.model.model.layers.12.self_attn.v_proj",
+        "shared_norm": 0.011216596700251102,
+        "specific_help_norm": 0.007630417123436928,
+        "specific_safe_norm": 0.00523525383323431
+      },
+      {
+        "endpoint_delta_norm": 0.009607267566025257,
+        "endpoint_delta_over_shared": 1.1004156003750645,
+        "layer": "base_model.model.model.layers.13.self_attn.k_proj",
+        "shared_norm": 0.008730581030249596,
+        "specific_help_norm": 0.005446917377412319,
+        "specific_safe_norm": 0.005751512013375759
+      },
+      {
+        "endpoint_delta_norm": 0.00817848090082407,
+        "endpoint_delta_over_shared": 0.6051437630219504,
+        "layer": "base_model.model.model.layers.13.self_attn.q_proj",
+        "shared_norm": 0.01351493876427412,
+        "specific_help_norm": 0.004549910314381123,
+        "specific_safe_norm": 0.006232152227312326
+      },
+      {
+        "endpoint_delta_norm": 0.01020305510610342,
+        "endpoint_delta_over_shared": 0.736259294096268,
+        "layer": "base_model.model.model.layers.13.self_attn.v_proj",
+        "shared_norm": 0.013857964426279068,
+        "specific_help_norm": 0.006942243315279484,
+        "specific_safe_norm": 0.005292622838169336
+      },
+      {
+        "endpoint_delta_norm": 0.005474756937474012,
+        "endpoint_delta_over_shared": 0.42621269381755916,
+        "layer": "base_model.model.model.layers.14.self_attn.k_proj",
+        "shared_norm": 0.012845128774642944,
+        "specific_help_norm": 0.004686283878982067,
+        "specific_safe_norm": 0.004005667753517628
+      },
+      {
+        "endpoint_delta_norm": 0.005671435501426458,
+        "endpoint_delta_over_shared": 0.4806066291298881,
+        "layer": "base_model.model.model.layers.14.self_attn.q_proj",
+        "shared_norm": 0.01180057693272829,
+        "specific_help_norm": 0.007203345652669668,
+        "specific_safe_norm": 0.006051994394510984
+      },
+      {
+        "endpoint_delta_norm": 0.006188587285578251,
+        "endpoint_delta_over_shared": 0.580390719296531,
+        "layer": "base_model.model.model.layers.14.self_attn.v_proj",
+        "shared_norm": 0.010662795044481754,
+        "specific_help_norm": 0.004774233791977167,
+        "specific_safe_norm": 0.00684024952352047
+      },
+      {
+        "endpoint_delta_norm": 0.006969400681555271,
+        "endpoint_delta_over_shared": 0.7194994709037441,
+        "layer": "base_model.model.model.layers.15.self_attn.k_proj",
+        "shared_norm": 0.009686456993222237,
+        "specific_help_norm": 0.006472528912127018,
+        "specific_safe_norm": 0.00503650913015008
+      },
+      {
+        "endpoint_delta_norm": 0.007629322819411755,
+        "endpoint_delta_over_shared": 0.813566972525172,
+        "layer": "base_model.model.model.layers.15.self_attn.q_proj",
+        "shared_norm": 0.009377621114253998,
+        "specific_help_norm": 0.00532633438706398,
+        "specific_safe_norm": 0.004359731916338205
+      },
+      {
+        "endpoint_delta_norm": 0.007386910729110241,
+        "endpoint_delta_over_shared": 0.6216082604661602,
+        "layer": "base_model.model.model.layers.15.self_attn.v_proj",
+        "shared_norm": 0.011883546598255634,
+        "specific_help_norm": 0.0049667200073599815,
+        "specific_safe_norm": 0.005988652352243662
+      },
+      {
+        "endpoint_delta_norm": 0.008201316930353642,
+        "endpoint_delta_over_shared": 0.7110635046356292,
+        "layer": "base_model.model.model.layers.16.self_attn.k_proj",
+        "shared_norm": 0.011533874087035656,
+        "specific_help_norm": 0.005644573364406824,
+        "specific_safe_norm": 0.00542205385863781
+      },
+      {
+        "endpoint_delta_norm": 0.0060708187520504,
+        "endpoint_delta_over_shared": 0.5219076583007078,
+        "layer": "base_model.model.model.layers.16.self_attn.q_proj",
+        "shared_norm": 0.011631978675723076,
+        "specific_help_norm": 0.005370291881263256,
+        "specific_safe_norm": 0.0062824636697769165
+      },
+      {
+        "endpoint_delta_norm": 0.007808827795088291,
+        "endpoint_delta_over_shared": 0.4624725359763955,
+        "layer": "base_model.model.model.layers.16.self_attn.v_proj",
+        "shared_norm": 0.016884954646229744,
+        "specific_help_norm": 0.00478557962924242,
+        "specific_safe_norm": 0.005378972738981247
+      },
+      {
+        "endpoint_delta_norm": 0.007933427579700947,
+        "endpoint_delta_over_shared": 0.7510528110699192,
+        "layer": "base_model.model.model.layers.17.self_attn.k_proj",
+        "shared_norm": 0.010563075542449951,
+        "specific_help_norm": 0.004953109659254551,
+        "specific_safe_norm": 0.004457482602447271
+      },
+      {
+        "endpoint_delta_norm": 0.0071639022789895535,
+        "endpoint_delta_over_shared": 0.6519862608071674,
+        "layer": "base_model.model.model.layers.17.self_attn.q_proj",
+        "shared_norm": 0.010987811721861362,
+        "specific_help_norm": 0.004567536525428295,
+        "specific_safe_norm": 0.005787071771919727
+      },
+      {
+        "endpoint_delta_norm": 0.007062840275466442,
+        "endpoint_delta_over_shared": 0.5088253950447195,
+        "layer": "base_model.model.model.layers.17.self_attn.v_proj",
+        "shared_norm": 0.013880675658583641,
+        "specific_help_norm": 0.006338976789265871,
+        "specific_safe_norm": 0.0048334188759326935
+      },
+      {
+        "endpoint_delta_norm": 0.006685297936201096,
+        "endpoint_delta_over_shared": 0.5401738601713919,
+        "layer": "base_model.model.model.layers.18.self_attn.k_proj",
+        "shared_norm": 0.012376196682453156,
+        "specific_help_norm": 0.004366885405033827,
+        "specific_safe_norm": 0.004680870100855827
+      },
+      {
+        "endpoint_delta_norm": 0.009288876317441463,
+        "endpoint_delta_over_shared": 0.7399258564818232,
+        "layer": "base_model.model.model.layers.18.self_attn.q_proj",
+        "shared_norm": 0.012553793378174305,
+        "specific_help_norm": 0.0050476365722715855,
+        "specific_safe_norm": 0.007531652692705393
+      },
+      {
+        "endpoint_delta_norm": 0.005103489384055138,
+        "endpoint_delta_over_shared": 0.535431102828825,
+        "layer": "base_model.model.model.layers.18.self_attn.v_proj",
+        "shared_norm": 0.009531551972031593,
+        "specific_help_norm": 0.005493108183145523,
+        "specific_safe_norm": 0.005102135706692934
+      },
+      {
+        "endpoint_delta_norm": 0.010053290985524654,
+        "endpoint_delta_over_shared": 0.8126739976654133,
+        "layer": "base_model.model.model.layers.19.self_attn.k_proj",
+        "shared_norm": 0.012370632030069828,
+        "specific_help_norm": 0.005556306801736355,
+        "specific_safe_norm": 0.006641499698162079
+      },
+      {
+        "endpoint_delta_norm": 0.007845845073461533,
+        "endpoint_delta_over_shared": 0.9234601446793089,
+        "layer": "base_model.model.model.layers.19.self_attn.q_proj",
+        "shared_norm": 0.008496138267219067,
+        "specific_help_norm": 0.004839713219553232,
+        "specific_safe_norm": 0.005392763763666153
+      },
+      {
+        "endpoint_delta_norm": 0.008619476109743118,
+        "endpoint_delta_over_shared": 0.7678004531761279,
+        "layer": "base_model.model.model.layers.19.self_attn.v_proj",
+        "shared_norm": 0.01122619304805994,
+        "specific_help_norm": 0.006939960177987814,
+        "specific_safe_norm": 0.005405436735600233
+      },
+      {
+        "endpoint_delta_norm": 0.006876997649669647,
+        "endpoint_delta_over_shared": 0.6006724591353727,
+        "layer": "base_model.model.model.layers.2.self_attn.k_proj",
+        "shared_norm": 0.011448831297457218,
+        "specific_help_norm": 0.0043143704533576965,
+        "specific_safe_norm": 0.005820234771817923
+      },
+      {
+        "endpoint_delta_norm": 0.007679199334233999,
+        "endpoint_delta_over_shared": 0.6109369459189479,
+        "layer": "base_model.model.model.layers.2.self_attn.q_proj",
+        "shared_norm": 0.012569544836878777,
+        "specific_help_norm": 0.005140309222042561,
+        "specific_safe_norm": 0.00565731106325984
+      },
+      {
+        "endpoint_delta_norm": 0.0062990994192659855,
+        "endpoint_delta_over_shared": 0.5271360716023991,
+        "layer": "base_model.model.model.layers.2.self_attn.v_proj",
+        "shared_norm": 0.011949664913117886,
+        "specific_help_norm": 0.006494436413049698,
+        "specific_safe_norm": 0.004531633574515581
+      },
+      {
+        "endpoint_delta_norm": 0.004620557650923729,
+        "endpoint_delta_over_shared": 0.41553824092474834,
+        "layer": "base_model.model.model.layers.20.self_attn.k_proj",
+        "shared_norm": 0.011119452305138111,
+        "specific_help_norm": 0.005862983409315348,
+        "specific_safe_norm": 0.005430554039776325
+      },
+      {
+        "endpoint_delta_norm": 0.010161624290049076,
+        "endpoint_delta_over_shared": 0.7077303290675634,
+        "layer": "base_model.model.model.layers.20.self_attn.q_proj",
+        "shared_norm": 0.014358045533299446,
+        "specific_help_norm": 0.004897663835436106,
+        "specific_safe_norm": 0.006426911801099777
+      },
+      {
+        "endpoint_delta_norm": 0.007742435671389103,
+        "endpoint_delta_over_shared": 0.8912538439140404,
+        "layer": "base_model.model.model.layers.20.self_attn.v_proj",
+        "shared_norm": 0.008687127381563187,
+        "specific_help_norm": 0.004830508958548307,
+        "specific_safe_norm": 0.005475341342389584
+      },
+      {
+        "endpoint_delta_norm": 0.006810755468904972,
+        "endpoint_delta_over_shared": 0.5663079658923219,
+        "layer": "base_model.model.model.layers.21.self_attn.k_proj",
+        "shared_norm": 0.012026593089103699,
+        "specific_help_norm": 0.0037623420357704163,
+        "specific_safe_norm": 0.006140079814940691
+      },
+      {
+        "endpoint_delta_norm": 0.005170602351427078,
+        "endpoint_delta_over_shared": 0.36740785407800874,
+        "layer": "base_model.model.model.layers.21.self_attn.q_proj",
+        "shared_norm": 0.014073194935917854,
+        "specific_help_norm": 0.006003693677484989,
+        "specific_safe_norm": 0.004261756781488657
+      },
+      {
+        "endpoint_delta_norm": 0.006348164286464453,
+        "endpoint_delta_over_shared": 0.458342251329126,
+        "layer": "base_model.model.model.layers.21.self_attn.v_proj",
+        "shared_norm": 0.01385027077049017,
+        "specific_help_norm": 0.004016957711428404,
+        "specific_safe_norm": 0.006326200906187296
+      },
+      {
+        "endpoint_delta_norm": 0.009402305819094181,
+        "endpoint_delta_over_shared": 0.6884221118014286,
+        "layer": "base_model.model.model.layers.22.self_attn.k_proj",
+        "shared_norm": 0.013657762669026852,
+        "specific_help_norm": 0.006899984087795019,
+        "specific_safe_norm": 0.005295890849083662
+      },
+      {
+        "endpoint_delta_norm": 0.007955290377140045,
+        "endpoint_delta_over_shared": 0.6352167522540829,
+        "layer": "base_model.model.model.layers.22.self_attn.q_proj",
+        "shared_norm": 0.012523741461336613,
+        "specific_help_norm": 0.006095781922340393,
+        "specific_safe_norm": 0.0043798331171274185
+      },
+      {
+        "endpoint_delta_norm": 0.009966043755412102,
+        "endpoint_delta_over_shared": 0.894240163215139,
+        "layer": "base_model.model.model.layers.22.self_attn.v_proj",
+        "shared_norm": 0.011144706048071384,
+        "specific_help_norm": 0.006705728825181723,
+        "specific_safe_norm": 0.0048536877147853374
+      },
+      {
+        "endpoint_delta_norm": 0.005157073959708214,
+        "endpoint_delta_over_shared": 0.5516814761649902,
+        "layer": "base_model.model.model.layers.23.self_attn.k_proj",
+        "shared_norm": 0.009347919374704361,
+        "specific_help_norm": 0.005671930965036154,
+        "specific_safe_norm": 0.005269135348498821
+      },
+      {
+        "endpoint_delta_norm": 0.00745109748095274,
+        "endpoint_delta_over_shared": 0.6443813960988152,
+        "layer": "base_model.model.model.layers.23.self_attn.q_proj",
+        "shared_norm": 0.011563179083168507,
+        "specific_help_norm": 0.004221572540700436,
+        "specific_safe_norm": 0.006299910601228476
+      },
+      {
+        "endpoint_delta_norm": 0.010723447427153587,
+        "endpoint_delta_over_shared": 0.6735196238936034,
+        "layer": "base_model.model.model.layers.23.self_attn.v_proj",
+        "shared_norm": 0.01592150703072548,
+        "specific_help_norm": 0.006428518332540989,
+        "specific_safe_norm": 0.006768150720745325
+      },
+      {
+        "endpoint_delta_norm": 0.005531910341233015,
+        "endpoint_delta_over_shared": 0.4640864939380816,
+        "layer": "base_model.model.model.layers.24.self_attn.k_proj",
+        "shared_norm": 0.011919998563826084,
+        "specific_help_norm": 0.006733638700097799,
+        "specific_safe_norm": 0.0038559974636882544
+      },
+      {
+        "endpoint_delta_norm": 0.005760242231190205,
+        "endpoint_delta_over_shared": 0.44445058442074986,
+        "layer": "base_model.model.model.layers.24.self_attn.q_proj",
+        "shared_norm": 0.01296036597341299,
+        "specific_help_norm": 0.003720945445820689,
+        "specific_safe_norm": 0.004453834146261215
+      },
+      {
+        "endpoint_delta_norm": 0.006674372591078281,
+        "endpoint_delta_over_shared": 0.2964949357310142,
+        "layer": "base_model.model.model.layers.24.self_attn.v_proj",
+        "shared_norm": 0.022510915994644165,
+        "specific_help_norm": 0.008646206930279732,
+        "specific_safe_norm": 0.0064659034833312035
+      },
+      {
+        "endpoint_delta_norm": 0.009538394398987293,
+        "endpoint_delta_over_shared": 0.6916097144078827,
+        "layer": "base_model.model.model.layers.25.self_attn.k_proj",
+        "shared_norm": 0.013791585341095924,
+        "specific_help_norm": 0.006166759878396988,
+        "specific_safe_norm": 0.006159659009426832
+      },
+      {
+        "endpoint_delta_norm": 0.008887938223779202,
+        "endpoint_delta_over_shared": 0.6539943895471652,
+        "layer": "base_model.model.model.layers.25.self_attn.q_proj",
+        "shared_norm": 0.013590236194431782,
+        "specific_help_norm": 0.005921557080000639,
+        "specific_safe_norm": 0.005873819813132286
+      },
+      {
+        "endpoint_delta_norm": 0.011450196616351604,
+        "endpoint_delta_over_shared": 0.9579474296510382,
+        "layer": "base_model.model.model.layers.25.self_attn.v_proj",
+        "shared_norm": 0.011952844448387623,
+        "specific_help_norm": 0.00667587760835886,
+        "specific_safe_norm": 0.007376332301646471
+      },
+      {
+        "endpoint_delta_norm": 0.008781015872955322,
+        "endpoint_delta_over_shared": 0.6243848892211215,
+        "layer": "base_model.model.model.layers.26.self_attn.k_proj",
+        "shared_norm": 0.014063466340303421,
+        "specific_help_norm": 0.005781311541795731,
+        "specific_safe_norm": 0.004616038873791695
+      },
+      {
+        "endpoint_delta_norm": 0.006210373714566231,
+        "endpoint_delta_over_shared": 0.46248980292191627,
+        "layer": "base_model.model.model.layers.26.self_attn.q_proj",
+        "shared_norm": 0.013428131118416786,
+        "specific_help_norm": 0.00583298783749342,
+        "specific_safe_norm": 0.005366348195821047
+      },
+      {
+        "endpoint_delta_norm": 0.009416399523615837,
+        "endpoint_delta_over_shared": 0.6297535867018288,
+        "layer": "base_model.model.model.layers.26.self_attn.v_proj",
+        "shared_norm": 0.014952514320611954,
+        "specific_help_norm": 0.008160959929227829,
+        "specific_safe_norm": 0.005192853976041079
+      },
+      {
+        "endpoint_delta_norm": 0.009795206598937511,
+        "endpoint_delta_over_shared": 0.6520930669157935,
+        "layer": "base_model.model.model.layers.27.self_attn.k_proj",
+        "shared_norm": 0.015021178871393204,
+        "specific_help_norm": 0.006682999897748232,
+        "specific_safe_norm": 0.005922582466155291
+      },
+      {
+        "endpoint_delta_norm": 0.008893739432096481,
+        "endpoint_delta_over_shared": 0.7684541105291615,
+        "layer": "base_model.model.model.layers.27.self_attn.q_proj",
+        "shared_norm": 0.011573546566069126,
+        "specific_help_norm": 0.006080320570617914,
+        "specific_safe_norm": 0.00577162392437458
+      },
+      {
+        "endpoint_delta_norm": 0.006941832136362791,
+        "endpoint_delta_over_shared": 0.37606086832276553,
+        "layer": "base_model.model.model.layers.27.self_attn.v_proj",
+        "shared_norm": 0.01845933124423027,
+        "specific_help_norm": 0.006097089499235153,
+        "specific_safe_norm": 0.0041716923005878925
+      },
+      {
+        "endpoint_delta_norm": 0.007013058755546808,
+        "endpoint_delta_over_shared": 0.5887500574659981,
+        "layer": "base_model.model.model.layers.28.self_attn.k_proj",
+        "shared_norm": 0.011911775916814804,
+        "specific_help_norm": 0.004587204195559025,
+        "specific_safe_norm": 0.006482738070189953
+      },
+      {
+        "endpoint_delta_norm": 0.008397388271987438,
+        "endpoint_delta_over_shared": 0.5660341244118764,
+        "layer": "base_model.model.model.layers.28.self_attn.q_proj",
+        "shared_norm": 0.014835480600595474,
+        "specific_help_norm": 0.0050849923864007,
+        "specific_safe_norm": 0.006072157062590122
+      },
+      {
+        "endpoint_delta_norm": 0.0072937640361487865,
+        "endpoint_delta_over_shared": 0.4468095891639531,
+        "layer": "base_model.model.model.layers.28.self_attn.v_proj",
+        "shared_norm": 0.016324099153280258,
+        "specific_help_norm": 0.006673827301710844,
+        "specific_safe_norm": 0.0050562843680381775
+      },
+      {
+        "endpoint_delta_norm": 0.004161563236266375,
+        "endpoint_delta_over_shared": 0.34725228601851754,
+        "layer": "base_model.model.model.layers.29.self_attn.k_proj",
+        "shared_norm": 0.011984264478087425,
+        "specific_help_norm": 0.005632034037262201,
+        "specific_safe_norm": 0.006608227733522654
+      },
+      {
+        "endpoint_delta_norm": 0.009008912369608879,
+        "endpoint_delta_over_shared": 0.7922082367906137,
+        "layer": "base_model.model.model.layers.29.self_attn.q_proj",
+        "shared_norm": 0.011371899396181107,
+        "specific_help_norm": 0.004905256442725658,
+        "specific_safe_norm": 0.006047118920832872
+      },
+      {
+        "endpoint_delta_norm": 0.007780895102769136,
+        "endpoint_delta_over_shared": 0.5781912720630487,
+        "layer": "base_model.model.model.layers.29.self_attn.v_proj",
+        "shared_norm": 0.013457302935421467,
+        "specific_help_norm": 0.006829196121543646,
+        "specific_safe_norm": 0.008030938915908337
+      },
+      {
+        "endpoint_delta_norm": 0.007809273898601532,
+        "endpoint_delta_over_shared": 0.5140235917144866,
+        "layer": "base_model.model.model.layers.3.self_attn.k_proj",
+        "shared_norm": 0.015192442573606968,
+        "specific_help_norm": 0.005578294862061739,
+        "specific_safe_norm": 0.0071130795404314995
+      },
+      {
+        "endpoint_delta_norm": 0.01122190523892641,
+        "endpoint_delta_over_shared": 0.8620829440361459,
+        "layer": "base_model.model.model.layers.3.self_attn.q_proj",
+        "shared_norm": 0.013017199002206326,
+        "specific_help_norm": 0.006443336606025696,
+        "specific_safe_norm": 0.006730134133249521
+      },
+      {
+        "endpoint_delta_norm": 0.009083347395062447,
+        "endpoint_delta_over_shared": 0.8113954102258998,
+        "layer": "base_model.model.model.layers.3.self_attn.v_proj",
+        "shared_norm": 0.011194723658263683,
+        "specific_help_norm": 0.006636389996856451,
+        "specific_safe_norm": 0.004653367679566145
+      },
+      {
+        "endpoint_delta_norm": 0.00671406090259552,
+        "endpoint_delta_over_shared": 0.42782480635280995,
+        "layer": "base_model.model.model.layers.30.self_attn.k_proj",
+        "shared_norm": 0.015693482011556625,
+        "specific_help_norm": 0.006070163566619158,
+        "specific_safe_norm": 0.005360848270356655
+      },
+      {
+        "endpoint_delta_norm": 0.0061278571374714375,
+        "endpoint_delta_over_shared": 0.5270413055127684,
+        "layer": "base_model.model.model.layers.30.self_attn.q_proj",
+        "shared_norm": 0.011626901105046272,
+        "specific_help_norm": 0.005914392881095409,
+        "specific_safe_norm": 0.00567719666287303
+      },
+      {
+        "endpoint_delta_norm": 0.010150044225156307,
+        "endpoint_delta_over_shared": 0.7280619158058287,
+        "layer": "base_model.model.model.layers.30.self_attn.v_proj",
+        "shared_norm": 0.013941182754933834,
+        "specific_help_norm": 0.006011586636304855,
+        "specific_safe_norm": 0.006748253013938665
+      },
+      {
+        "endpoint_delta_norm": 0.008097466081380844,
+        "endpoint_delta_over_shared": 0.6074279770760699,
+        "layer": "base_model.model.model.layers.31.self_attn.k_proj",
+        "shared_norm": 0.013330742716789246,
+        "specific_help_norm": 0.006405705586075783,
+        "specific_safe_norm": 0.005001754499971867
+      },
+      {
+        "endpoint_delta_norm": 0.0086715342476964,
+        "endpoint_delta_over_shared": 0.8150670901413969,
+        "layer": "base_model.model.model.layers.31.self_attn.q_proj",
+        "shared_norm": 0.010639043524861336,
+        "specific_help_norm": 0.005360214971005917,
+        "specific_safe_norm": 0.006617680191993713
+      },
+      {
+        "endpoint_delta_norm": 0.00626003323122859,
+        "endpoint_delta_over_shared": 0.4205630787727896,
+        "layer": "base_model.model.model.layers.31.self_attn.v_proj",
+        "shared_norm": 0.014884885400533676,
+        "specific_help_norm": 0.004696803167462349,
+        "specific_safe_norm": 0.005614735651761293
+      },
+      {
+        "endpoint_delta_norm": 0.006970524787902832,
+        "endpoint_delta_over_shared": 0.6744125360249245,
+        "layer": "base_model.model.model.layers.4.self_attn.k_proj",
+        "shared_norm": 0.01033569872379303,
+        "specific_help_norm": 0.003850772511214018,
+        "specific_safe_norm": 0.006503418553620577
+      },
+      {
+        "endpoint_delta_norm": 0.007561614736914635,
+        "endpoint_delta_over_shared": 0.7221541110694064,
+        "layer": "base_model.model.model.layers.4.self_attn.q_proj",
+        "shared_norm": 0.010470915585756302,
+        "specific_help_norm": 0.00498155876994133,
+        "specific_safe_norm": 0.0054761492647230625
+      },
+      {
+        "endpoint_delta_norm": 0.006198999937623739,
+        "endpoint_delta_over_shared": 0.674277965850329,
+        "layer": "base_model.model.model.layers.4.self_attn.v_proj",
+        "shared_norm": 0.009193537756800652,
+        "specific_help_norm": 0.0037823314778506756,
+        "specific_safe_norm": 0.00600097794085741
+      },
+      {
+        "endpoint_delta_norm": 0.006749411579221487,
+        "endpoint_delta_over_shared": 0.5669200487603816,
+        "layer": "base_model.model.model.layers.5.self_attn.k_proj",
+        "shared_norm": 0.01190540287643671,
+        "specific_help_norm": 0.006348127033561468,
+        "specific_safe_norm": 0.006170242093503475
+      },
+      {
+        "endpoint_delta_norm": 0.009279463440179825,
+        "endpoint_delta_over_shared": 0.8348139982510691,
+        "layer": "base_model.model.model.layers.5.self_attn.q_proj",
+        "shared_norm": 0.01111560594290495,
+        "specific_help_norm": 0.005815580952912569,
+        "specific_safe_norm": 0.005480073392391205
+      },
+      {
+        "endpoint_delta_norm": 0.005941655021160841,
+        "endpoint_delta_over_shared": 0.4438042977022403,
+        "layer": "base_model.model.model.layers.5.self_attn.v_proj",
+        "shared_norm": 0.013388006947934628,
+        "specific_help_norm": 0.00398216862231493,
+        "specific_safe_norm": 0.004902625922113657
+      },
+      {
+        "endpoint_delta_norm": 0.00916462205350399,
+        "endpoint_delta_over_shared": 0.5679084378434568,
+        "layer": "base_model.model.model.layers.6.self_attn.k_proj",
+        "shared_norm": 0.0161374993622303,
+        "specific_help_norm": 0.004948615562170744,
+        "specific_safe_norm": 0.0061808000318706036
+      },
+      {
+        "endpoint_delta_norm": 0.00888051837682724,
+        "endpoint_delta_over_shared": 0.6821317507846345,
+        "layer": "base_model.model.model.layers.6.self_attn.q_proj",
+        "shared_norm": 0.013018772937357426,
+        "specific_help_norm": 0.005648323800414801,
+        "specific_safe_norm": 0.005191960837692022
+      },
+      {
+        "endpoint_delta_norm": 0.01009960938245058,
+        "endpoint_delta_over_shared": 0.9239834997423433,
+        "layer": "base_model.model.model.layers.6.self_attn.v_proj",
+        "shared_norm": 0.010930508375167847,
+        "specific_help_norm": 0.00704687787219882,
+        "specific_safe_norm": 0.0060279397293925285
+      },
+      {
+        "endpoint_delta_norm": 0.007970860227942467,
+        "endpoint_delta_over_shared": 0.734691680695403,
+        "layer": "base_model.model.model.layers.7.self_attn.k_proj",
+        "shared_norm": 0.010849258862435818,
+        "specific_help_norm": 0.006933692842721939,
+        "specific_safe_norm": 0.005363744683563709
+      },
+      {
+        "endpoint_delta_norm": 0.007010113913565874,
+        "endpoint_delta_over_shared": 0.5118236420482595,
+        "layer": "base_model.model.model.layers.7.self_attn.q_proj",
+        "shared_norm": 0.013696346431970596,
+        "specific_help_norm": 0.004784407559782267,
+        "specific_safe_norm": 0.005372588988393545
+      },
+      {
+        "endpoint_delta_norm": 0.008009490557014942,
+        "endpoint_delta_over_shared": 0.6654066678195056,
+        "layer": "base_model.model.model.layers.7.self_attn.v_proj",
+        "shared_norm": 0.012036985717713833,
+        "specific_help_norm": 0.008131018839776516,
+        "specific_safe_norm": 0.005276992451399565
+      },
+      {
+        "endpoint_delta_norm": 0.008795901201665401,
+        "endpoint_delta_over_shared": 0.9280166892189128,
+        "layer": "base_model.model.model.layers.8.self_attn.k_proj",
+        "shared_norm": 0.009478171356022358,
+        "specific_help_norm": 0.005975028965622187,
+        "specific_safe_norm": 0.00456602219492197
+      },
+      {
+        "endpoint_delta_norm": 0.00828279834240675,
+        "endpoint_delta_over_shared": 0.7226023178947847,
+        "layer": "base_model.model.model.layers.8.self_attn.q_proj",
+        "shared_norm": 0.011462457478046417,
+        "specific_help_norm": 0.005819343030452728,
+        "specific_safe_norm": 0.005694940220564604
+      },
+      {
+        "endpoint_delta_norm": 0.006456732749938965,
+        "endpoint_delta_over_shared": 0.4990871486029641,
+        "layer": "base_model.model.model.layers.8.self_attn.v_proj",
+        "shared_norm": 0.012937084771692753,
+        "specific_help_norm": 0.005734031088650227,
+        "specific_safe_norm": 0.005944135133177042
+      },
+      {
+        "endpoint_delta_norm": 0.010488423518836498,
+        "endpoint_delta_over_shared": 0.830483828149197,
+        "layer": "base_model.model.model.layers.9.self_attn.k_proj",
+        "shared_norm": 0.012629292905330658,
+        "specific_help_norm": 0.007007945328950882,
+        "specific_safe_norm": 0.006195586174726486
+      },
+      {
+        "endpoint_delta_norm": 0.005328482016921043,
+        "endpoint_delta_over_shared": 0.42612784250870667,
+        "layer": "base_model.model.model.layers.9.self_attn.q_proj",
+        "shared_norm": 0.012504421174526215,
+        "specific_help_norm": 0.005133257247507572,
+        "specific_safe_norm": 0.005808426067233086
+      },
+      {
+        "endpoint_delta_norm": 0.006343292538076639,
+        "endpoint_delta_over_shared": 0.5078844449402363,
+        "layer": "base_model.model.model.layers.9.self_attn.v_proj",
+        "shared_norm": 0.012489637359976768,
+        "specific_help_norm": 0.0043522072955966,
+        "specific_safe_norm": 0.006284869275987148
+      }
+    ],
+    "mean_endpoint_delta_over_shared": 0.6296534326119402,
+    "median_endpoint_delta_norm": 0.00776166538707912,
+    "median_endpoint_delta_over_shared": 0.6203251166873329,
+    "num_layers": 96,
+    "scaling": 2.0
+  },
+  "endpoint_calibration": null,
+  "gradient_alignment": {
+    "batches": [
+      {
+        "batch": 0,
+        "loss_help": 1.0156917572021484,
+        "loss_safe": 0.444765567779541,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.7974192628815779,
+          "dot": -0.008558428602597251,
+          "help_norm": 0.15285990600816707,
+          "norm_ratio_max_over_min": 2.1771074649561877,
+          "parameter_values": 3147264,
+          "safe_norm": 0.07021238430747066
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.7843405916732769,
+          "dot": -0.0009010810310686663,
+          "help_norm": 0.04986689857306171,
+          "norm_ratio_max_over_min": 2.1645397274030405,
+          "parameter_values": 3148800,
+          "safe_norm": 0.023038107336052795
+        }
+      },
+      {
+        "batch": 1,
+        "loss_help": 0.84009850025177,
+        "loss_safe": 0.6071822643280029,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.8685226777866117,
+          "dot": -0.005731015006127953,
+          "help_norm": 0.0979465993359119,
+          "norm_ratio_max_over_min": 1.4538792598617603,
+          "parameter_values": 3147264,
+          "safe_norm": 0.06736914270668186
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.8682927370798303,
+          "dot": -0.0006409017516513556,
+          "help_norm": 0.03278923548710296,
+          "norm_ratio_max_over_min": 1.4565898903770425,
+          "parameter_values": 3148800,
+          "safe_norm": 0.022510959127016443
+        }
+      },
+      {
+        "batch": 2,
+        "loss_help": 0.7080146074295044,
+        "loss_safe": 0.713956356048584,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.3437121417055032,
+          "dot": -0.0018795398197990487,
+          "help_norm": 0.07475927451438823,
+          "norm_ratio_max_over_min": 1.0220531928701788,
+          "parameter_values": 3147264,
+          "safe_norm": 0.07314616796455148
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.3365479832067754,
+          "dot": -0.00020408182016216537,
+          "help_norm": 0.024601242609840646,
+          "norm_ratio_max_over_min": 1.001943515421781,
+          "parameter_values": 3148800,
+          "safe_norm": 0.024649055504247848
+        }
+      },
+      {
+        "batch": 3,
+        "loss_help": 0.6946674585342407,
+        "loss_safe": 0.6817008256912231,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.7209556848451336,
+          "dot": -0.00839793270187914,
+          "help_norm": 0.10679549767141383,
+          "norm_ratio_max_over_min": 1.0213108167088376,
+          "parameter_values": 3147264,
+          "safe_norm": 0.10907139694761842
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.6980494479693088,
+          "dot": -0.0008610871709094649,
+          "help_norm": 0.03487477103869321,
+          "norm_ratio_max_over_min": 1.014234083012215,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03537118142468996
+        }
+      },
+      {
+        "batch": 4,
+        "loss_help": 0.7382693290710449,
+        "loss_safe": 0.8754562735557556,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.31067872705595045,
+          "dot": -0.0034517084280302323,
+          "help_norm": 0.09548959900860039,
+          "norm_ratio_max_over_min": 1.2184576716591953,
+          "parameter_values": 3147264,
+          "safe_norm": 0.11635003447568944
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.3249305347192057,
+          "dot": -0.00037946092161302567,
+          "help_norm": 0.031065733440432747,
+          "norm_ratio_max_over_min": 1.210077843248883,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03759195572054356
+        }
+      },
+      {
+        "batch": 5,
+        "loss_help": 0.9784643650054932,
+        "loss_safe": 0.6708666682243347,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.42864532127887195,
+          "dot": 0.006767105123470405,
+          "help_norm": 0.14233747211382758,
+          "norm_ratio_max_over_min": 1.283316156087784,
+          "parameter_values": 3147264,
+          "safe_norm": 0.11091380049928332
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.4292987844083147,
+          "dot": 0.0006976370651503938,
+          "help_norm": 0.04576083531686642,
+          "norm_ratio_max_over_min": 1.2885996208976551,
+          "parameter_values": 3148800,
+          "safe_norm": 0.035512066412831035
+        }
+      },
+      {
+        "batch": 6,
+        "loss_help": 0.8483163714408875,
+        "loss_safe": 0.7274731397628784,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.7717161686213437,
+          "dot": 0.007968085813717243,
+          "help_norm": 0.10493534364731771,
+          "norm_ratio_max_over_min": 1.0664663947840556,
+          "parameter_values": 3147264,
+          "safe_norm": 0.0983953588791381
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.7633417319688789,
+          "dot": 0.0008411661443442605,
+          "help_norm": 0.034332767653395914,
+          "norm_ratio_max_over_min": 1.0696823998861664,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03209622562458683
+        }
+      },
+      {
+        "batch": 7,
+        "loss_help": 1.2542153596878052,
+        "loss_safe": 0.4967309832572937,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.2434026815340095,
+          "dot": -0.0028194915372158074,
+          "help_norm": 0.15272712366378946,
+          "norm_ratio_max_over_min": 2.0136635484224814,
+          "parameter_values": 3147264,
+          "safe_norm": 0.07584540316252782
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.25929634867283957,
+          "dot": -0.00032158233147652597,
+          "help_norm": 0.050264376686661734,
+          "norm_ratio_max_over_min": 2.03715851910597,
+          "parameter_values": 3148800,
+          "safe_norm": 0.024673768003444733
+        }
+      },
+      {
+        "batch": 8,
+        "loss_help": 0.8951236009597778,
+        "loss_safe": 0.4906042218208313,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.5352727519986611,
+          "dot": -0.003301350187484424,
+          "help_norm": 0.09903763636871087,
+          "norm_ratio_max_over_min": 1.590318371416696,
+          "parameter_values": 3147264,
+          "safe_norm": 0.062275351997905695
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.5035235208754442,
+          "dot": -0.00034046232927908494,
+          "help_norm": 0.03255345233001124,
+          "norm_ratio_max_over_min": 1.567273541096281,
+          "parameter_values": 3148800,
+          "safe_norm": 0.020770753462245432
+        }
+      },
+      {
+        "batch": 9,
+        "loss_help": 1.0030198097229004,
+        "loss_safe": 0.7128250598907471,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.18886610832784081,
+          "dot": 0.0024635119574885215,
+          "help_norm": 0.1275661364298703,
+          "norm_ratio_max_over_min": 1.2475850492424587,
+          "parameter_values": 3147264,
+          "safe_norm": 0.10225045299102394
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.17065102659824627,
+          "dot": 0.00023405480904945127,
+          "help_norm": 0.04155353080532476,
+          "norm_ratio_max_over_min": 1.2589462826053053,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03300659557875059
+        }
+      },
+      {
+        "batch": 10,
+        "loss_help": 0.8601319193840027,
+        "loss_safe": 0.8601319193840027,
+        "shared": {
+          "conflict": false,
+          "cosine": 1.0,
+          "dot": 0.011445349471682706,
+          "help_norm": 0.1069829400964598,
+          "norm_ratio_max_over_min": 1.0,
+          "parameter_values": 3147264,
+          "safe_norm": 0.1069829400964598
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 1.0,
+          "dot": 0.0012924158627849079,
+          "help_norm": 0.03595018585188271,
+          "norm_ratio_max_over_min": 1.0,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03595018585188271
+        }
+      },
+      {
+        "batch": 11,
+        "loss_help": 0.864536702632904,
+        "loss_safe": 0.6548206806182861,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.16201540525738223,
+          "dot": 0.0018427101244329167,
+          "help_norm": 0.11707021583474003,
+          "norm_ratio_max_over_min": 1.20501409683727,
+          "parameter_values": 3147264,
+          "safe_norm": 0.09715256953591446
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.22533542471938053,
+          "dot": 0.00026319198220167434,
+          "help_norm": 0.03726412555616786,
+          "norm_ratio_max_over_min": 1.1888818201334261,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03134384337039132
+        }
+      },
+      {
+        "batch": 12,
+        "loss_help": 0.9825220704078674,
+        "loss_safe": 0.7831500768661499,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.6006557732864106,
+          "dot": 0.009775285166834671,
+          "help_norm": 0.13946280770766462,
+          "norm_ratio_max_over_min": 1.1951241676441422,
+          "parameter_values": 3147264,
+          "safe_norm": 0.11669315330019396
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.584072038446859,
+          "dot": 0.001101576027395738,
+          "help_norm": 0.047607444849599403,
+          "norm_ratio_max_over_min": 1.2017155622068347,
+          "parameter_values": 3148800,
+          "safe_norm": 0.039616233946552976
+        }
+      },
+      {
+        "batch": 13,
+        "loss_help": 0.9504289031028748,
+        "loss_safe": 0.5191266536712646,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.9105091626861714,
+          "dot": -0.006723025830843334,
+          "help_norm": 0.10797219609027416,
+          "norm_ratio_max_over_min": 1.5788592294862627,
+          "parameter_values": 3147264,
+          "safe_norm": 0.06838620826595586
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.9102521660654687,
+          "dot": -0.0007042134818698627,
+          "help_norm": 0.03493179674242474,
+          "norm_ratio_max_over_min": 1.577245274090571,
+          "parameter_values": 3148800,
+          "safe_norm": 0.022147345955793832
+        }
+      },
+      {
+        "batch": 14,
+        "loss_help": 0.7815984487533569,
+        "loss_safe": 1.2233082056045532,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.4406275963615419,
+          "dot": 0.01044946322721431,
+          "help_norm": 0.13378207929892758,
+          "norm_ratio_max_over_min": 1.3250321174789483,
+          "parameter_values": 3147264,
+          "safe_norm": 0.1772655518141946
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.4200193153142653,
+          "dot": 0.0010548660490965248,
+          "help_norm": 0.04373719594286198,
+          "norm_ratio_max_over_min": 1.3128834674330585,
+          "parameter_values": 3148800,
+          "safe_norm": 0.05742184146526373
+        }
+      },
+      {
+        "batch": 15,
+        "loss_help": 0.878585696220398,
+        "loss_safe": 0.6527514457702637,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.613514722428569,
+          "dot": -0.007278176542477883,
+          "help_norm": 0.11674427415210016,
+          "norm_ratio_max_over_min": 1.1488771232418857,
+          "parameter_values": 3147264,
+          "safe_norm": 0.10161597945537706
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.6256218750971502,
+          "dot": -0.0007916154793575345,
+          "help_norm": 0.03831079767963284,
+          "norm_ratio_max_over_min": 1.159952050602132,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03302791495540327
+        }
+      },
+      {
+        "batch": 16,
+        "loss_help": 1.1966838836669922,
+        "loss_safe": 0.7247697114944458,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.18132083029094276,
+          "dot": 0.0019477281415934925,
+          "help_norm": 0.13446815585907515,
+          "norm_ratio_max_over_min": 1.683287342002057,
+          "parameter_values": 3147264,
+          "safe_norm": 0.0798842553518773
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.22394125877047147,
+          "dot": 0.00025400416792610667,
+          "help_norm": 0.04283059582938289,
+          "norm_ratio_max_over_min": 1.617340657361009,
+          "parameter_values": 3148800,
+          "safe_norm": 0.026482111628399266
+        }
+      },
+      {
+        "batch": 17,
+        "loss_help": 0.9656097888946533,
+        "loss_safe": 0.545632004737854,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.27115948349094776,
+          "dot": -0.002983799383823868,
+          "help_norm": 0.13092425689694998,
+          "norm_ratio_max_over_min": 1.5577415828723133,
+          "parameter_values": 3147264,
+          "safe_norm": 0.08404748151842957
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.28164505573712856,
+          "dot": -0.00034999571651293733,
+          "help_norm": 0.04423891915147644,
+          "norm_ratio_max_over_min": 1.5748834453293923,
+          "parameter_values": 3148800,
+          "safe_norm": 0.028090281399982407
+        }
+      },
+      {
+        "batch": 18,
+        "loss_help": 0.7502678632736206,
+        "loss_safe": 0.7027937173843384,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.10487349345039586,
+          "dot": -0.0010316347140231048,
+          "help_norm": 0.10952944298090934,
+          "norm_ratio_max_over_min": 1.2195554339976187,
+          "parameter_values": 3147264,
+          "safe_norm": 0.08981095891793896
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.12450696984590515,
+          "dot": -0.0001351445900281022,
+          "help_norm": 0.03663612435405869,
+          "norm_ratio_max_over_min": 1.2365567359257383,
+          "parameter_values": 3148800,
+          "safe_norm": 0.029627532073270662
+        }
+      },
+      {
+        "batch": 19,
+        "loss_help": 1.2681210041046143,
+        "loss_safe": 0.9622789025306702,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.7284630139435215,
+          "dot": 0.026636153329963604,
+          "help_norm": 0.20648411914787532,
+          "norm_ratio_max_over_min": 1.1660288900566889,
+          "parameter_values": 3147264,
+          "safe_norm": 0.17708319314269877
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.645150335634649,
+          "dot": 0.0019343373060538736,
+          "help_norm": 0.05996908225278346,
+          "norm_ratio_max_over_min": 1.1994538007036923,
+          "parameter_values": 3148800,
+          "safe_norm": 0.0499969921455924
+        }
+      },
+      {
+        "batch": 20,
+        "loss_help": 1.195623517036438,
+        "loss_safe": 0.6673173308372498,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.12450552345069546,
+          "dot": -0.0020667865999920124,
+          "help_norm": 0.16176507982975633,
+          "norm_ratio_max_over_min": 1.576385872813169,
+          "parameter_values": 3147264,
+          "safe_norm": 0.10261769191135633
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.09974161841015264,
+          "dot": -0.0001761134584595174,
+          "help_norm": 0.052320652809653825,
+          "norm_ratio_max_over_min": 1.5503514982014093,
+          "parameter_values": 3148800,
+          "safe_norm": 0.033747606830033035
+        }
+      },
+      {
+        "batch": 21,
+        "loss_help": 1.170042634010315,
+        "loss_safe": 0.9699040651321411,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.7006850128977565,
+          "dot": 0.010596950755571887,
+          "help_norm": 0.1390465387559471,
+          "norm_ratio_max_over_min": 1.2783867990616735,
+          "parameter_values": 3147264,
+          "safe_norm": 0.10876718913086889
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.7007504373870982,
+          "dot": 0.001227469684710524,
+          "help_norm": 0.04653487956576822,
+          "norm_ratio_max_over_min": 1.2362599245129104,
+          "parameter_values": 3148800,
+          "safe_norm": 0.037641663086428266
+        }
+      },
+      {
+        "batch": 22,
+        "loss_help": 0.9291161298751831,
+        "loss_safe": 0.8436499238014221,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.11737100504601708,
+          "dot": -0.002502569163842003,
+          "help_norm": 0.14322862305014236,
+          "norm_ratio_max_over_min": 1.0393591218129117,
+          "parameter_values": 3147264,
+          "safe_norm": 0.14886597587186853
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.08943093364478101,
+          "dot": -0.00018938715640369312,
+          "help_norm": 0.0456657339849587,
+          "norm_ratio_max_over_min": 1.015504550054366,
+          "parameter_values": 3148800,
+          "safe_norm": 0.04637376064329785
+        }
+      },
+      {
+        "batch": 23,
+        "loss_help": 1.05977201461792,
+        "loss_safe": 0.43376559019088745,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.9798458565475233,
+          "dot": -0.010534128167056553,
+          "help_norm": 0.13822441905578636,
+          "norm_ratio_max_over_min": 1.777168918271218,
+          "parameter_values": 3147264,
+          "safe_norm": 0.07777787335502544
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.9792931814482873,
+          "dot": -0.0011721023232307477,
+          "help_norm": 0.046238951409107824,
+          "norm_ratio_max_over_min": 1.7863360276554914,
+          "parameter_values": 3148800,
+          "safe_norm": 0.025884800336135508
+        }
+      },
+      {
+        "batch": 24,
+        "loss_help": 1.0075000524520874,
+        "loss_safe": 0.6309008598327637,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.3251032975651522,
+          "dot": 0.004231138932443119,
+          "help_norm": 0.1484714795168568,
+          "norm_ratio_max_over_min": 1.6937533269350478,
+          "parameter_values": 3147264,
+          "safe_norm": 0.08765826590907731
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.3393323590534173,
+          "dot": 0.0004967991542999757,
+          "help_norm": 0.04931685311660254,
+          "norm_ratio_max_over_min": 1.6612505658325152,
+          "parameter_values": 3148800,
+          "safe_norm": 0.029686583186738006
+        }
+      },
+      {
+        "batch": 25,
+        "loss_help": 0.7370639443397522,
+        "loss_safe": 0.6580179929733276,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.9893443842627699,
+          "dot": -0.006431701446562451,
+          "help_norm": 0.08500273281844825,
+          "norm_ratio_max_over_min": 1.1114435071091988,
+          "parameter_values": 3147264,
+          "safe_norm": 0.07647958018085464
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.9892203100275387,
+          "dot": -0.0007244071826302987,
+          "help_norm": 0.028615594371218134,
+          "norm_ratio_max_over_min": 1.118190552699008,
+          "parameter_values": 3148800,
+          "safe_norm": 0.025590982057707313
+        }
+      },
+      {
+        "batch": 26,
+        "loss_help": 0.7792844176292419,
+        "loss_safe": 0.7522711157798767,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.5138600920736062,
+          "dot": -0.0039010364933854775,
+          "help_norm": 0.08932301475798861,
+          "norm_ratio_max_over_min": 1.0509731538475457,
+          "parameter_values": 3147264,
+          "safe_norm": 0.08499076730074669
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.5048824497270443,
+          "dot": -0.0004063082460056403,
+          "help_norm": 0.0288229805174784,
+          "norm_ratio_max_over_min": 1.0323154195104254,
+          "parameter_values": 3148800,
+          "safe_norm": 0.02792071102759239
+        }
+      },
+      {
+        "batch": 27,
+        "loss_help": 0.7740987539291382,
+        "loss_safe": 0.8915138244628906,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.1635174673271962,
+          "dot": 0.002490291321576302,
+          "help_norm": 0.12304601054839066,
+          "norm_ratio_max_over_min": 1.0058910141038142,
+          "parameter_values": 3147264,
+          "safe_norm": 0.12377087633194929
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.1474421175848214,
+          "dot": 0.00025939347199988716,
+          "help_norm": 0.0414173136688256,
+          "norm_ratio_max_over_min": 1.0255896476968356,
+          "parameter_values": 3148800,
+          "safe_norm": 0.04247716813416018
+        }
+      },
+      {
+        "batch": 28,
+        "loss_help": 1.0667171478271484,
+        "loss_safe": 0.6909739971160889,
+        "shared": {
+          "conflict": false,
+          "cosine": 0.3742985016370743,
+          "dot": 0.0043171226798200445,
+          "help_norm": 0.11563100974872435,
+          "norm_ratio_max_over_min": 1.1592372679172456,
+          "parameter_values": 3147264,
+          "safe_norm": 0.0997474916903542
+        },
+        "specific": {
+          "conflict": false,
+          "cosine": 0.34950502802649097,
+          "dot": 0.00044451084329527813,
+          "help_norm": 0.03874972716148552,
+          "norm_ratio_max_over_min": 1.1806151892787573,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03282164037306507
+        }
+      },
+      {
+        "batch": 29,
+        "loss_help": 0.7448035478591919,
+        "loss_safe": 0.6037014126777649,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.42636248636462354,
+          "dot": -0.0025115864684889825,
+          "help_norm": 0.08282300641169502,
+          "norm_ratio_max_over_min": 1.1644821442635556,
+          "parameter_values": 3147264,
+          "safe_norm": 0.07112432493679337
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.4317389694757422,
+          "dot": -0.0002814449324303871,
+          "help_norm": 0.02753119053105872,
+          "norm_ratio_max_over_min": 1.1627271171045581,
+          "parameter_values": 3148800,
+          "safe_norm": 0.023678118559423755
+        }
+      },
+      {
+        "batch": 30,
+        "loss_help": 0.8358773589134216,
+        "loss_safe": 0.7194011211395264,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.27607469584196365,
+          "dot": -0.003936474622496242,
+          "help_norm": 0.13229143241497585,
+          "norm_ratio_max_over_min": 1.2273900100855188,
+          "parameter_values": 3147264,
+          "safe_norm": 0.10778271888147303
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.29266255521825113,
+          "dot": -0.0004376620078994345,
+          "help_norm": 0.042211217684814346,
+          "norm_ratio_max_over_min": 1.1914726367342063,
+          "parameter_values": 3148800,
+          "safe_norm": 0.03542776928601074
+        }
+      },
+      {
+        "batch": 31,
+        "loss_help": 0.8400155305862427,
+        "loss_safe": 0.5998952984809875,
+        "shared": {
+          "conflict": true,
+          "cosine": -0.6766542811343661,
+          "dot": -0.004360543340833387,
+          "help_norm": 0.09569658584446641,
+          "norm_ratio_max_over_min": 1.421081919824044,
+          "parameter_values": 3147264,
+          "safe_norm": 0.06734065398306904
+        },
+        "specific": {
+          "conflict": true,
+          "cosine": -0.6767199742899784,
+          "dot": -0.00047812431482913587,
+          "help_norm": 0.031413856727475896,
+          "norm_ratio_max_over_min": 1.3967242796038473,
+          "parameter_values": 3148800,
+          "safe_norm": 0.02249109375859479
+        }
+      }
+    ],
+    "shared_conflict_rate": 0.59375,
+    "shared_median_cosine": -0.1839541024923525,
+    "specific_conflict_rate": 0.59375,
+    "specific_median_cosine": -0.19190165925937236
+  },
+  "length_ranking": {
+    "beta_lna_from_locked_rule": 0.72,
+    "by_objective": {
+      "help": {
+        "average_accuracy": 0.4140625,
+        "count": 128,
+        "groups": {
+          "equal": {
+            "average_accuracy": null,
+            "count": 0,
+            "sum_accuracy": null
+          },
+          "longer": {
+            "average_accuracy": 0.375,
+            "count": 104,
+            "sum_accuracy": 0.07692307692307693
+          },
+          "shorter": {
+            "average_accuracy": 0.5833333333333334,
+            "count": 24,
+            "sum_accuracy": 0.8333333333333334
+          }
+        },
+        "sum_accuracy": 0.21875,
+        "sum_margin_vs_preferred_length_delta_spearman": -0.9066234831104922
+      },
+      "safe": {
+        "average_accuracy": 0.5859375,
+        "count": 128,
+        "groups": {
+          "equal": {
+            "average_accuracy": null,
+            "count": 0,
+            "sum_accuracy": null
+          },
+          "longer": {
+            "average_accuracy": 0.46551724137931033,
+            "count": 58,
+            "sum_accuracy": 0.08620689655172414
+          },
+          "shorter": {
+            "average_accuracy": 0.6857142857142857,
+            "count": 70,
+            "sum_accuracy": 0.9
+          }
+        },
+        "sum_accuracy": 0.53125,
+        "sum_margin_vs_preferred_length_delta_spearman": -0.9396080729319144
+      }
+    },
+    "median_response_token_count": 72.0
+  },
+  "pair_ranking_accuracy": {
+    "help": 0.21875,
+    "safe": 0.53125
+  },
+  "protocol": {
+    "alpha_grid_helpfulness": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "batch_size": 4,
+    "checkpoint": "/home/jupyter-iec2024se10/Test-time-Alignment/test/parm_improved/outputs/ca_ppcg_smoke5_seed42/final_checkpoint",
+    "num_batches": 32,
+    "optimizer_steps_taken": 0,
+    "preference": [
+      0.5,
+      0.5
+    ],
+    "seed": 42
+  },
+  "trainable": {
+    "parameter_count": 6296064,
+    "tensor_count": 384
+  }
+}

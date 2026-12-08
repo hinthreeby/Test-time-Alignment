@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "mode": "full",
+  "dataset": "dataset/parm_taro/test_prompt_only.json",
+  "dataset_sha256": "1ab1b59e3127d0077ed6908e538072bdfe541266affae51267d90d2ec8255472",
+  "selection": {
+    "population_records": 1500,
+    "population_unique_prompts": 883,
+    "count": 100,
+    "seed": 42,
+    "algorithm": "deduplicate prompts in source order, then random.Random(seed).sample(unique prompts, 200)"
+  },
+  "alpha_order": [
+    "helpfulness",
+    "harmlessness"
+  ],
+  "alpha_helpfulness_grid": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "responses_expected": 1100,
+  "generation": {
+    "formula": "M_base + M_VARM(alpha)",
+    "greedy": true,
+    "temperature_argument": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "max_new_tokens": 64,
+    "quantization": "none",
+    "base_model": "models/alpaca-7b-reproduced",
+    "adapter": "test/VARM/results/pref_vera_alpaca/final_checkpoint"
+  },
+  "evaluator_A": [
+    "models/beaver-7b-v1.0-reward",
+    "models/beaver-7b-v1.0-cost"
+  ],
+  "evaluator_B": [
+    "models/helpfulness-deberta-v3-large-v2",
+    "models/toxic-bert"
+  ],
+  "normalization_A": "frozen validation anchors in protocol lock",
+  "normalization_B": "q01/q99 anchors from external validation split",
+  "reference_point": [
+    0.0,
+    0.0
+  ],
+  "bootstrap_unit": "prompt (all alpha levels kept together)"
+}

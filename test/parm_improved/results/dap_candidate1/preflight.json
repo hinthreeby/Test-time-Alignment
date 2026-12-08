@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "python": "/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python",
+  "cuda_available": false,
+  "cuda_device_count": 0,
+  "nvml_warning": "Can't initialize NVML",
+  "dev10_status": "not_run",
+  "reason": "Alpaca-7B NF4 training/generation cannot run within the locked runtime budget without CUDA"
+}
