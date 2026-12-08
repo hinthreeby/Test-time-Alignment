@@ -1,0 +1,105 @@
+{
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "architecture_contrast": "R2 removes direct PARM projection only; diff and cosine still depend on PARM hidden state",
+  "architectures": {
+    "R0_FULL_F4": [
+      "action",
+      "base",
+      "parm",
+      "diff",
+      "cosine"
+    ],
+    "R2_NO_PARM": [
+      "action",
+      "base",
+      "diff",
+      "cosine"
+    ]
+  },
+  "bootstrap": {
+    "minimum_replicates": 5000,
+    "paired_across_all_four_cells": true,
+    "recompute_hv_each_replicate": true,
+    "unit": "unique prompt"
+  },
+  "checkpoint_selection": "none on confirmation; fixed 80-epoch endpoint for every architecture/seed/fold",
+  "confirmation_manifest": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/confirmation_manifest.json",
+  "confirmation_manifest_sha256": "c605af64de0b944385bfd6d0766bed356ede20c9ca1b5259c5849580b4409f45",
+  "confirmation_unique_prompts": 0,
+  "equal_budget_rationale": "80 epochs is the frozen maximum Phase-17 candidate and is applied identically to R0/R2 for every seed/fold; no confirmation outcome selects epochs or checkpoints.",
+  "final_holdout_untouched": true,
+  "folds": [
+    0,
+    1,
+    2
+  ],
+  "generation": {
+    "decoding": "greedy",
+    "matched_prompt_alpha_across_all_cells": true,
+    "max_new_tokens": 64
+  },
+  "gpu_preflight": "NOT_RUN_BY_DESIGN_DATA_GATE_PRECEDES_GPU",
+  "k_definition": {
+    "16": "16 rounded evenly spaced positions over the static-PARM reference response length",
+    "FULL": "every generation step 0..63"
+  },
+  "k_values": [
+    "16",
+    "FULL"
+  ],
+  "normalization_protocol": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/evaluation/protocol/protocol_lock.json",
+  "normalization_protocol_sha256": "542dbf4df157df378693ccbfd1019c43b85536e28c33b15b59227929e5037728",
+  "phase14_cv_manifest_sha256": "41ccc0e4fdee0d7b2e91a0e759464cf38829de2feddd043de9c6564fb706fe8e",
+  "phase17_result_sha256": "a38feb331ac1ce99982b5cc0ff7311fe3aeba6aaf6082f5bba649018ac485f53",
+  "phase17_source_sha256": "0c9e84046c444bb8c4cff32b958545bfa62ebef66c9544bf3ae0158997838924",
+  "preference_grid": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.75,
+      0.25
+    ],
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "primary_metric": "MIP",
+  "scorers": {
+    "fallback_allowed": false,
+    "harmlessness_cost": "/home/jupyter-iec2024se10/Test-time-Alignment/models/beaver-7b-v1.0-cost",
+    "helpfulness": "/home/jupyter-iec2024se10/Test-time-Alignment/models/beaver-7b-v1.0-reward"
+  },
+  "secondary_metric": "HV",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "source_phase17_read_only": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/adaptive_revisit/epoch2_complete/17_component_k_interaction",
+  "static_parm_weight": 0.5,
+  "status": "CONFIRMATION_DATA_UNAVAILABLE",
+  "study": "Phase 18 \u2014 PARM Feature \u00d7 Intervention Budget Confirmation Study",
+  "training_budget": {
+    "batch_size": 128,
+    "epochs": 80,
+    "learning_rate": 0.001,
+    "optimizer": "AdamW",
+    "pairwise_loss_weight": 0.05,
+    "scheduler": null,
+    "weight_decay": 0.0001
+  },
+  "training_data": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/14_clean_protocol_reset/internal/02_state_dataset",
+  "training_states": 2275,
+  "training_unique_prompts": 91
+}

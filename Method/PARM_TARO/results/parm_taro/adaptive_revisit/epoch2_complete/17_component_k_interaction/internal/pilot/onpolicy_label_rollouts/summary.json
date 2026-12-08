@@ -1,0 +1,10 @@
+{
+  "final_holdout_untouched": true,
+  "gpu_seconds": 1267.2496787270065,
+  "label": "ONE_STEP_COUNTERFACTUAL_STATIC_CONTINUATION",
+  "new_continuations": 333,
+  "states": 256,
+  "status": "COMPLETE",
+  "unique_counterfactual_continuations": 262,
+  "weight_rows": 2816
+}

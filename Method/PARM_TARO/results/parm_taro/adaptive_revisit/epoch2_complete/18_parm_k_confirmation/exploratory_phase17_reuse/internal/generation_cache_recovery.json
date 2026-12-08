@@ -1,0 +1,38 @@
+{
+  "artifacts": [
+    {
+      "bytes": 40618,
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a0__R0_FULL_F4__seed42.json",
+      "prior_protocol": "legacy_batch1_vs_batch3",
+      "sha256_before": "4dcf6869de1c2dbf12900d4eaed49fb65e559f511d4a853e1917ce20de525ac9"
+    },
+    {
+      "bytes": 40807,
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a1__R0_FULL_F4__seed42.json",
+      "prior_protocol": "legacy_batch1_vs_batch3",
+      "sha256_before": "5d8c65cfce1cd53aaa13826b5ccba753776bac9109c26e5a69c83c4d3964ee46"
+    },
+    {
+      "bytes": 40856,
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a2__R0_FULL_F4__seed42.json",
+      "prior_protocol": "legacy_batch1_vs_batch3",
+      "sha256_before": "401c58b45dbc3cd176ee0864d16d601f4ee3c63506e1c4112619774d904e522c"
+    },
+    {
+      "bytes": 41033,
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a3__R0_FULL_F4__seed42.json",
+      "prior_protocol": "legacy_batch1_vs_batch3",
+      "sha256_before": "6f5ffc3eb1fa5a2474d8e23f4ca117fb7dc9be17179ff681eba4759e21b2af48"
+    },
+    {
+      "bytes": 40981,
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a4__R0_FULL_F4__seed42.json",
+      "prior_protocol": "legacy_batch1_vs_batch3",
+      "sha256_before": "57b79228270d9fdf2ca577a7c8e8da03cea8715e3216707c2cb192f56604c67d"
+    }
+  ],
+  "generation_protocol_version": "phase18_v2_canonical_static_batch1_adaptive_pair_batch2",
+  "invalid_existing_count": 5,
+  "reason": "invalidate only generation batches lacking canonical-static-v2 identity",
+  "router_checkpoints_preserved": true
+}

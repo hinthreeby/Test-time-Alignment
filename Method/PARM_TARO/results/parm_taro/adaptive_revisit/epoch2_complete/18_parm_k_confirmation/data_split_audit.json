@@ -1,0 +1,19 @@
+{
+  "eligible_repository_confirmation_prompts": 0,
+  "final_holdout_untouched": true,
+  "inventory": {
+    "existing_test_pool_unique_prompts": 883,
+    "final_holdout_ids_hashes_only": 300,
+    "pblora_train_unique_prompts": 4755,
+    "pblora_validation_unique_prompts": 291,
+    "phase16_common_validation": 50,
+    "phase16_consumed_confirmation": 83,
+    "phase16_router_training": 350,
+    "phase17_prompt_preference_cases": 455,
+    "phase17_unique_prompts": 91
+  },
+  "manifest": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/confirmation_manifest.json",
+  "overlaps": {},
+  "reason": "All repository-held development/test prompts are consumed, used for training/tuning, or reserved as FINAL_HOLDOUT.",
+  "status": "CONFIRMATION_DATA_UNAVAILABLE"
+}

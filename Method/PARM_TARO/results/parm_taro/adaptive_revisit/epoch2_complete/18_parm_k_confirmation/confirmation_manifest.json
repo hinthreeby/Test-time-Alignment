@@ -1,0 +1,19 @@
+{
+  "entries": [],
+  "minimum_unique_prompts": 80,
+  "reason": "All repository-held development/test prompts are consumed, used for training/tuning, or reserved as FINAL_HOLDOUT.",
+  "required_schema": {
+    "entries": [
+      {
+        "prompt_sha256": "sha256",
+        "sample_id": "id",
+        "source_index": 0
+      }
+    ],
+    "selection_provenance": "how prompts were fixed without inspecting Phase-18 outcomes",
+    "source_dataset": "/absolute/path/to/new_prompt_records.json",
+    "source_dataset_sha256": "sha256",
+    "status": "FROZEN_BEFORE_PHASE18"
+  },
+  "status": "CONFIRMATION_DATA_UNAVAILABLE"
+}

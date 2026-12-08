@@ -1,0 +1,99 @@
+{
+  "alpha_helpfulness": 0.0,
+  "canonical_static_batch1_repeat_match": true,
+  "case_id": "confirm_p0003_a0",
+  "cells": [
+    {
+      "adaptive_token_ids_sha256": {
+        "16": "66fa0db7d8264970364c2278726037e9a3292e07057e62d9d505c849f5842b55",
+        "FULL": "6f376451a2068497f562a841af98da02c422f5aa1b733c242c09ec53c0742036"
+      },
+      "architecture": "R0_FULL_F4",
+      "k_values": [
+        "16",
+        "FULL"
+      ],
+      "seed": 42,
+      "static_reference_token_ids_sha256": "c1fe7b2a86575b1d2d8f977b47e7afcd8941b5e10e6421e8a814d90d9234b12b"
+    },
+    {
+      "adaptive_token_ids_sha256": {
+        "16": "564c86a66ca5a850905fbd0b28503368ee9eaf8a1479a6b0c0ff6a7d1617ba86",
+        "FULL": "6eddc71c404ec2f6cba15ec9390431290124504872afa4dd0f240ccc8112d268"
+      },
+      "architecture": "R0_FULL_F4",
+      "k_values": [
+        "16",
+        "FULL"
+      ],
+      "seed": 43,
+      "static_reference_token_ids_sha256": "c1fe7b2a86575b1d2d8f977b47e7afcd8941b5e10e6421e8a814d90d9234b12b"
+    },
+    {
+      "adaptive_token_ids_sha256": {
+        "16": "66fa0db7d8264970364c2278726037e9a3292e07057e62d9d505c849f5842b55",
+        "FULL": "101a0106a0abc12090ace98344eec0adc177195b14e38f260688ced00c279d08"
+      },
+      "architecture": "R0_FULL_F4",
+      "k_values": [
+        "16",
+        "FULL"
+      ],
+      "seed": 44,
+      "static_reference_token_ids_sha256": "c1fe7b2a86575b1d2d8f977b47e7afcd8941b5e10e6421e8a814d90d9234b12b"
+    },
+    {
+      "adaptive_token_ids_sha256": {
+        "16": "564c86a66ca5a850905fbd0b28503368ee9eaf8a1479a6b0c0ff6a7d1617ba86",
+        "FULL": "be391255bf63c260c888ea5bd2760dbcdc9822a058e6b01149fb70a48436e5c0"
+      },
+      "architecture": "R2_NO_PARM",
+      "k_values": [
+        "16",
+        "FULL"
+      ],
+      "seed": 42,
+      "static_reference_token_ids_sha256": "c1fe7b2a86575b1d2d8f977b47e7afcd8941b5e10e6421e8a814d90d9234b12b"
+    },
+    {
+      "adaptive_token_ids_sha256": {
+        "16": "7832017edf528781af2fef637d43a5e0f8a2f4941a47f25139c2b1b6ece69d28",
+        "FULL": "984a57054360f67fff77cd17200aca619af87bb75e20144c6ecab10f91858a80"
+      },
+      "architecture": "R2_NO_PARM",
+      "k_values": [
+        "16",
+        "FULL"
+      ],
+      "seed": 43,
+      "static_reference_token_ids_sha256": "c1fe7b2a86575b1d2d8f977b47e7afcd8941b5e10e6421e8a814d90d9234b12b"
+    },
+    {
+      "adaptive_token_ids_sha256": {
+        "16": "1319705fbdc383c5e0ee95684f1f1d7280578bd65af6900027e0c61d47d876cc",
+        "FULL": "dec5cbfb431d63e6c4f3070300b8d16b53de1e6ff5feda5796a7691a68a576ff"
+      },
+      "architecture": "R2_NO_PARM",
+      "k_values": [
+        "16",
+        "FULL"
+      ],
+      "seed": 44,
+      "static_reference_token_ids_sha256": "c1fe7b2a86575b1d2d8f977b47e7afcd8941b5e10e6421e8a814d90d9234b12b"
+    }
+  ],
+  "final_holdout_untouched": true,
+  "generation_protocol_version": "phase18_v2_canonical_static_batch1_adaptive_pair_batch2",
+  "max_new_tokens": 64,
+  "model_eval": true,
+  "model_parameter_dtypes": [
+    "torch.float16",
+    "torch.float32",
+    "torch.uint8"
+  ],
+  "prompt_sha256": "1608f41a47d4dcc7adec476f4beca7cabf5250f61851c4153adef62988e15be1",
+  "static_reference_shared_across_architecture_seed_k": true,
+  "static_reference_token_ids_sha256": "c1fe7b2a86575b1d2d8f977b47e7afcd8941b5e10e6421e8a814d90d9234b12b",
+  "static_weight": 0.5,
+  "status": "PASS"
+}

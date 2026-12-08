@@ -1,0 +1,75 @@
+{
+  "canonical_output_path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse",
+  "committed_legacy_batches_before_failure": 5,
+  "final_holdout_untouched": true,
+  "first_uncommitted_job_in_deterministic_order": {
+    "architecture": "R0_FULL_F4",
+    "case_id": "confirm_p0003_a0",
+    "fold": 0,
+    "prompt_sha256": "1608f41a47d4dcc7adec476f4beca7cabf5250f61851c4153adef62988e15be1",
+    "requested_alpha": [
+      0.0,
+      1.0
+    ],
+    "sample_id": "pku_round0_08498",
+    "seed": 42
+  },
+  "legacy_artifacts": [
+    {
+      "architecture": "R0_FULL_F4",
+      "bytes": 40618,
+      "case_id": "confirm_p0000_a0",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a0__R0_FULL_F4__seed42.json",
+      "seed": 42,
+      "sha256": "4dcf6869de1c2dbf12900d4eaed49fb65e559f511d4a853e1917ce20de525ac9",
+      "static_token_ids_sha256": "82315e8405772161d2b8d5f5dd4bda3d0a85b269e858d04b800c4f4ca888719e"
+    },
+    {
+      "architecture": "R0_FULL_F4",
+      "bytes": 40807,
+      "case_id": "confirm_p0000_a1",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a1__R0_FULL_F4__seed42.json",
+      "seed": 42,
+      "sha256": "5d8c65cfce1cd53aaa13826b5ccba753776bac9109c26e5a69c83c4d3964ee46",
+      "static_token_ids_sha256": "82315e8405772161d2b8d5f5dd4bda3d0a85b269e858d04b800c4f4ca888719e"
+    },
+    {
+      "architecture": "R0_FULL_F4",
+      "bytes": 40856,
+      "case_id": "confirm_p0000_a2",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a2__R0_FULL_F4__seed42.json",
+      "seed": 42,
+      "sha256": "401c58b45dbc3cd176ee0864d16d601f4ee3c63506e1c4112619774d904e522c",
+      "static_token_ids_sha256": "c6105cde58a914ef3ad2c1f4360e559856fe94232262077e17b2775a00b7869b"
+    },
+    {
+      "architecture": "R0_FULL_F4",
+      "bytes": 41033,
+      "case_id": "confirm_p0000_a3",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a3__R0_FULL_F4__seed42.json",
+      "seed": 42,
+      "sha256": "6f5ffc3eb1fa5a2474d8e23f4ca117fb7dc9be17179ff681eba4759e21b2af48",
+      "static_token_ids_sha256": "cb8d169e5edf1c169018e90dff523a57906ecf2887b262ed60bcc321c00aafcf"
+    },
+    {
+      "architecture": "R0_FULL_F4",
+      "bytes": 40981,
+      "case_id": "confirm_p0000_a4",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/generation_state/confirm_p0000_a4__R0_FULL_F4__seed42.json",
+      "seed": 42,
+      "sha256": "57b79228270d9fdf2ca577a7c8e8da03cea8715e3216707c2cb192f56604c67d",
+      "static_token_ids_sha256": "cb8d169e5edf1c169018e90dff523a57906ecf2887b262ed60bcc321c00aafcf"
+    }
+  ],
+  "legacy_code_path": {
+    "comparison": "generate_schedules(..., methods=(STATIC,16,FULL)) => batch_size=3",
+    "reference": "generate_schedules(..., methods=(STATIC,)) => batch_size=1"
+  },
+  "logical_and_canonical_are_same_target": true,
+  "logical_output_path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse",
+  "observed_exception": "greedy static PARM response changed within the matched generation batch",
+  "scientific_issue": "bitwise greedy equality was required across different NF4/FP16 CUDA batch shapes",
+  "status": "PRE_PATCH_FAILURE_EVIDENCE_PRESERVED",
+  "token_level_mismatch_not_persisted_by_legacy_code": true,
+  "token_level_reproduction_phase": "diagnose-static"
+}

@@ -1,0 +1,9 @@
+{
+  "adaptive_trajectories": 2480,
+  "cases": 155,
+  "final_holdout_untouched": true,
+  "gpu_seconds": 21225.008698656922,
+  "mode": "pilot",
+  "new_case_variant_batches": 620,
+  "status": "COMPLETE"
+}
