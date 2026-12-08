@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "method": "STCH-PARM",
+  "baseline": "PARM/PBLoRA",
+  "changed_component": "multi-objective loss scalarization only",
+  "formula": "mu*logsumexp(alpha_i*L_i/mu), ideal point z*=0",
+  "mu": 0.1,
+  "objective_normalization": "none; ARM objective scales are comparable",
+  "additional_trainable_parameters": 0,
+  "additional_forward_passes": 0,
+  "additional_inference_compute": 0,
+  "train_wall_seconds": 44.428803829010576,
+  "cuda_peak_allocated_bytes": 6258112000,
+  "cuda_peak_reserved_bytes": 9684647936
+}
