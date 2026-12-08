@@ -1,5 +1,5 @@
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from typing import Optional, Tuple, Any
 from dataclasses import dataclass
 
@@ -10,14 +10,30 @@ class ModelOutputState:
     cache: Any
 
 class BaseModelAdapter:
-    def __init__(self, model_name_or_path: str, device: str = "cuda" if torch.cuda.is_available() else "cpu"):
+    def __init__(self, model_name_or_path: str,
+                 device: str = "cuda" if torch.cuda.is_available() else "cpu",
+                 load_in_4bit: bool = False):
         self.device = device
+        self.load_in_4bit = bool(load_in_4bit)
+        if self.load_in_4bit and not str(device).startswith("cuda"):
+            raise RuntimeError("4-bit loading requires CUDA")
         self.tokenizer = AutoTokenizer.from_pretrained(model_name_or_path, local_files_only=True)
         dtype = torch.float16 if str(device).startswith("cuda") else torch.float32
+        quantization_config = None
+        device_map = self.device
+        if self.load_in_4bit:
+            quantization_config = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=torch.float16,
+            )
+            device_map = {"": 0}
         self.model = AutoModelForCausalLM.from_pretrained(
             model_name_or_path,
-            device_map=self.device,
+            device_map=device_map,
             torch_dtype=dtype,
+            quantization_config=quantization_config,
             local_files_only=True
         )
         self.model.eval()

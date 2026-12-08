@@ -75,6 +75,24 @@ class ObjectiveTracker(nn.Module):
         self.target_mean.copy_(mean.to(self.target_mean))
         self.target_std.copy_(std.to(self.target_std))
 
+    def standardize_rewards(
+        self,
+        rewards: torch.Tensor,
+        clip: float | None = None,
+    ) -> torch.Tensor:
+        """Map raw tracker rewards back to their training-standardized scale.
+
+        Dynamic preference updates compare objectives directly, so feeding the
+        raw heads (which have different means and variances) biases the update
+        toward whichever objective happens to have the larger numerical scale.
+        """
+        standardized = (rewards - self.target_mean) / self.target_std
+        if clip is not None:
+            if clip <= 0:
+                raise ValueError("clip must be positive")
+            standardized = standardized.clamp(min=-clip, max=clip)
+        return standardized
+
     def build_features(
         self,
         base_logits: torch.Tensor,   # (batch, vocab)
