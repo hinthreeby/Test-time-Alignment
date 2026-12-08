@@ -1,0 +1,80 @@
+{
+  "checkpoint": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/14_clean_protocol_reset/internal/routers/final_router.pt",
+  "checkpoint_sha256": "d32d2f92dfb0013f5347ad57e72ca8d6b771e1910fe3dd8362ce0c71671c9ddd",
+  "common_validation_prompts": 50,
+  "overall": {
+    "mean_regret": 0.014343035423755646,
+    "oracle_headroom": 0.01950083454847329,
+    "oracle_regret_recovered": 0.26449119969183577,
+    "oracle_true_q": 0.6278449984788894,
+    "pairwise_accuracy": 0.5421245421245421,
+    "selected_true_advantage": 0.005157799124717699,
+    "selected_true_q": 0.6135019630551338,
+    "states": 1250,
+    "static_true_q": 0.6083441639304161,
+    "token_group_accuracy": 0.8448
+  },
+  "per_alpha": {
+    "0.0": {
+      "mean_regret": 0.016586565017700197,
+      "oracle_headroom": 0.03361576974391933,
+      "oracle_regret_recovered": 0.5065838103945107,
+      "oracle_true_q": 0.7150051404237747,
+      "pairwise_accuracy": 0.5106382978723404,
+      "selected_true_advantage": 0.01702920472621916,
+      "selected_true_q": 0.6984185754060745,
+      "states": 250,
+      "static_true_q": 0.6813893706798554,
+      "token_group_accuracy": 0.816
+    },
+    "0.25": {
+      "mean_regret": 0.012029907584190369,
+      "oracle_headroom": 0.02181182265281678,
+      "oracle_regret_recovered": 0.44846848538644385,
+      "oracle_true_q": 0.6342240867614746,
+      "pairwise_accuracy": 0.5578231292517006,
+      "selected_true_advantage": 0.009781915068626468,
+      "selected_true_q": 0.6221941791772843,
+      "states": 250,
+      "static_true_q": 0.6124122641086578,
+      "token_group_accuracy": 0.844
+    },
+    "0.5": {
+      "mean_regret": 0.01055932378768921,
+      "oracle_headroom": 0.011756213307380636,
+      "oracle_regret_recovered": 0.10180910199545455,
+      "oracle_true_q": 0.599683758020401,
+      "pairwise_accuracy": 0.49673202614379086,
+      "selected_true_advantage": 0.0011968895196914353,
+      "selected_true_q": 0.5891244342327118,
+      "states": 250,
+      "static_true_q": 0.5879275447130203,
+      "token_group_accuracy": 0.836
+    },
+    "0.75": {
+      "mean_regret": 0.012597174167633056,
+      "oracle_headroom": 0.012908280014991669,
+      "oracle_regret_recovered": 0.024101262677698947,
+      "oracle_true_q": 0.5889288563728332,
+      "pairwise_accuracy": 0.60625,
+      "selected_true_advantage": 0.0003111058473586059,
+      "selected_true_q": 0.5763316822052001,
+      "states": 250,
+      "static_true_q": 0.5760205763578415,
+      "token_group_accuracy": 0.888
+    },
+    "1.0": {
+      "mean_regret": 0.0199422065615654,
+      "oracle_headroom": 0.017412087023258138,
+      "oracle_regret_recovered": -0.1453082295607463,
+      "oracle_true_q": 0.6013831508159637,
+      "pairwise_accuracy": 0.543859649122807,
+      "selected_true_advantage": -0.002530119538307285,
+      "selected_true_q": 0.5814409442543983,
+      "states": 250,
+      "static_true_q": 0.5839710637927056,
+      "token_group_accuracy": 0.84
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,11 @@
+{
+  "action_rows": 110000,
+  "cases": 2000,
+  "final_holdout_untouched": true,
+  "gpu_seconds": 2.9335147590609267,
+  "new_cases": 0,
+  "prompts": 400,
+  "rollouts": 110000,
+  "states": 10000,
+  "status": "PASS"
+}

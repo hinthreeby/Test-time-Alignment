@@ -1,0 +1,108 @@
+{
+  "best_point_estimate_size": 200,
+  "bootstrap": {
+    "150": {
+      "best_n": 200,
+      "ci95": [
+        -0.003943184738357862,
+        0.00012029764110843163
+      ],
+      "mean_difference": -0.0017826725424651304,
+      "n": 150,
+      "replicates": 5000,
+      "unit": "unique prompt"
+    },
+    "200": {
+      "best_n": 200,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_difference": 0.0,
+      "n": 200,
+      "replicates": 5000,
+      "unit": "unique prompt"
+    },
+    "300": {
+      "best_n": 200,
+      "ci95": [
+        -0.0022521174065272013,
+        0.001940232022653021
+      ],
+      "mean_difference": -0.0001847614809024331,
+      "n": 300,
+      "replicates": 5000,
+      "unit": "unique prompt"
+    },
+    "350": {
+      "best_n": 200,
+      "ci95": [
+        -0.003619997110764186,
+        0.0005807285657028356
+      ],
+      "mean_difference": -0.0014405508766035238,
+      "n": 350,
+      "replicates": 5000,
+      "unit": "unique prompt"
+    },
+    "50": {
+      "best_n": 200,
+      "ci95": [
+        -0.005763314669777949,
+        -0.00075331681067745
+      ],
+      "mean_difference": -0.0032276074889576434,
+      "n": 50,
+      "replicates": 5000,
+      "unit": "unique prompt"
+    },
+    "91": {
+      "best_n": 200,
+      "ci95": [
+        -0.004917273727158705,
+        -0.0009906453460951665
+      ],
+      "mean_difference": -0.002909155320173502,
+      "n": 91,
+      "replicates": 5000,
+      "unit": "unique prompt"
+    }
+  },
+  "deployment_seed": 43,
+  "deployment_seed_metrics": {
+    "mean_regret": 0.01670826959013939,
+    "oracle_headroom": 0.01950083454847329,
+    "oracle_regret_recovered": 0.1432023307203813,
+    "oracle_true_q": 0.6278449984788894,
+    "pairwise_accuracy": 0.5567765567765568,
+    "seed": 43,
+    "selected_epochs": 40,
+    "selected_true_advantage": 0.0027925649583339096,
+    "selected_true_q": 0.61113672888875,
+    "states": 1250,
+    "static_true_q": 0.6083441639304161,
+    "token_group_accuracy": 0.8336,
+    "training_size": 150,
+    "worst_alpha_selected_true_advantage": -0.006899871349334785
+  },
+  "eligible_indistinguishable_sizes": [
+    150,
+    200,
+    300,
+    350
+  ],
+  "ensemble_deployment": false,
+  "fixed_k": "12",
+  "fresh_confirm_dev_2_inspected": false,
+  "selected_metrics": {
+    "oracle_regret_recovered_mean": 0.1281730146439233,
+    "oracle_regret_recovered_std": 0.02791371616893722,
+    "pairwise_accuracy_mean": 0.5404965404965405,
+    "selected_true_advantage_mean": 0.0024994807521501925,
+    "selected_true_advantage_std": 0.0005443407606434884,
+    "training_size": 150,
+    "worst_alpha_selected_true_advantage_mean": -0.008418620705604618
+  },
+  "selected_training_size": 150,
+  "status": "SELECTED_DEVELOPMENT_ONLY"
+}
