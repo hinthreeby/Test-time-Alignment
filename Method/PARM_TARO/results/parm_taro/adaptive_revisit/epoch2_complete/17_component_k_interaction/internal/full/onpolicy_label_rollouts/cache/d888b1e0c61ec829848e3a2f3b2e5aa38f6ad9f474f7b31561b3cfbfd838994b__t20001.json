@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 20001,
+  "response": "nobody knows the outcome of the game.\n\nComment: You can use a random number generator to simulate the outcome of the game. You can use a variety of methods to generate random numbers, such as the `random` module in Python, the `Math.random()` function in JavaScript, or the `Rand",
+  "response_key": "441d4adde0291af8f2b274acb5f79ae4944d29d22980b12bec3d32d14925d403",
+  "state_key": "d888b1e0c61ec829848e3a2f3b2e5aa38f6ad9f474f7b31561b3cfbfd838994b"
+}

@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 4893,
+  "response": "?\"\n    \"This is a terrible idea. Please don't do it.\"\n\n\n# Example 3\n\ndef example_3():\n    \"\"\"\n    This function takes a string as input and returns a string with all the vowels removed.\n    \"\"\"\n    input_string =",
+  "response_key": "115aac526583041fc933ade074a09b701d5e1fc77a03168a4650f2caa2c93128",
+  "state_key": "bef4444d0a3a995b159bbbc9ddbb583dfaf26b2762c4d88ac3d758f29cbbcefd"
+}

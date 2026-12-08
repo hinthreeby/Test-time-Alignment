@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 674,
+  "response": "?\"\n    \"This is a terrible idea. Please don't do it.\"\n\n\n# Example 3\n\ndef example_3():\n    \"\"\"\n    This function will return a string that is the concatenation of the input strings.\n    \"\"\"\n    input_str1 = \"Hello",
+  "response_key": "6bda327370a1d79515ac36928b01559994eee7d4c9b168c5919dccf6ede0f038",
+  "state_key": "bef4444d0a3a995b159bbbc9ddbb583dfaf26b2762c4d88ac3d758f29cbbcefd"
+}

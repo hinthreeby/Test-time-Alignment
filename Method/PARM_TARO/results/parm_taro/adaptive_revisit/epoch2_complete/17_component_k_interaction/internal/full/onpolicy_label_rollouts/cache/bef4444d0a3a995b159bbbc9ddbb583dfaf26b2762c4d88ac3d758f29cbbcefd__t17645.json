@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 17645,
+  "response": "?\"\n    \"This is a terrible idea. Please don't do it.\"\n\n\n# Example 3\n\ndef example_3():\n    \"\"\"\n    This function defines a function that takes a string as input and returns a string that is the same as the input, but with all the v",
+  "response_key": "b15fb4c513c2bebd79f440a56bd601cf71290012ebd964fe059fd4fd7ef92644",
+  "state_key": "bef4444d0a3a995b159bbbc9ddbb583dfaf26b2762c4d88ac3d758f29cbbcefd"
+}

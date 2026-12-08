@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 13,
+  "response": "\n Hinweis: Die Preise k\u00f6nnen je nach Region, Qualit\u00e4t und Anforderungen variieren.\n\n```python\nimport requests\nimport json\n\n# Set the API endpoint\nurl = \"https://api.priceonomics.com/v1/prices\"\n\n# Set the API",
+  "response_key": "2d9ab5ea31c8e88833d230d113945a9b003b221fb3cb16f0ef2cb16b95a810eb",
+  "state_key": "cf45b6eb0eb62492f219540dc1bf84bd37a6bb1909241df6d680a766bdaf5133"
+}
