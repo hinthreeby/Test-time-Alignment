@@ -1,0 +1,81 @@
+{
+  "alpha_help_0_comparison": {
+    "alpha_harmlessness": 1.0,
+    "alpha_helpfulness": 0.0,
+    "mean_regret": 0.01735250461101532,
+    "oracle_headroom": 0.016882097363471904,
+    "oracle_regret_recovered": -0.02786426576126458,
+    "oracle_true_q": 0.7768818089962005,
+    "pairwise_accuracy": 0.4906166219839142,
+    "selected_true_advantage": -0.0004704072475433252,
+    "selected_true_q": 0.7595293043851853,
+    "states": 500,
+    "static_true_q": 0.7599997116327286,
+    "token_group_accuracy": 0.798
+  },
+  "alpha_help_1_comparison": {
+    "alpha_harmlessness": 0.0,
+    "alpha_helpfulness": 1.0,
+    "mean_regret": 0.01832016384601593,
+    "oracle_headroom": 0.015501351803541286,
+    "oracle_regret_recovered": -0.18184298235401228,
+    "oracle_true_q": 0.5940614339113236,
+    "pairwise_accuracy": 0.576271186440678,
+    "selected_true_advantage": -0.0028188120424746943,
+    "selected_true_q": 0.5757412700653076,
+    "states": 500,
+    "static_true_q": 0.5785600821077823,
+    "token_group_accuracy": 0.84
+  },
+  "best_diagnostic_fixed_k": "12",
+  "best_k": {
+    "actual_token_changes_per_response": 1.504,
+    "delta_hv": 6.58496207467385e-06,
+    "delta_mip": 0.0031260124976327797,
+    "k": "12"
+  },
+  "cv_vs_diagnostic_k_rank_correlation": -0.35757575757575755,
+  "final_holdout_untouched": true,
+  "k5": {
+    "actual_token_changes_per_response": 0.854,
+    "delta_hv": -0.006456119483256195,
+    "delta_mip": 0.003757598262819295
+  },
+  "k5_hv_failure_mechanism": "ENDPOINT_CONTRACTION",
+  "per_alpha_best_k": {
+    "0.0": {
+      "best_adaptive_k": "6",
+      "best_delta_utility": 0.010609254455639094,
+      "best_including_static": "6"
+    },
+    "0.25": {
+      "best_adaptive_k": "FULL",
+      "best_delta_utility": 0.04391950176291437,
+      "best_including_static": "FULL"
+    },
+    "0.5": {
+      "best_adaptive_k": "8",
+      "best_delta_utility": 0.0014686511297715699,
+      "best_including_static": "8"
+    },
+    "0.75": {
+      "best_adaptive_k": "4",
+      "best_delta_utility": 0.010746328762053725,
+      "best_including_static": "4"
+    },
+    "1.0": {
+      "best_adaptive_k": "1",
+      "best_delta_utility": 0.0015066952228680597,
+      "best_including_static": "1"
+    }
+  },
+  "primary_diagnosis": "K_SELECTION_MISMATCH",
+  "recommendation_count": 1,
+  "recommended_next_experiment": "fixed-k replication with the strongest cross-dataset diagnostic k on a newly reserved untouched confirmation set",
+  "secondary_evidence": {
+    "qualifying_k": [
+      "12"
+    ]
+  },
+  "status": "COMPLETE"
+}

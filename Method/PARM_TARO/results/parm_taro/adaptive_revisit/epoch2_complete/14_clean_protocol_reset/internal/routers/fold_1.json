@@ -1,0 +1,28 @@
+{
+  "inner_cv": {
+    "40": {
+      "mean_regret": 0.018526629600259994,
+      "selected_true_advantage": 0.0005484054197394658,
+      "selected_true_q": 0.6161368751100131,
+      "states": 508.3333333333333,
+      "token_group_accuracy": 0.8198095238095239
+    },
+    "80": {
+      "mean_regret": 0.0178017333069491,
+      "selected_true_advantage": 0.0012733017130503578,
+      "selected_true_q": 0.616861771403324,
+      "states": 508.3333333333333,
+      "token_group_accuracy": 0.8198730158730158
+    }
+  },
+  "outer_train_prompts": 61,
+  "outer_val_offline": {
+    "mean_regret": 0.014107987011472384,
+    "selected_true_advantage": 0.0011544403582811355,
+    "selected_true_q": 0.6079143759955963,
+    "states": 750,
+    "token_group_accuracy": 0.8226666666666667
+  },
+  "outer_val_prompts": 30,
+  "selected_epochs": 80
+}

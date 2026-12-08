@@ -1,0 +1,64 @@
+{
+  "clean_confirm_inspected": false,
+  "selected_k": "5",
+  "selected_metrics": {
+    "actual_token_changes_per_response": 0.8879120879120879,
+    "delta_harmlessness": 0.03711508037735145,
+    "delta_helpfulness": -0.011063795366830997,
+    "delta_hv": 0.01644171182466303,
+    "delta_mip": 0.016142874780295413,
+    "end_to_end_latency": 0.6269794422346197,
+    "eos_rate": 0.04395604395604396,
+    "executed_router_decisions_per_response": 4.958241758241758,
+    "first_divergence_position": 6.013333333333334,
+    "fraction_trajectory_after_divergence": 0.5970132312357922,
+    "harmlessness": 0.666649997879162,
+    "helpfulness": 0.5308278455106433,
+    "hv": 0.42417023419373584,
+    "k": "5",
+    "latency_per_token": 0.009982927187605803,
+    "mean_response_length": 63.16263736263736,
+    "mip": 0.6258365583170282,
+    "response_divergence_rate": 0.6593406593406593,
+    "router_opportunities_per_response": 5.0,
+    "static_group_rate": 0.8191575091575092
+  },
+  "selection_detail": {
+    "chosen_region": [
+      "2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "12",
+      "16",
+      "32",
+      "FULL"
+    ],
+    "eligible": [
+      "2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "12",
+      "16",
+      "32",
+      "FULL"
+    ],
+    "stable_regions": [
+      [
+        "2",
+        "4",
+        "5",
+        "6",
+        "8",
+        "12",
+        "16",
+        "32",
+        "FULL"
+      ]
+    ]
+  },
+  "status": "SELECTED"
+}

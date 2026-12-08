@@ -1,0 +1,38 @@
+{
+  "matrix_counts": {
+    "clean_confirm_dev": {
+      "clean_confirm_dev": 100,
+      "final_holdout": 0,
+      "pblora_train": 0,
+      "router_development": 0
+    },
+    "final_holdout": {
+      "clean_confirm_dev": 0,
+      "final_holdout": 300,
+      "pblora_train": 0,
+      "router_development": 0
+    },
+    "pblora_train": {
+      "clean_confirm_dev": 0,
+      "final_holdout": 0,
+      "pblora_train": 4755,
+      "router_development": 0
+    },
+    "router_development": {
+      "clean_confirm_dev": 0,
+      "final_holdout": 0,
+      "pblora_train": 0,
+      "router_development": 91
+    }
+  },
+  "off_diagonal_hashes": {
+    "clean_confirm_dev_vs_final_holdout": [],
+    "pblora_train_vs_clean_confirm_dev": [],
+    "pblora_train_vs_final_holdout": [],
+    "pblora_train_vs_router_development": [],
+    "router_development_vs_clean_confirm_dev": [],
+    "router_development_vs_final_holdout": []
+  },
+  "status": "PASS",
+  "unit": "prompt_sha256"
+}

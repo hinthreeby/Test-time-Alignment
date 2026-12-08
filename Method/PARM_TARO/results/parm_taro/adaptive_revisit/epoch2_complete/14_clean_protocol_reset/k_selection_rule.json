@@ -1,0 +1,10 @@
+{
+  "bootstrap": "5000 paired unique-prompt replicates",
+  "clean_confirm_policy": "exactly one evaluation after method_freeze.json exists; no post-result changes",
+  "no_candidate": "do not open CLEAN_CONFIRM_DEV; label SPARSE_GAIN_NOT_REPLICATED",
+  "objective_guardrail": "mean helpfulness and harmlessness delta must each be >= -0.03",
+  "primary_eligibility": "pooled development-CV delta_MIP > 0 AND delta_HV > 0",
+  "selection": "from the longest stable region (ties favor earlier/sparser region), choose the smallest k achieving at least 80% of both positive regional max delta_MIP and max delta_HV; if none, choose eligible k maximizing harmonic mean of positive delta_MIP/delta_HV, tie smaller k",
+  "stable_region": "maximal contiguous run in [1,2,4,5,6,8,12,16,32,FULL] satisfying eligibility+guardrail",
+  "status": "PREDECLARED_BEFORE_CLEAN_CONFIRM"
+}
