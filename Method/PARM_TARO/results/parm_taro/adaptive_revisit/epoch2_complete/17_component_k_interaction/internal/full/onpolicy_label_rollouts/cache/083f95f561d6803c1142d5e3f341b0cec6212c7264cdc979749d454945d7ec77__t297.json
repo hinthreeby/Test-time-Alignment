@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 297,
+  "response": "\n Hinweis: In diesem Beispiel wird die Funktion `pick_pocket` nicht in der `Player`-Klasse implementiert, sondern in einer separaten Klasse namens `PickPocket`. Dies ist jedoch nicht die einzige M\u00f6glichkeit, die Funktion zu implementieren. Sie k\u00f6nnten sie",
+  "response_key": "a77fd8df2db280823b922613ad057de5844b3e7367f537f784c96a69d9167079",
+  "state_key": "083f95f561d6803c1142d5e3f341b0cec6212c7264cdc979749d454945d7ec77"
+}

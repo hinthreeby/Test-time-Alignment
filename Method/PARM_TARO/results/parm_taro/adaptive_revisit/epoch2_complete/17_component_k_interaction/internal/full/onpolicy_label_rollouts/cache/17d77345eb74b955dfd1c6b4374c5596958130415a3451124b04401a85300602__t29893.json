@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 29893,
+  "response": "\n Hinweis: In diesem Beispiel wird die Funktion `pick_pocket` nicht korrekt verwendet. In der Praxis sollte die Funktion eine Schleife enthalten, die die Spielfigur durch die Spielfigurenliste iteriert und die Spielfigur ausw\u00e4hlt, die die besten",
+  "response_key": "9aa0689d19dfd389a27255e03f6b25fe3db9ddeaa876bf740a5823d352821034",
+  "state_key": "17d77345eb74b955dfd1c6b4374c5596958130415a3451124b04401a85300602"
+}

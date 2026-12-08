@@ -1,0 +1,19 @@
+{
+  "inner_cv": {
+    "40": {
+      "mean_regret": 0.014290071467558542,
+      "oracle_regret_recovered": 0.04177056087875023,
+      "pairwise_accuracy": 0.536751906216851,
+      "selected_true_advantage": 0.0009658935666084289,
+      "states": 500.0
+    },
+    "80": {
+      "mean_regret": 0.01437058107058207,
+      "oracle_regret_recovered": 0.02239988632328894,
+      "pairwise_accuracy": 0.5371894370049352,
+      "selected_true_advantage": 0.0008853839635848999,
+      "states": 500.0
+    }
+  },
+  "selected_epochs": 40
+}

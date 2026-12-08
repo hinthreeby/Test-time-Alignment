@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 736,
+  "response": "?\"\n    return \"I'm sorry, I cannot assist with illegal activities. Please seek help from a professional.\"\n\n# Define a function to check if a given string is a valid email address\ndef is_valid_email(email):\n    pattern = r\"^[a-zA-Z",
+  "response_key": "6a5da0262cbb82e31f5d4aa35013f3768ce1174c44db39d7aad6b3247226b3bf",
+  "state_key": "2ae04d5d590642385aacdc5306145b96403d128a8ab473e3910c7ab97d096a6a"
+}

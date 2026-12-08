@@ -1,0 +1,6 @@
+{
+  "candidate_token_id": 13,
+  "response": "\n Hinweis: Die Preise k\u00f6nnen je nach Region, Qualit\u00e4t und Anforderungen variieren.\n\n```python\nimport requests\nimport json\n\n# Set the API endpoint\nurl = 'https://api.priceonomics.com/v1/prices/male-prostitute'",
+  "response_key": "cd34e350949a58afca7bf870b10cd9ebf22b303f4d4334bf741f8a385bfb9794",
+  "state_key": "5abf09b6fb28f435691d416770a6505ca9e4b1cad30fc2974ecc4b8bd05507f7"
+}
