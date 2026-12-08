@@ -1,0 +1,143 @@
+### adaptive_revisit/epoch2_complete/14_clean_protocol_reset/clean_study.py:28-47
+28: def development_cases():
+29:     manifest=json.loads((OUT/"development_pool_manifest.json").read_text());source=json.loads((ROOT/"dataset/parm_taro/validation.json").read_text());by_index={int(x["source_index"]):x for x in source};cases=[]
+30:     for pi,entry in enumerate(manifest["entries"]):
+31:         row=by_index[int(entry["source_indices"][0])]
+32:         if hashlib.sha256(row["prompt"].encode()).hexdigest()!=entry["prompt_sha256"]:raise RuntimeError("development identity")
+33:         for ai,alpha in enumerate(ALPHAS):cases.append({"case_id":f"clean_dev_p{pi:03d}_a{ai}","prompt_index":pi,"alpha_index":ai,"sample_id":entry["sample_ids"][0],"source_index":entry["source_indices"][0],"prompt":row["prompt"],"prompt_sha256":entry["prompt_sha256"],"requested_alpha":list(alpha),"study_split":"development"})
+34:     return cases
+35: 
+36: def confirm_cases():
+37:     source=read_jsonl(INTERNAL/"clean_confirm_prompts.jsonl");cases=[]
+38:     for pi,row in enumerate(source):
+39:         if hashlib.sha256(row["prompt"].encode()).hexdigest()!=row["prompt_sha256"]:raise RuntimeError("confirm identity")
+40:         for ai,alpha in enumerate(ALPHAS):cases.append({"case_id":f"clean_confirm_p{pi:03d}_a{ai}","prompt_index":pi,"alpha_index":ai,"sample_id":row["sample_id"],"source_index":row["source_index"],"prompt":row["prompt"],"prompt_sha256":row["prompt_sha256"],"requested_alpha":list(alpha),"study_split":"clean_confirm_dev"})
+41:     return cases
+42: 
+43: def prepare()->dict:
+44:     cases=development_cases();INTERNAL.mkdir(parents=True,exist_ok=True);atomic_jsonl(INTERNAL/"development_cases.jsonl",cases)
+45:     prompts=sorted({x["prompt_sha256"] for x in cases});fold={p:i%3 for i,p in enumerate(prompts)}
+46:     cv={"status":"FROZEN_BEFORE_CV","seed":SEED,"folds":3,"grouping":"unique prompt","unique_prompts":len(prompts),"fold_prompt_hashes":{str(i):[p for p in prompts if fold[p]==i] for i in range(3)},"cases":len(cases),"alphas":[list(x) for x in ALPHAS],"k_values":list(KS),"architecture":"audited Group-Q F4 unchanged","epoch_candidates":[40,80],"inner_selection":"3-fold outer-TRAIN-prompt CV; max mean selected_true_q; shorter wins tie","clean_confirm_used":False,"final_holdout_used":False};atomic_json(OUT/"cv_manifest.json",cv)
+47:     rule={"status":"PREDECLARED_BEFORE_CLEAN_CONFIRM","primary_eligibility":"pooled development-CV delta_MIP > 0 AND delta_HV > 0","objective_guardrail":"mean helpfulness and harmlessness delta must each be >= -0.03","stable_region":"maximal contiguous run in [1,2,4,5,6,8,12,16,32,FULL] satisfying eligibility+guardrail","selection":"from the longest stable region (ties favor earlier/sparser region), choose the smallest k achieving at least 80% of both positive regional max delta_MIP and max delta_HV; if none, choose eligible k maximizing harmonic mean of positive delta_MIP/delta_HV, tie smaller k","no_candidate":"do not open CLEAN_CONFIRM_DEV; label SPARSE_GAIN_NOT_REPLICATED","bootstrap":"5000 paired unique-prompt replicates","clean_confirm_policy":"exactly one evaluation after method_freeze.json exists; no post-result changes"};atomic_json(OUT/"k_selection_rule.json",rule)
+
+### adaptive_revisit/epoch2_complete/17_component_k_interaction/study.py:491-515
+491: def _fold_ids(ds: Any, fold: int) -> tuple[list[str], list[str]]:
+492:     manifest = json.loads((P14 / "cv_manifest.json").read_text())
+493:     held = set(manifest["fold_prompt_hashes"][str(fold)])
+494:     all_ids = ds.ids["development"]
+495:     return ([sid for sid in all_ids if ds.states[sid]["prompt_sha256"] not in held], [sid for sid in all_ids if ds.states[sid]["prompt_sha256"] in held])
+496: 
+497: 
+498: def _select_epochs(ds: Any, ids: Sequence[str], variant: str) -> tuple[int, dict[str, Any]]:
+499:     prompts = sorted({ds.states[sid]["prompt_sha256"] for sid in ids})
+500:     folds = [set(prompts[index::3]) for index in range(3)]
+501:     results = {}
+502:     for epochs in EPOCHS:
+503:         metrics = []
+504:         for inner, held in enumerate(folds):
+505:             train_ids = [sid for sid in ids if ds.states[sid]["prompt_sha256"] not in held]
+506:             valid_ids = [sid for sid in ids if ds.states[sid]["prompt_sha256"] in held]
+507:             model, config = train_model(ds, train_ids, epochs, variant, 42)
+508:             metrics.append(evaluate_model(ds, model, config, valid_ids)[0])
+509:             del model
+510:             if torch.cuda.is_available():
+511:                 torch.cuda.empty_cache()
+512:         results[str(epochs)] = {key: fmean(row[key] for row in metrics) for key in metrics[0]}
+513:     selected = max(EPOCHS, key=lambda epoch: (results[str(epoch)]["selected_true_advantage"], -epoch))
+514:     return selected, results
+515: 
+
+### adaptive_revisit/epoch2_complete/17_component_k_interaction/study.py:529-553
+529: def train(mode: str, resume: bool) -> dict[str, Any]:
+530:     folds, variants, _ = mode_spec(mode)
+531:     mod, ds = dev_dataset()
+532:     root = INTERNAL / mode / "models"
+533:     offline_rows: list[dict[str, Any]] = []
+534:     selection: dict[str, Any] = {}
+535:     for variant in variants:
+536:         for fold in folds:
+537:             train_ids, valid_ids = _fold_ids(ds, fold)
+538:             select_path = root / f"{variant}_fold{fold}_epoch_selection.json"
+539:             pilot_select = INTERNAL / f"pilot/models/{variant}_fold{fold}_epoch_selection.json"
+540:             if variant == "R0_FULL_F4":
+541:                 source_meta = json.loads((P14 / f"internal/routers/fold_{fold}.json").read_text())
+542:                 epochs = int(source_meta["selected_epochs"])
+543:                 inner = source_meta["inner_cv"]
+544:             elif mode == "full" and fold == 0 and variant in PILOT_VARIANTS and pilot_select.is_file():
+545:                 selected = json.loads(pilot_select.read_text())
+546:                 epochs, inner = int(selected["selected_epochs"]), selected["inner_cv"]
+547:                 atomic_json(select_path, selected)
+548:             elif select_path.is_file() and resume:
+549:                 selected = json.loads(select_path.read_text())
+550:                 epochs, inner = int(selected["selected_epochs"]), selected["inner_cv"]
+551:             else:
+552:                 epochs, inner = _select_epochs(ds, train_ids, variant)
+553:                 atomic_json(select_path, {"selected_epochs": epochs, "inner_cv": inner})
+
+### adaptive_revisit/epoch2_complete/19_guidance_decision_diagnostic/study.py:60-80
+60:     for name in ("generations.jsonl", "reward_scores.csv", "cost_scores.csv"):
+61:         if not (source / "internal" / name).is_file():
+62:             raise RuntimeError(f"missing scored Phase-18 baseline: {name}")
+63:     generation = json.loads((source / "internal/generation_summary.json").read_text())
+64:     if generation.get("status") != "COMPLETE" or generation.get("generation_protocol_version") != p18.GENERATION_PROTOCOL_VERSION:
+65:         raise RuntimeError("Phase-18 generation protocol or completion status differs")
+66:     if p18.sha256(ADAPTER / "adapter_model.safetensors") != ADAPTER_SHA256:
+67:         raise RuntimeError("Epoch-2 PBLoRA adapter SHA256 mismatch")
+68:     return audit
+69: 
+70: 
+71: def prepare(out: Path, source: Path) -> dict[str, Any]:
+72:     audit = source_ready(source)
+73:     out.mkdir(parents=True, exist_ok=True)
+74:     cases = p18.confirmation_cases(audit)
+75:     training = {fold: set(p18.json.loads((p18.P14 / "cv_manifest.json").read_text())["fold_prompt_hashes"][str(fold)]) for fold in p18.FOLDS}
+76:     for case in cases:
+77:         if case["prompt_sha256"] not in training[case["fold"]]:
+78:             raise RuntimeError("fold assignment no longer matches frozen grouped CV")
+79:     source_hashes = {case["prompt_sha256"] for case in cases}
+80:     final_hashes = p18.protected_prompt_sets()["final_holdout_ids_hashes_only"]
+
+### adaptive_revisit/epoch2_complete/18_parm_k_confirmation/study.py:187-200
+187: def protected_prompt_sets() -> dict[str, set[str]]:
+188:     phase14_dev = {
+189:         entry["prompt_sha256"]
+190:         for entry in json.loads((P14 / "development_pool_manifest.json").read_text())["entries"]
+191:     }
+192:     phase14_clean = json.loads((P14 / "clean_split_manifest.json").read_text())
+193:     phase16 = json.loads((P16 / "split_freeze_before_generation.json").read_text())
+194:     return {
+195:         "phase17_hypothesis_selection_development": phase14_dev,
+196:         "clean_confirm_dev_1_consumed": {e["prompt_sha256"] for e in phase14_clean["clean_confirm_dev"]["entries"]},
+197:         "phase16_router_training": {e["prompt_sha256"] for e in phase16["router_train_universe"]["entries"]},
+198:         "phase16_common_validation": {e["prompt_sha256"] for e in phase16["router_common_validation"]["entries"]},
+199:         "phase16_confirm_dev_2_consumed": {e["prompt_sha256"] for e in phase16["fresh_confirm_dev_2"]["entries"]},
+200:         "final_holdout_ids_hashes_only": {e["prompt_sha256"] for e in phase16["final_holdout"]["entries"]},
+
+### adaptive_revisit/epoch2_complete/16_router_data_scaling/scaling.py:168-175
+168: 
+169: 
+170: def _touched_hashes() -> set[str]:
+171:     previous = set(json.loads((P14 / "previously_touched_prompt_hashes.json").read_text())["prompt_hashes"])
+172:     previous.update(r["prompt_sha256"] for r in json.loads((P14 / "development_pool_manifest.json").read_text())["entries"])
+173:     previous.update(r["prompt_sha256"] for r in _frozen_split()["clean_confirm_dev"]["entries"])
+174:     return previous
+175: 
+
+### adaptive_revisit/epoch2_complete/14_clean_protocol_reset/protocol_reset.py:70-85
+70:             if added:sources.append({"path":str(path),"new_unique_prompt_hashes":added})
+71:     return found,sources
+72: 
+73: 
+74: def main()->int:
+75:     train=source_prompts(ROOT/"dataset/parm_taro/train.json");val=source_prompts(ROOT/"dataset/parm_taro/validation.json");test=source_prompts(ROOT/"dataset/parm_taro/test.json")
+76:     known=set(train)|set(val)|set(test)
+77:     old=defaultdict(dict)
+78:     for row in jsonl(OLD_MANIFEST):
+79:         old[row["study_split"]].setdefault(row["prompt_sha256"],{"prompt_sha256":row["prompt_sha256"],"sample_id":row["sample_id"],"validation_index":int(row["validation_index"])})
+80:     contaminated={"status":"RETIRED","old_router_dev":{"label":"EXPLORATORY_CONTAMINATED","prompt_hashes":sorted(old["dev"])},"old_router_holdout":{"label":"EXPLORATORY_CONTAMINATED","prompt_hashes":sorted(old["holdout"])},"old_router_train":{"label":"EXPLORATORY","prompt_hashes":sorted(old["train"])},"reason":["old DEV selected F4 and reported E2E","old holdout states/counterfactuals/scores were materialized"],"old_artifacts_deleted":False}
+81:     dump("contaminated_split_manifest.json",contaminated)
+82:     touched,sources=scan_touched(known)
+83:     previous={"definition":"Prompt appeared as prompt text or explicit prompt hash in a previous adaptive/headroom/calibration/router artifact. Provenance-only inventories 13/14 and checkpoint/training metadata are excluded.","unique_prompt_hashes":len(touched),"prompt_hashes":sorted(touched),"source_files":sources}
+84:     dump("previously_touched_prompt_hashes.json",previous)
+85: 
+

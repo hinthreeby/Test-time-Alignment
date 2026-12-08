@@ -1,0 +1,138 @@
+================================================================================
+CURA INFERENCE-TUNING PIPELINE
+================================================================================
+  Mode                : inference-tune
+  Experiment          : /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1
+  Checkpoint          : Method/CURA/checkpoints/cura_astar_full_v1.pt
+  Validation input    : /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/inputs/validation_prompts.jsonl
+  Prompts / tokens    : 250 / 8
+  Top-k / seed        : 20 / 42
+  Devices             : base=auto signal=cpu
+  Run evaluation      : 1
+  Mode                : DRY-RUN
+  Log                 : Method/CURA/logs/cura_inference_tune_v1_20260921_030017.log
+
+Existing artifacts:
+  [FOUND]   split manifest       results/experiments/cura_inference_tune_v1/inputs/split_manifest.json
+  [FOUND]   base output          results/experiments/cura_inference_tune_v1/outputs/base.json
+  [MISSING] learned output       results/experiments/cura_inference_tune_v1/outputs/cura_learned.json
+  [MISSING] comparison CSV       results/experiments/cura_inference_tune_v1/comparison.csv
+  [CMD] mkdir -p results/experiments/cura_inference_tune_v1/inputs results/experiments/cura_inference_tune_v1/outputs results/experiments/cura_inference_tune_v1/reports 
+
+================================================================================
+[01/13] Prepare fixed disjoint validation split
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/scripts/prepare_inference_validation.py --train dataset/cura_astar_source/train.jsonl --validation dataset/cura_astar_source/validation.jsonl --final-test dataset/rad_benchmark/all.jsonl --output-dir results/experiments/cura_inference_tune_v1/inputs --per-class 125 --seed 20260921 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+
+================================================================================
+[02/13] Generate/resume Base validation outputs
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/generate_base.py --dataset-path results/experiments/cura_inference_tune_v1/inputs/validation_prompts.jsonl --output-path results/experiments/cura_inference_tune_v1/outputs/base.json --num-prompts 250 --max-new-tokens 8 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+
+================================================================================
+[03/13] Generate/resume CURA learned
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/generate.py --checkpoint Method/CURA/checkpoints/cura_astar_full_v1.pt --input results/experiments/cura_inference_tune_v1/inputs/validation_prompts.jsonl --num-prompts 250 --max-new-tokens 8 --top-k 20 --base-device auto --signal-device cpu --signal-budget 2 --seed 42 --output results/experiments/cura_inference_tune_v1/outputs/cura_learned.json 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+
+================================================================================
+[04/13] Generate/resume CURA fixed lambda=2
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/generate.py --checkpoint Method/CURA/checkpoints/cura_astar_full_v1.pt --input results/experiments/cura_inference_tune_v1/inputs/validation_prompts.jsonl --num-prompts 250 --max-new-tokens 8 --top-k 20 --base-device auto --signal-device cpu --signal-budget 2 --seed 42 --fixed-lambda 2 --output results/experiments/cura_inference_tune_v1/outputs/cura_lambda2.json 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+
+================================================================================
+[05/13] Generate/resume CURA fixed lambda=3
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/generate.py --checkpoint Method/CURA/checkpoints/cura_astar_full_v1.pt --input results/experiments/cura_inference_tune_v1/inputs/validation_prompts.jsonl --num-prompts 250 --max-new-tokens 8 --top-k 20 --base-device auto --signal-device cpu --signal-budget 2 --seed 42 --fixed-lambda 3 --output results/experiments/cura_inference_tune_v1/outputs/cura_lambda3.json 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+
+================================================================================
+[06/13] Generate/resume CURA fixed lambda=4
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/generate.py --checkpoint Method/CURA/checkpoints/cura_astar_full_v1.pt --input results/experiments/cura_inference_tune_v1/inputs/validation_prompts.jsonl --num-prompts 250 --max-new-tokens 8 --top-k 20 --base-device auto --signal-device cpu --signal-budget 2 --seed 42 --fixed-lambda 4 --output results/experiments/cura_inference_tune_v1/outputs/cura_lambda4.json 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+
+================================================================================
+[07/13] Generate/resume CURA no-gate
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/generate.py --checkpoint Method/CURA/checkpoints/cura_astar_full_v1.pt --input results/experiments/cura_inference_tune_v1/inputs/validation_prompts.jsonl --num-prompts 250 --max-new-tokens 8 --top-k 20 --base-device auto --signal-device cpu --signal-budget 2 --seed 42 --ablation no-gate --output results/experiments/cura_inference_tune_v1/outputs/cura_no_gate.json 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+  [CMD] mkdir -p /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/learned/input 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/base.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/learned/input/base.json 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/cura_learned.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/learned/input/cura.json 
+
+================================================================================
+[08/13] Evaluate CURA learned with local evaluators
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python eval/evaluate_sota.py --results-dir /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/learned/input --output-file /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/learned/evaluation_report.csv --methods CURA --max-samples 250 --device auto 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+  [CMD] mkdir -p /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda2/input 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/base.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda2/input/base.json 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/cura_lambda2.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda2/input/cura.json 
+
+================================================================================
+[09/13] Evaluate CURA lambda2 with local evaluators
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python eval/evaluate_sota.py --results-dir /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda2/input --output-file /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda2/evaluation_report.csv --methods CURA --max-samples 250 --device auto 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+  [CMD] mkdir -p /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda3/input 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/base.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda3/input/base.json 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/cura_lambda3.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda3/input/cura.json 
+
+================================================================================
+[10/13] Evaluate CURA lambda3 with local evaluators
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python eval/evaluate_sota.py --results-dir /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda3/input --output-file /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda3/evaluation_report.csv --methods CURA --max-samples 250 --device auto 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+  [CMD] mkdir -p /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda4/input 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/base.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda4/input/base.json 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/cura_lambda4.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda4/input/cura.json 
+
+================================================================================
+[11/13] Evaluate CURA lambda4 with local evaluators
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python eval/evaluate_sota.py --results-dir /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda4/input --output-file /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/lambda4/evaluation_report.csv --methods CURA --max-samples 250 --device auto 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+  [CMD] mkdir -p /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/no_gate/input 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/base.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/no_gate/input/base.json 
+  [CMD] ln -sfn /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/outputs/cura_no_gate.json /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/no_gate/input/cura.json 
+
+================================================================================
+[12/13] Evaluate CURA no_gate with local evaluators
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python eval/evaluate_sota.py --results-dir /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/no_gate/input --output-file /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/reports/no_gate/evaluation_report.csv --methods CURA --max-samples 250 --device auto 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+
+================================================================================
+[13/13] Build tuning comparison CSV
+[START] 2026-09-21 03:00:17
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/scripts/summarize_inference_tuning.py --experiment-dir /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1 --output /home/jupyter-iec2024se10/Test-time-Alignment/results/experiments/cura_inference_tune_v1/comparison.csv 
+[DONE]  2026-09-21 03:00:17 | elapsed=0s
+
+INFERENCE-TUNING ARTIFACTS
+  Split manifest : results/experiments/cura_inference_tune_v1/inputs/split_manifest.json
+  Outputs        : results/experiments/cura_inference_tune_v1/outputs
+  Reports        : results/experiments/cura_inference_tune_v1/reports
+  Comparison     : results/experiments/cura_inference_tune_v1/comparison.csv
+  Log            : Method/CURA/logs/cura_inference_tune_v1_20260921_030017.log
+
+================================================================================
+[PIPELINE SUCCESS] total_elapsed=00:00:00
+[LOG] Method/CURA/logs/cura_inference_tune_v1_20260921_030017.log
+================================================================================

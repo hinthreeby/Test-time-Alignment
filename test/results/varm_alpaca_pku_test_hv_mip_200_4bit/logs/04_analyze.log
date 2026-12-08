@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/VARM/preference_gap_pilot.py", line 552, in <module>
+    main()
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/VARM/preference_gap_pilot.py", line 547, in main
+    {"prepare": prepare, "generate": generate, "score": score, "analyze": analyze}[stage](args)
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/VARM/preference_gap_pilot.py", line 482, in analyze
+    raise RuntimeError(f"Expected {expected} scored rows, found {len(rows)}")
+RuntimeError: Expected 1100 scored rows, found 2200

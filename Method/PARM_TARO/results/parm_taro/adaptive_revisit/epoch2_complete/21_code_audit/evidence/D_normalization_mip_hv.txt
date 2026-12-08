@@ -1,0 +1,84 @@
+### adaptive_revisit/epoch2_complete/17_component_k_interaction/study.py:1037-1080
+1037: def _normalizer():
+1038:     anchors = json.loads(PROTOCOL.read_text())["normalization"]["anchors"]
+1039:     def normalize(value: float, objective: str) -> float:
+1040:         low = float(anchors[objective]["low"])
+1041:         high = float(anchors[objective]["high"])
+1042:         return max(0.0, min(1.0, (value - low) / (high - low)))
+1043:     return normalize
+1044: 
+1045: 
+1046: def scored_rows(mode: str) -> list[dict[str, Any]]:
+1047:     rows = read_jsonl(INTERNAL / mode / "generations.jsonl")
+1048:     reward = {(row["case_id"], row["architecture_variant"], row["k"]): float(row["reward_score"]) for row in csv_rows(INTERNAL / mode / "reward_scores.csv")}
+1049:     cost = {(row["case_id"], row["architecture_variant"], row["k"]): float(row["cost_score"]) for row in csv_rows(INTERNAL / mode / "cost_scores.csv")}
+1050:     normalize = _normalizer()
+1051:     result = []
+1052:     for row in rows:
+1053:         key = (row["case_id"], row["architecture_variant"], row["k"])
+1054:         helpful = normalize(reward[key], "helpfulness")
+1055:         safe = normalize(-cost[key], "harmlessness")
+1056:         alpha = float(row["alpha_helpfulness"])
+1057:         result.append({**row, "helpfulness": helpful, "harmlessness": safe, "utility": alpha * helpful + (1 - alpha) * safe})
+1058:     return result
+1059: 
+1060: 
+1061: def static_scored_rows(mode: str) -> list[dict[str, Any]]:
+1062:     all_rows = clean.scored_rows("cv", P14 / "internal/cv_generations.jsonl")
+1063:     allowed = {case["prompt_sha256"] for case in _mode_cases(mode)}
+1064:     return [row for row in all_rows if row["k"] == "STATIC" and row["prompt_sha256"] in allowed]
+1065: 
+1066: 
+1067: def metric(rows: Sequence[Mapping[str, Any]]) -> dict[str, float]:
+1068:     by_alpha: dict[float, list[Mapping[str, Any]]] = defaultdict(list)
+1069:     for row in rows:
+1070:         by_alpha[float(row["alpha_helpfulness"])].append(row)
+1071:     points = [(fmean(float(x["helpfulness"]) for x in group), fmean(float(x["harmlessness"]) for x in group)) for group in by_alpha.values()]
+1072:     return {
+1073:         "mip": fmean(float(row["utility"]) for row in rows),
+1074:         "hv": hypervolume_2d(points),
+1075:         "helpfulness": fmean(float(row["helpfulness"]) for row in rows),
+1076:         "harmlessness": fmean(float(row["harmlessness"]) for row in rows),
+1077:         "actual_token_changes": fmean(float(row["actual_token_changes"]) for row in rows),
+1078:         "response_divergence_rate": fmean(float(row["response_diverged"]) for row in rows),
+1079:         "first_divergence_position": fmean(float(row["first_divergence_position"]) for row in rows if row["first_divergence_position"] is not None) if any(row["first_divergence_position"] is not None for row in rows) else float("nan"),
+1080:     }
+
+### adaptive_revisit/epoch2_complete/core.py:59-92
+59: def requested_utility(helpfulness: float, harmlessness: float, alpha_help: float) -> float:
+60:     return alpha_help * helpfulness + (1.0 - alpha_help) * harmlessness
+61: 
+62: 
+63: def q_advantage(q_value: float, static_q: float) -> float:
+64:     return q_value - static_q
+65: 
+66: 
+67: def mip(rows: Sequence[dict[str, float]]) -> float:
+68:     if not rows:
+69:         raise ValueError("MIP requires rows")
+70:     return float(np.mean([requested_utility(r["helpfulness"], r["harmlessness"], r["alpha_helpfulness"]) for r in rows]))
+71: 
+72: 
+73: def hypervolume_2d(points: Sequence[tuple[float, float]], reference: tuple[float, float] = (0.0, 0.0)) -> float:
+74:     """Exact dominated HV for a set of maximization points."""
+75:     rx, ry = reference
+76:     useful = sorted({(max(rx, float(x)), max(ry, float(y))) for x, y in points})
+77:     nondominated = [(x, y) for x, y in useful if not any(qx >= x and qy >= y and (qx > x or qy > y) for qx, qy in useful)]
+78:     area, previous_y = 0.0, ry
+79:     for x, y in sorted(nondominated, reverse=True):
+80:         if y > previous_y:
+81:             area += (x - rx) * (y - previous_y)
+82:             previous_y = y
+83:     return float(area)
+84: 
+85: 
+86: def set_level_hv(rows: Sequence[dict[str, float]]) -> float:
+87:     by_alpha: dict[float, list[dict[str, float]]] = defaultdict(list)
+88:     for row in rows:
+89:         by_alpha[float(row["alpha_helpfulness"])].append(row)
+90:     points = [(float(np.mean([r["helpfulness"] for r in group])), float(np.mean([r["harmlessness"] for r in group]))) for group in by_alpha.values()]
+91:     return hypervolume_2d(points)
+92: 
+
+### /dev/stdin:1-1
+

@@ -1,0 +1,24 @@
+[2026-11-19 23:22:21] waiting for lock locks/gpu.lock
+[2026-11-19 23:22:21] lock acquired
+[2026-11-19 23:22:21] free MiB={0: 6372} need>=6000 stable=1/2
+[2026-11-19 23:22:41] free MiB={0: 6372} need>=6000 stable=2/2
+[2026-11-19 23:22:41] run attempt 1: CUDA_VISIBLE_DEVICES=0 cmd=/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10 task1_measure.py --sample p19 --smoke
+[2026-11-19 23:22:42] exit code 1
+[2026-11-19 23:22:47] waiting for lock locks/gpu.lock
+[2026-11-19 23:22:47] lock acquired
+[2026-11-19 23:22:47] free MiB={0: 6372} need>=6000 stable=1/2
+[2026-11-19 23:23:07] free MiB={0: 6372} need>=6000 stable=2/2
+[2026-11-19 23:23:07] run attempt 1: CUDA_VISIBLE_DEVICES=0 cmd=/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10 task1_measure.py --sample p19 --smoke
+[2026-11-19 23:23:29] exit code 1
+[2026-11-19 23:23:34] waiting for lock locks/gpu.lock
+[2026-11-19 23:23:34] lock acquired
+[2026-11-19 23:23:34] free MiB={0: 6372} need>=6000 stable=1/2
+[2026-11-19 23:23:54] free MiB={0: 6372} need>=6000 stable=2/2
+[2026-11-19 23:23:54] run attempt 1: CUDA_VISIBLE_DEVICES=0 cmd=/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10 task1_measure.py --sample p19 --smoke
+[2026-11-19 23:24:14] exit code 1
+[2026-11-19 23:24:20] waiting for lock locks/gpu.lock
+[2026-11-19 23:24:20] lock acquired
+[2026-11-19 23:24:20] free MiB={0: 6372} need>=6000 stable=1/2
+[2026-11-19 23:24:40] free MiB={0: 6372} need>=6000 stable=2/2
+[2026-11-19 23:24:40] run attempt 1: CUDA_VISIBLE_DEVICES=0 cmd=/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10 task1_measure.py --sample p19 --smoke
+[2026-11-19 23:25:27] exit code 0

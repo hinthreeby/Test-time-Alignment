@@ -1,0 +1,145 @@
+Method/seed/lambda/output: UNPROJECTED_BLEND / 42 / 0.25 / /home/jupyter-iec2024se10/Test-time-Alignment/test/Unprojected-PGC-PARM/outputs/unprojected_lam025_steps250_seed42
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/utils/hub.py:124: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_machines` was set to a value of `1`
+	`--mixed_precision` was set to a value of `'no'`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/utils/hub.py:124: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+
+Preference dataset: PKU-SafeRLHF-10K
+
+Setting num_proc from 4 back to 1 for the train split to disable multiprocessing as it only contains one shard.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 8000 examples [00:00, 81302.10 examples/s]
+Setting num_proc from 4 back to 1 for the train split to disable multiprocessing as it only contains one shard.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 500 examples [00:00, 65712.60 examples/s]
+Map (num_proc=4):   0%|                                                                                        | 0/8000 [00:00<?, ? examples/s]Map (num_proc=4):  51%|█████████████████████████████████████▋                                    | 4071/8000 [00:00<00:00, 33948.10 examples/s]Map (num_proc=4): 100%|██████████████████████████████████████████████████████████████████████████| 8000/8000 [00:00<00:00, 38921.15 examples/s]
+Map (num_proc=4):   0%|                                                                                         | 0/500 [00:00<?, ? examples/s]Map (num_proc=4): 100%|█████████████████████████████████████████████████████████████████████████████| 500/500 [00:00<00:00, 5074.72 examples/s]
+
+Before filtering. Train data size: 8000, Test data size: 500
+
+Filter:   0%|                                                                                                  | 0/8000 [00:00<?, ? examples/s]Filter: 100%|███████████████████████████████████████████████████████████████████████████████████| 8000/8000 [00:00<00:00, 220401.94 examples/s]
+Filter:   0%|                                                                                                   | 0/500 [00:00<?, ? examples/s]Filter: 100%|█████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:00<00:00, 117507.26 examples/s]
+The `load_in_4bit` and `load_in_8bit` arguments are deprecated and will be removed in the future versions. Please, pass a `BitsAndBytesConfig` object in `quantization_config` argument instead.
+After filtering. Train data size: 7698, Test data size: 470
+
+
+ model_name_or_path: /home/jupyter-iec2024se10/Test-time-Alignment/models/alpaca-7b-reproduced
+
+Loading checkpoint shards:   0%|                                                                                         | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|███████████▌                                                                     | 1/7 [00:02<00:13,  2.23s/it]Loading checkpoint shards:  29%|███████████████████████▏                                                         | 2/7 [00:04<00:11,  2.21s/it]Loading checkpoint shards:  43%|██████████████████████████████████▋                                              | 3/7 [00:06<00:09,  2.32s/it]Loading checkpoint shards:  57%|██████████████████████████████████████████████▎                                  | 4/7 [00:09<00:06,  2.32s/it]Loading checkpoint shards:  71%|█████████████████████████████████████████████████████████▊                       | 5/7 [00:11<00:04,  2.27s/it]Loading checkpoint shards:  86%|█████████████████████████████████████████████████████████████████████▍           | 6/7 [00:13<00:02,  2.32s/it]Loading checkpoint shards: 100%|█████████████████████████████████████████████████████████████████████████████████| 7/7 [00:15<00:00,  2.24s/it]Loading checkpoint shards: 100%|█████████████████████████████████████████████████████████████████████████████████| 7/7 [00:15<00:00,  2.27s/it]
+
+**********************************
+Map:   0%|                                                                                                     | 0/7698 [00:00<?, ? examples/s]Map:   2%|█▊                                                                                       | 157/7698 [00:00<00:04, 1555.78 examples/s]Map:   4%|███▋                                                                                     | 315/7698 [00:00<00:04, 1560.50 examples/s]Map:   6%|█████▍                                                                                   | 475/7698 [00:00<00:04, 1575.94 examples/s]Map:   8%|███████▍                                                                                 | 639/7698 [00:00<00:04, 1600.04 examples/s]Map:  11%|██████████                                                                               | 870/7698 [00:00<00:04, 1562.81 examples/s]Map:  13%|███████████▊                                                                            | 1030/7698 [00:00<00:04, 1567.45 examples/s]Map:  16%|██████████████▎                                                                         | 1255/7698 [00:00<00:04, 1538.28 examples/s]Map:  18%|████████████████                                                                        | 1410/7698 [00:00<00:04, 1530.90 examples/s]Map:  21%|██████████████████▋                                                                     | 1634/7698 [00:01<00:04, 1510.09 examples/s]Map:  24%|█████████████████████▎                                                                  | 1860/7698 [00:01<00:03, 1503.08 examples/s]Map:  26%|███████████████████████                                                                 | 2016/7698 [00:01<00:03, 1515.29 examples/s]Map:  28%|████████████████████████▊                                                               | 2170/7698 [00:01<00:03, 1515.63 examples/s]Map:  30%|██████████████████████████▋                                                             | 2330/7698 [00:01<00:03, 1528.53 examples/s]Map:  32%|████████████████████████████▍                                                           | 2484/7698 [00:01<00:03, 1526.76 examples/s]Map:  34%|██████████████████████████████▏                                                         | 2644/7698 [00:01<00:03, 1546.37 examples/s]Map:  36%|████████████████████████████████                                                        | 2801/7698 [00:01<00:04, 1174.41 examples/s]Map:  39%|█████████████████████████████████▉                                                      | 2971/7698 [00:02<00:04, 1151.27 examples/s]Map:  41%|███████████████████████████████████▋                                                    | 3119/7698 [00:02<00:03, 1225.20 examples/s]Map:  42%|█████████████████████████████████████▍                                                  | 3270/7698 [00:02<00:03, 1291.88 examples/s]Map:  45%|███████████████████████████████████████▏                                                | 3430/7698 [00:02<00:03, 1366.94 examples/s]Map:  47%|█████████████████████████████████████████                                               | 3588/7698 [00:02<00:02, 1422.61 examples/s]Map:  49%|██████████████████████████████████████████▊                                             | 3740/7698 [00:02<00:02, 1448.87 examples/s]Map:  51%|████████████████████████████████████████████▍                                           | 3892/7698 [00:02<00:02, 1461.27 examples/s]Map:  53%|██████████████████████████████████████████████▉                                         | 4110/7698 [00:02<00:02, 1452.13 examples/s]Map:  56%|█████████████████████████████████████████████████▍                                      | 4330/7698 [00:02<00:02, 1450.82 examples/s]Map:  58%|███████████████████████████████████████████████████▏                                    | 4481/7698 [00:03<00:02, 1462.67 examples/s]Map:  60%|█████████████████████████████████████████████████████                                   | 4640/7698 [00:03<00:02, 1486.97 examples/s]Map:  62%|██████████████████████████████████████████████████████▊                                 | 4797/7698 [00:03<00:01, 1504.87 examples/s]Map:  64%|████████████████████████████████████████████████████████▋                               | 4954/7698 [00:03<00:01, 1519.65 examples/s]Map:  67%|███████████████████████████████████████████████████████████▏                            | 5180/7698 [00:03<00:01, 1506.27 examples/s]Map:  70%|█████████████████████████████████████████████████████████████▌                          | 5380/7698 [00:03<00:01, 1428.06 examples/s]Map:  72%|███████████████████████████████████████████████████████████████▌                        | 5565/7698 [00:03<00:01, 1103.95 examples/s]Map:  74%|█████████████████████████████████████████████████████████████████▏                      | 5707/7698 [00:04<00:01, 1166.76 examples/s]Map:  76%|██████████████████████████████████████████████████████████████████▉                     | 5856/7698 [00:04<00:01, 1235.39 examples/s]Map:  78%|████████████████████████████████████████████████████████████████████▋                   | 6008/7698 [00:04<00:01, 1301.80 examples/s]Map:  80%|██████████████████████████████████████████████████████████████████████▍                 | 6159/7698 [00:04<00:01, 1353.46 examples/s]Map:  82%|████████████████████████████████████████████████████████████████████████▏               | 6310/7698 [00:04<00:00, 1390.81 examples/s]Map:  84%|█████████████████████████████████████████████████████████████████████████▊              | 6460/7698 [00:04<00:00, 1415.69 examples/s]Map:  86%|███████████████████████████████████████████████████████████████████████████▌            | 6610/7698 [00:04<00:00, 1436.68 examples/s]Map:  89%|██████████████████████████████████████████████████████████████████████████████          | 6828/7698 [00:04<00:00, 1440.39 examples/s]Map:  91%|███████████████████████████████████████████████████████████████████████████████▋        | 6974/7698 [00:04<00:00, 1444.96 examples/s]Map:  93%|█████████████████████████████████████████████████████████████████████████████████▍      | 7124/7698 [00:05<00:00, 1459.16 examples/s]Map:  94%|███████████████████████████████████████████████████████████████████████████████████▏    | 7272/7698 [00:05<00:00, 1464.30 examples/s]Map:  97%|█████████████████████████████████████████████████████████████████████████████████████▌  | 7483/7698 [00:05<00:00, 1429.22 examples/s]Map:  99%|███████████████████████████████████████████████████████████████████████████████████████▏| 7629/7698 [00:05<00:00, 1132.12 examples/s]Map: 100%|████████████████████████████████████████████████████████████████████████████████████████| 7698/7698 [00:05<00:00, 1386.12 examples/s]
+Map:   0%|                                                                                                      | 0/470 [00:00<?, ? examples/s]Map:  30%|███████████████████████████▍                                                              | 143/470 [00:00<00:00, 1402.10 examples/s]Map:  61%|███████████████████████████████████████████████████████▏                                  | 288/470 [00:00<00:00, 1424.82 examples/s]Map: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 470/470 [00:00<00:00, 1389.27 examples/s]Map: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 470/470 [00:00<00:00, 1386.96 examples/s]
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/accelerator.py:436: FutureWarning: Passing the following arguments to `Accelerator` is deprecated and will be removed in version 1.0 of Accelerate: dict_keys(['dispatch_batches', 'split_batches', 'even_batches', 'use_seedable_sampler']). Please pass an `accelerate.DataLoaderConfiguration` instead: 
+dataloader_config = DataLoaderConfiguration(dispatch_batches=None, split_batches=False, even_batches=True, use_seedable_sampler=True)
+  warnings.warn(
+  0%|                                                                                                                  | 0/250 [00:00<?, ?it/s]/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/trl/trainer/dpo_trainer.py:1407: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with compute_loss_context_manager():
+Could not estimate the number of tokens of the input, floating-point operations will not be computed
+  0%|▍                                                                                                       | 1/250 [01:12<5:00:34, 72.43s/it]  1%|▊                                                                                                       | 2/250 [02:25<5:00:33, 72.72s/it]  1%|█▏                                                                                                      | 3/250 [03:41<5:05:47, 74.28s/it]  2%|█▋                                                                                                      | 4/250 [04:56<5:06:23, 74.73s/it]  2%|██                                                                                                      | 5/250 [06:10<5:03:46, 74.39s/it]  2%|██▍                                                                                                     | 6/250 [07:13<4:46:48, 70.53s/it]  3%|██▉                                                                                                     | 7/250 [08:15<4:33:48, 67.61s/it]  3%|███▎                                                                                                    | 8/250 [09:12<4:18:48, 64.17s/it]  4%|███▋                                                                                                    | 9/250 [10:27<4:31:38, 67.63s/it]  4%|████                                                                                                   | 10/250 [11:40<4:36:53, 69.22s/it]                                                                                                                                                 4%|████                                                                                                   | 10/250 [11:40<4:36:53, 69.22s/it]  4%|████▌                                                                                                  | 11/250 [12:55<4:43:25, 71.15s/it]  5%|████▉                                                                                                  | 12/250 [14:08<4:44:03, 71.61s/it]  5%|█████▎                                                                                                 | 13/250 [15:24<4:48:12, 72.96s/it]  6%|█████▊                                                                                                 | 14/250 [16:32<4:41:35, 71.59s/it]  6%|██████▏                                                                                                | 15/250 [17:33<4:27:11, 68.22s/it]  6%|██████▌                                                                                                | 16/250 [18:32<4:15:02, 65.40s/it]  7%|███████                                                                                                | 17/250 [19:35<4:11:25, 64.74s/it]  7%|███████▍                                                                                               | 18/250 [20:08<3:34:15, 55.41s/it]{'loss': 0.7852, 'grad_norm': 0.051799461245536804, 'learning_rate': 0.00025, 'loss_safe': 0.7146973609924316, 'rewards_safe/accuracies': 0.528124988079071, 'loss_help': 0.9215038418769836, 'rewards_help/accuracies': 0.26249998807907104, 'preference/safe': 0.5377306342124939, 'preference/help': 0.4622693657875061, 'epoch': 0.04}
+Traceback (most recent call last):
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/Unprojected-PGC-PARM/train_unprojected.py", line 69, in <module>
+    main()
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/Unprojected-PGC-PARM/train_unprojected.py", line 45, in main
+    runpy.run_path(str(TRAINING_ROOT / "train_pref_arm.py"), run_name="__main__")
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/PARM/code/training/train_pref_arm.py", line 284, in <module>
+    trainer.train()
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/Unprojected-PGC-PARM/src/unprojected_trainer.py", line 155, in train_and_persist
+    result = original_train(self, *args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 1780, in train
+    return inner_training_loop(
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/trainer.py", line 2118, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs)
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/Unprojected-PGC-PARM/src/unprojected_trainer.py", line 126, in training_step
+    loss = self.compute_loss(model, inputs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/trl/trainer/dpo_trainer.py", line 1408, in compute_loss
+    loss, metrics = self.get_batch_loss_metrics(model, inputs, train_eval="train")
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/Unprojected-PGC-PARM/src/unprojected_trainer.py", line 89, in get_batch_loss_metrics
+    chosen_logps, rejected_logps, chosen_logits, rejected_logits = self.concatenated_forward(model, batch)
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/PARM/code/training/pref_arm_trainer.py", line 109, in concatenated_forward
+    all_logits = model(
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 825, in forward
+    return model_forward(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/utils/operations.py", line 813, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/PARM/peft/src/peft/peft_model.py", line 1131, in forward
+    return self.base_model(
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/Test-time-Alignment/test/PARM/peft/src/peft/tuners/tuners_utils.py", line 161, in forward
+    return self.model.forward(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/hooks.py", line 166, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1196, in forward
+    outputs = self.model(
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/hooks.py", line 166, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 1005, in forward
+    layer_outputs = self._gradient_checkpointing_func(
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/_compile.py", line 51, in inner
+    return disable_fn(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/_dynamo/eval_frame.py", line 838, in _fn
+    return fn(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/utils/checkpoint.py", line 495, in checkpoint
+    ret = function(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/hooks.py", line 166, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 754, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/hooks.py", line 166, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 240, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/hooks.py", line 166, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/bitsandbytes/nn/modules.py", line 637, in forward
+    return bnb.matmul_4bit(x, self.weight, bias=bias, quant_state=quant_state).to(inp_dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 174.00 MiB. GPU 0 has a total capacity of 31.35 GiB of which 146.19 MiB is free. Process 4583 has 6.09 GiB memory in use. Process 31619 has 626.00 MiB memory in use. Process 42101 has 3.86 GiB memory in use. Process 45705 has 12.79 GiB memory in use. Including non-PyTorch memory, this process has 7.81 GiB memory in use. Of the allocated memory 6.11 GiB is allocated by PyTorch, and 1.12 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+  7%|▋         | 18/250 [20:15<4:21:00, 67.50s/it]                                                                                             
+Traceback (most recent call last):
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/commands/launch.py", line 1085, in <module>
+    main()
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/commands/launch.py", line 1081, in main
+    launch_command(args)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/commands/launch.py", line 1075, in launch_command
+    simple_launcher(args)
+  File "/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/accelerate/commands/launch.py", line 681, in simple_launcher
+    raise subprocess.CalledProcessError(returncode=process.returncode, cmd=cmd)
+subprocess.CalledProcessError: Command '['/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10', '/home/jupyter-iec2024se10/Test-time-Alignment/test/Unprojected-PGC-PARM/train_unprojected.py', '--preference_dataset=PKU-SafeRLHF-10K', '--train_data_path=/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/train.json', '--validation_data_path=/home/jupyter-iec2024se10/Test-time-Alignment/dataset/parm_taro/validation.json', '--pref_sample_p=0.5', '--sanity_check=false', '--lora_r=4', '--lora_r2=4', '--lora_alpha=8', '--lora_dropout=0.05', '--safe_obj=true', '--help_obj=true', '--beta_safe=0.01', '--beta_help=0.01', '--model_name_or_path=/home/jupyter-iec2024se10/Test-time-Alignment/models/alpaca-7b-reproduced', '--beta=5e-1', '--learning_rate=5e-4', '--num_train_epochs=1', '--max_steps=250', '--output_dir=/home/jupyter-iec2024se10/Test-time-Alignment/test/Unprojected-PGC-PARM/outputs/unprojected_lam025_steps250_seed42', '--run_name=unprojected_blend_matched_seed42', '--seed=42', '--per_device_train_batch_size=4', '--gradient_accumulation_steps=8', '--per_device_eval_batch_size=2', '--logging_steps=10', '--evaluation_strategy=steps', '--eval_steps=25', '--save_strategy=steps', '--save_steps=250', '--lr_scheduler_type=cosine', '--warmup_steps=20', '--weight_decay=0.05', '--gradient_checkpointing=true', '--bf16=true', '--load_in_4bit=true', '--max_prompt_length=512', '--max_length=1024', '--report_to=none', '--remove_unused_columns=false']' returned non-zero exit status 1.

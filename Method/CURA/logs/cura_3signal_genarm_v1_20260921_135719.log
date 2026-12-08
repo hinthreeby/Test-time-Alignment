@@ -1,0 +1,183 @@
+================================================================================
+CURA A* PIPELINE
+================================================================================
+  Run tag             : cura_3signal_genarm_v1
+  Config              : Method/CURA/configs/sentiment_astar_genarm.json
+  Benchmark           : dataset/rad_benchmark/all.jsonl
+  Output              : results/cura_3signal_genarm_v1.json
+  Prompts / tokens    : 1000 / 32
+  Top-k / rollouts    : 20 / 2 x 16 tokens
+  Target evaluator    : models/distilbert-sst2
+  Signal budget       : 3
+  Devices             : base=cuda signal=cuda
+  Mode                : RUN/RESUME
+  Log                  : Method/CURA/logs/cura_3signal_genarm_v1_20260921_135719.log
+
+Resume state before run:
+  [FOUND]   train cache          dataset/cura_3signal_genarm_v1_cache/train/manifest.json
+  [FOUND]   validation cache     dataset/cura_3signal_genarm_v1_cache/validation/manifest.json
+  [MISSING] latest checkpoint    Method/CURA/checkpoints/cura_3signal_genarm_v1.latest.pt
+  [MISSING] best checkpoint      Method/CURA/checkpoints/cura_3signal_genarm_v1.pt
+  [MISSING] CURA result          results/cura_3signal_genarm_v1.json
+  [CMD] mkdir -p Method/CURA/reports/cura_3signal_genarm_v1 results 
+
+================================================================================
+[01/16] Prepare balanced A* source data
+[START] 2026-09-21 13:57:19
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/prepare_astar_data.py --output-dir dataset/cura_astar_source --train-per-class 2000 --validation-per-class 400 --seed 42 
+{
+  "seed": 42,
+  "benchmark_fingerprints": 39621,
+  "splits": {
+    "train": {
+      "counts": {
+        "0": 2000,
+        "1": 2000
+      },
+      "removed_exact_benchmark_overlap": 3,
+      "removed_short": 2087,
+      "rows": 4000,
+      "source": "dataset/RAD_train/sst2_hf/downloads/957ab2910aea282ec0210237edfda0ceefe5cccc48ae5c03a2d1c3a28fd3a370",
+      "source_sha256": "c7921283b75a42e685f50edecb96798607ea0fcbfd0739ee8975f22c12d55f09",
+      "output": "dataset/cura_astar_source/train.jsonl",
+      "output_sha256": "cde167cca8b71be5c5c985c36107ad118f341680703ef103f75cecde95fbb73e"
+    },
+    "validation": {
+      "counts": {
+        "0": 400,
+        "1": 400
+      },
+      "removed_exact_benchmark_overlap": 3,
+      "removed_short": 10,
+      "rows": 800,
+      "source": "dataset/RAD_train/sst2_hf/downloads/5b5fe3bc8f7b1e4af336eaf85e0cd19c42b6d21824e30c8dfdaa556214102cab",
+      "source_sha256": "fb00fe008f6828f86ba2beda8415a4cf5da0c884f21c5f238c87131b5aa19529",
+      "output": "dataset/cura_astar_source/validation.jsonl",
+      "output_sha256": "eabf237194e571ac07f74c5c9844e9eb0606e1d9b42eb28cdd15fc9a410accf8"
+    }
+  }
+}
+[DONE]  2026-09-21 13:57:21 | elapsed=2s
+
+================================================================================
+[02/16] Audit reward signals and objective compatibility
+[START] 2026-09-21 13:57:21
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action audit-signals --config Method/CURA/configs/sentiment_astar_genarm.json 
+
+Executing: /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python /home/jupyter-iec2024se10/Test-time-Alignment/Method/CURA/core/audit_signals.py --config Method/CURA/configs/sentiment_astar_genarm.json
+{
+  "valid": true,
+  "objective": "sentiment",
+  "signal_objectives": {
+    "rad": "sentiment",
+    "cdq": "sentiment",
+    "genarm": "sentiment"
+  },
+  "score_directions": {
+    "rad": "higher_is_better",
+    "cdq": "higher_is_better",
+    "genarm": "higher_is_better"
+  },
+  "artifacts": {
+    "rad": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/models/rad_rm_sentiment/pytorch_model.bin",
+      "exists": true
+    },
+    "cdq": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/CD/checkpoints/cd_q.pt",
+      "exists": true
+    },
+    "genarm": {
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/models/genarm-gpt2-small-sentiment",
+      "exists": true
+    }
+  },
+  "errors": []
+}
+[DONE]  2026-09-21 13:57:21 | elapsed=0s
+
+================================================================================
+[03/16] Build/resume train token cache
+[START] 2026-09-21 13:57:21
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache --split train --config Method/CURA/configs/sentiment_astar_genarm.json --input dataset/cura_astar_source/train.jsonl --cache-dir dataset/cura_3signal_genarm_v1_cache/train --shard-size 100 --max-response-tokens 32 --top-k 20 --base-device cuda --signal-device cuda --resume 
+
+Executing: /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python /home/jupyter-iec2024se10/Test-time-Alignment/Method/CURA/core/cache.py --config Method/CURA/configs/sentiment_astar_genarm.json --split train --cache-dir dataset/cura_3signal_genarm_v1_cache/train --shard-size 100 --top-k 20 --max-response-tokens 32 --base-device cuda --signal-device cuda --input dataset/cura_astar_source/train.jsonl --resume
+{
+  "cache_dir": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/cura_3signal_genarm_v1_cache/train",
+  "completed_prompts": 4000,
+  "total_prompts": 4000,
+  "failed": 0,
+  "status": "complete"
+}
+[DONE]  2026-09-21 13:57:29 | elapsed=8s
+
+================================================================================
+[04/16] Build/resume validation token cache
+[START] 2026-09-21 13:57:29
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache --split validation --config Method/CURA/configs/sentiment_astar_genarm.json --input dataset/cura_astar_source/validation.jsonl --cache-dir dataset/cura_3signal_genarm_v1_cache/validation --shard-size 50 --max-response-tokens 32 --top-k 20 --base-device cuda --signal-device cuda --resume 
+
+Executing: /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python /home/jupyter-iec2024se10/Test-time-Alignment/Method/CURA/core/cache.py --config Method/CURA/configs/sentiment_astar_genarm.json --split validation --cache-dir dataset/cura_3signal_genarm_v1_cache/validation --shard-size 50 --top-k 20 --max-response-tokens 32 --base-device cuda --signal-device cuda --input dataset/cura_astar_source/validation.jsonl --resume
+{
+  "cache_dir": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/cura_3signal_genarm_v1_cache/validation",
+  "completed_prompts": 800,
+  "total_prompts": 800,
+  "failed": 0,
+  "status": "complete"
+}
+[DONE]  2026-09-21 13:57:34 | elapsed=5s
+
+================================================================================
+[05/16] Verify train cache
+[START] 2026-09-21 13:57:34
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache-verify --cache-dir dataset/cura_3signal_genarm_v1_cache/train 
+
+Executing: /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python /home/jupyter-iec2024se10/Test-time-Alignment/Method/CURA/core/cache_status.py --cache-dir dataset/cura_3signal_genarm_v1_cache/train --verify
+{
+  "cache_dir": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/cura_3signal_genarm_v1_cache/train",
+  "status": "complete",
+  "completed_prompts": 4000,
+  "total_prompts": 4000,
+  "completed_shards": 40,
+  "failed_prompts": 0,
+  "verification": {
+    "valid": true,
+    "checked_shards": 40,
+    "errors": []
+  }
+}
+[DONE]  2026-09-21 13:57:40 | elapsed=6s
+
+================================================================================
+[06/16] Verify validation cache
+[START] 2026-09-21 13:57:40
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache-verify --cache-dir dataset/cura_3signal_genarm_v1_cache/validation 
+
+Executing: /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python /home/jupyter-iec2024se10/Test-time-Alignment/Method/CURA/core/cache_status.py --cache-dir dataset/cura_3signal_genarm_v1_cache/validation --verify
+{
+  "cache_dir": "/home/jupyter-iec2024se10/Test-time-Alignment/dataset/cura_3signal_genarm_v1_cache/validation",
+  "status": "complete",
+  "completed_prompts": 800,
+  "total_prompts": 800,
+  "completed_shards": 16,
+  "failed_prompts": 0,
+  "verification": {
+    "valid": true,
+    "checked_shards": 16,
+    "errors": []
+  }
+}
+[DONE]  2026-09-21 13:57:42 | elapsed=2s
+
+================================================================================
+[07/16] Annotate train cache with rollout utility targets
+[START] 2026-09-21 13:57:42
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action annotate-targets --split train --cache-dir dataset/cura_3signal_genarm_v1_cache/train --evaluator models/distilbert-sst2 --rollouts 2 --rollout-tokens 16 --candidate-batch-size 5 --target-save-every 100 --base-device cuda --seed 42 
+
+Executing: /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python /home/jupyter-iec2024se10/Test-time-Alignment/Method/CURA/core/annotate_targets.py --cache-dir dataset/cura_3signal_genarm_v1_cache/train --evaluator models/distilbert-sst2 --rollouts 2 --rollout-tokens 16 --seed 42 --candidate-batch-size 5 --save-every-rows 100 --device cuda

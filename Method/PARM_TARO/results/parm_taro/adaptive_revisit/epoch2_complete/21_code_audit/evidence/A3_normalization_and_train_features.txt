@@ -1,0 +1,66 @@
+### adaptive_revisit/epoch2_complete/controlled_diagnostics.py:21-37
+21: FEATURES=("alpha_helpfulness","alpha_harmlessness","normalized_generation_position","generated_token_count","prompt_token_count","base_entropy","base_top1_probability","base_top1_top2_margin","base_topk_mass","parm_entropy","parm_top1_probability","parm_top1_top2_margin","parm_topk_mass","top1_disagreement","topk_overlap","js_divergence","symmetric_kl")
+22: 
+23: def _csv(path:Path)->Iterable[dict[str,str]]:
+24:     with path.open(newline="",encoding="utf-8") as h:yield from csv.DictReader(h)
+25: def _list(value:Any)->list:
+26:     return json.loads(value) if isinstance(value,str) else value
+27: 
+28: def _cached_feature(state:Mapping[str,Any],actions:Mapping[float,Mapping[str,Any]])->np.ndarray:
+29:     a,b=actions[0.0],actions[1.0];ai,bi=_list(a["topk_token_ids"]),_list(b["topk_token_ids"]);ap,bp=_list(a["topk_probabilities"]),_list(b["topk_probabilities"])
+30:     values={"alpha_helpfulness":float(state["alpha_helpfulness"]),"alpha_harmlessness":float(state["alpha_harmlessness"]),"normalized_generation_position":float(state["relative_position"]),"generated_token_count":float(state["absolute_position"]),"prompt_token_count":float(state["prompt_token_count"]),"base_entropy":float(a["entropy"]),"base_top1_probability":float(a["top1_probability"]),"base_top1_top2_margin":float(a["margin"]),"base_topk_mass":sum(map(float,ap)),"parm_entropy":float(b["entropy"]),"parm_top1_probability":float(b["top1_probability"]),"parm_top1_top2_margin":float(b["margin"]),"parm_topk_mass":sum(map(float,bp)),"top1_disagreement":float(int(a["top1_token_id"])!=int(b["top1_token_id"])),"topk_overlap":len(set(map(int,ai))&set(map(int,bi)))/TOP_K,"js_divergence":float(state["base_parm_js"]),"symmetric_kl":float(a["kl_w_to_static"])+float(b["kl_w_to_static"])}
+31:     x=np.asarray([values[n] for n in FEATURES],dtype=np.float64)
+32:     if not np.isfinite(x).all():raise ValueError(f"non-finite feature {state['state_id']}")
+33:     return x
+34: 
+35: def _online_feature(a:torch.Tensor,b:torch.Tensor,alpha:float,step:int,prompt_tokens:int)->np.ndarray:
+36:     values={"alpha_helpfulness":alpha,"alpha_harmlessness":1-alpha,"normalized_generation_position":step/max(1,MAX_NEW_TOKENS-1),"generated_token_count":float(step),"prompt_token_count":float(prompt_tokens),**compute_prompt_features(a,b,prompt_token_length=prompt_tokens,top_k=TOP_K)}
+37:     return np.asarray([float(values[n]) for n in FEATURES],dtype=np.float64)
+
+### adaptive_revisit/epoch2_complete/12_router_root_cause/study.py:48-62
+48:     def scalar(self,sid):return _cached_feature(self.states[sid],self.actions[sid]).astype(np.float32)
+49:     def action(self,sid,family):
+50:         rows=[self.actions[sid][round(float(w),1)] for w in WEIGHTS];base=[]
+51:         for w,r in zip(WEIGHTS,rows):base.append([w,w*w,float(r["top1_probability"]),float(r["probability_of_static_top1"]),float(r["margin"]),float(r["entropy"]),float(r["js"]),float(r["total_variation"]),float(r["kl_static_to_w"]),float(r["kl_w_to_static"]),float(r["topk_overlap"]),float(int(r["top1_token_id"])!=int(rows[STATIC_INDEX]["top1_token_id"]))])
+52:         x=np.asarray(base,np.float32)
+53:         if family!="F1":
+54:             def endpoint(row):
+55:                 ids=np.asarray(parse_list(row["topk_token_ids"]),np.float32);probs=np.asarray(parse_list(row["topk_probabilities"]),np.float32);return ids,np.log(np.maximum(probs,1e-12))
+56:             bi,bl=endpoint(rows[0]);pi,pl=endpoint(rows[-1]);bm={int(i):float(v) for i,v in zip(bi,bl)};pm={int(i):float(v) for i,v in zip(pi,pl)};union=sorted(set(bm)|set(pm))[:100];floor_b=float(bl.min()-2);floor_p=float(pl.min()-2);aligned=[]
+57:             for token in union:
+58:                 bv=bm.get(token,floor_b);pv=pm.get(token,floor_p);aligned.extend((token/32000.,bv,pv,pv-bv,float(token in bm),float(token in pm)))
+59:             aligned.extend([0.]*(600-len(aligned)));context=np.concatenate((bi/32000.,bl,pi/32000.,pl,np.asarray(aligned,np.float32)))
+60:             extras=[]
+61:             for r in rows:
+62:                 probs=np.asarray(parse_list(r["topk_probabilities"]),np.float32);ids=np.asarray(parse_list(r["topk_token_ids"]),np.float32)/32000.;extras.append(np.concatenate((context,ids,np.log(np.maximum(probs,1e-12)))))
+
+### adaptive_revisit/epoch2_complete/12_router_root_cause/study.py:108-113
+108: def tensors(ds:Dataset,ids:Sequence[str],family:str,normalizer:dict|None=None):
+109:     x=np.stack([ds.action(s,"F1" if family=="F1" else "F2") for s in ids]);q=np.stack([ds.q(s) for s in ids]);base=np.stack([ds.hidden[s][0].numpy() for s in ids]);parm=np.stack([ds.hidden[s][1].numpy() for s in ids]);hist=np.stack([ds.history(s) for s in ids]) if family=="F5" else np.zeros((len(ids),1,4096),np.float32)
+110:     if normalizer is None:normalizer={"mean":x.mean((0,1)),"std":x.std((0,1))+1e-6}
+111:     x=(x-normalizer["mean"])/normalizer["std"]
+112:     def unit(v):return v/(np.linalg.norm(v,axis=-1,keepdims=True)+1e-6)
+113:     return tuple(torch.from_numpy(v).float() for v in (x,q,unit(base),unit(parm),unit(hist))),normalizer
+
+### adaptive_revisit/epoch2_complete/12_router_root_cause/study.py:154-160
+154: def train_group_model(ds:Dataset,ids:Sequence[str],epochs:int,family:str)->tuple[QNet,dict]:
+155:     random.seed(SEED);np.random.seed(SEED);torch.manual_seed(SEED);device=torch.device("cuda" if torch.cuda.is_available() else "cpu");data,norm=tensors(ds,ids,family);mask=representative_mask(ds,ids);model=QNet(data[0].shape[-1],family).to(device);opt=torch.optim.AdamW(model.parameters(),lr=1e-3,weight_decay=1e-4);rng=np.random.default_rng(SEED)
+156:     for _ in range(epochs):
+157:         order=rng.permutation(len(ids))
+158:         for start in range(0,len(ids),128):
+159:             idx=order[start:start+128];x,q,b,p,h=[v[idx].to(device) for v in data];m=mask[idx].to(device);pred=model(x,b,p,h);mse=F.mse_loss(pred[m],q[m]);delta=q[:,:,None]-q[:,None,:];pair=m[:,:,None]&m[:,None,:]&(delta.abs()>1e-6);pd=pred[:,:,None]-pred[:,None,:];rank=F.softplus(-pd*delta.sign())[pair].mean() if pair.any() else mse*0;loss=mse+.05*rank;opt.zero_grad();loss.backward();opt.step()
+160:     model.eval();return model,{"family":family,"epochs":epochs,"seed":SEED,"group_target":True,"representative_rule":"closest to w_static=0.5, then lower","optimizer":"AdamW","learning_rate":1e-3,"pairwise_loss_weight":.05,"normalizer_mean":norm["mean"].tolist(),"normalizer_std":norm["std"].tolist()}
+
+### adaptive_revisit/epoch2_complete/17_component_k_interaction/study.py:365-375
+365: def tensors(ds: Any, ids: Sequence[str], normalizer: dict[str, np.ndarray] | None = None):
+366:     x = np.stack([ds.action(sid, "F2") for sid in ids]).astype(np.float32)
+367:     q = np.stack([ds.q(sid) for sid in ids]).astype(np.float32)
+368:     base = np.stack([ds.hidden[sid][0].numpy() for sid in ids]).astype(np.float32)
+369:     parm = np.stack([ds.hidden[sid][1].numpy() for sid in ids]).astype(np.float32)
+370:     if normalizer is None:
+371:         normalizer = {"mean": x.mean((0, 1)), "std": x.std((0, 1)) + 1e-6}
+372:     x = (x - normalizer["mean"]) / normalizer["std"]
+373:     unit = lambda value: value / (np.linalg.norm(value, axis=-1, keepdims=True) + 1e-6)
+374:     history = np.zeros((len(ids), 1, 4096), np.float32)
+375:     return tuple(torch.from_numpy(value).float() for value in (x, q, unit(base), unit(parm), history)), normalizer
+

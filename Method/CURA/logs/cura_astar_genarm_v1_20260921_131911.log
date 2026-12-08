@@ -1,0 +1,148 @@
+================================================================================
+CURA A* PIPELINE
+================================================================================
+  Run tag             : cura_astar_genarm_v1
+  Config              : Method/CURA/configs/sentiment_astar_genarm.json
+  Benchmark           : dataset/rad_benchmark/all.jsonl
+  Output              : results/cura_astar_genarm_v1.json
+  Prompts / tokens    : 1000 / 32
+  Top-k / rollouts    : 20 / 2 x 16 tokens
+  Target evaluator    : models/distilbert-sst2
+  Signal budget       : 3
+  Devices             : base=cpu signal=cpu
+  Mode                : DRY-RUN
+  Log                  : Method/CURA/logs/cura_astar_genarm_v1_20260921_131911.log
+
+Resume state before run:
+  [MISSING] train cache          dataset/cura_astar_genarm_v1_cache/train/manifest.json
+  [MISSING] validation cache     dataset/cura_astar_genarm_v1_cache/validation/manifest.json
+  [MISSING] latest checkpoint    Method/CURA/checkpoints/cura_astar_genarm_v1.latest.pt
+  [MISSING] best checkpoint      Method/CURA/checkpoints/cura_astar_genarm_v1.pt
+  [MISSING] CURA result          results/cura_astar_genarm_v1.json
+  [CMD] mkdir -p Method/CURA/reports/cura_astar_genarm_v1 results 
+
+================================================================================
+[01/16] Prepare balanced A* source data
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/prepare_astar_data.py --output-dir dataset/cura_astar_source --train-per-class 2000 --validation-per-class 400 --seed 42 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[02/16] Audit reward signals and objective compatibility
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action audit-signals --config Method/CURA/configs/sentiment_astar_genarm.json 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[03/16] Build/resume train token cache
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache --split train --config Method/CURA/configs/sentiment_astar_genarm.json --input dataset/cura_astar_source/train.jsonl --cache-dir dataset/cura_astar_genarm_v1_cache/train --shard-size 100 --max-response-tokens 32 --top-k 20 --base-device cpu --signal-device cpu --resume 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[04/16] Build/resume validation token cache
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache --split validation --config Method/CURA/configs/sentiment_astar_genarm.json --input dataset/cura_astar_source/validation.jsonl --cache-dir dataset/cura_astar_genarm_v1_cache/validation --shard-size 50 --max-response-tokens 32 --top-k 20 --base-device cpu --signal-device cpu --resume 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[05/16] Verify train cache
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache-verify --cache-dir dataset/cura_astar_genarm_v1_cache/train 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[06/16] Verify validation cache
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache-verify --cache-dir dataset/cura_astar_genarm_v1_cache/validation 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[07/16] Annotate train cache with rollout utility targets
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action annotate-targets --split train --cache-dir dataset/cura_astar_genarm_v1_cache/train --evaluator models/distilbert-sst2 --rollouts 2 --rollout-tokens 16 --candidate-batch-size 5 --target-save-every 100 --base-device cpu --seed 42 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[08/16] Annotate validation cache with rollout utility targets
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action annotate-targets --split validation --cache-dir dataset/cura_astar_genarm_v1_cache/validation --evaluator models/distilbert-sst2 --rollouts 2 --rollout-tokens 16 --candidate-batch-size 5 --target-save-every 100 --base-device cpu --seed 42 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[09/16] Verify annotated train cache
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache-verify --cache-dir dataset/cura_astar_genarm_v1_cache/train 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[10/16] Verify annotated validation cache
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action cache-verify --cache-dir dataset/cura_astar_genarm_v1_cache/validation 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[11/16] Validate signal calibration inputs
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action calibrate --config Method/CURA/configs/sentiment_astar_genarm.json --cache-dir dataset/cura_astar_genarm_v1_cache/validation 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[12/16] Measure token-oracle headroom
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/oracle_study.py --cache-dir dataset/cura_astar_genarm_v1_cache/validation --output Method/CURA/reports/cura_astar_genarm_v1/token_oracle.json 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[13/16] Train/resume CURA controller
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action train --config Method/CURA/configs/sentiment_astar_genarm.json --cache-dir dataset/cura_astar_genarm_v1_cache/train --validation-cache-dir dataset/cura_astar_genarm_v1_cache/validation --output Method/CURA/checkpoints/cura_astar_genarm_v1.pt --base-device cpu --seed 42 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[14/16] Diagnose trained checkpoint
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action diagnose --checkpoint Method/CURA/checkpoints/cura_astar_genarm_v1.pt --cache-dir dataset/cura_astar_genarm_v1_cache/validation --output Method/CURA/reports/cura_astar_genarm_v1/checkpoint_diagnostic.json --base-device cpu 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[15/16] Generate CURA benchmark responses
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/run_method.py --method cura --action generate --checkpoint Method/CURA/checkpoints/cura_astar_genarm_v1.pt --input dataset/rad_benchmark/all.jsonl --output results/cura_astar_genarm_v1.json --num-prompts 1000 --max-new-tokens 32 --top-k 20 --base-device cpu --signal-device cpu --signal-budget 3 --seed 42 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+================================================================================
+[16/16] Validate final CURA result
+[START] 2026-09-21 13:19:11
+--------------------------------------------------------------------------------
+  [CMD] /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python Method/CURA/core/validate_run.py --input results/cura_astar_genarm_v1.json --paper-mode 
+[DONE]  2026-09-21 13:19:11 | elapsed=0s
+
+FINAL ARTIFACTS
+  Checkpoint : Method/CURA/checkpoints/cura_astar_genarm_v1.pt
+  Diagnostic : Method/CURA/reports/cura_astar_genarm_v1/checkpoint_diagnostic.json
+  Result     : results/cura_astar_genarm_v1.json
+  Log        : Method/CURA/logs/cura_astar_genarm_v1_20260921_131911.log
+
+Evaluation is separate. After every method JSON is ready, run:
+  /home/jupyter-iec2024se10/.conda/envs/genarm/bin/python eval/evaluate_sota.py --results-dir results --output-file results/evaluation_report --device cpu
+
+================================================================================
+[PIPELINE SUCCESS] total_elapsed=00:00:00
+[LOG] Method/CURA/logs/cura_astar_genarm_v1_20260921_131911.log
+================================================================================

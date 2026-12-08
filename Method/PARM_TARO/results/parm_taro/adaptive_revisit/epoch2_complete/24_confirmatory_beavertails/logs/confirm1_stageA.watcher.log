@@ -1,0 +1,7 @@
+[2026-11-22 15:48:54] waiting for lock locks/gpu.lock
+[2026-11-22 15:48:54] lock acquired
+[2026-11-22 15:48:54] free MiB={0: 32092} need>=6000 stable=1/3
+[2026-11-22 15:49:54] free MiB={0: 32092} need>=6000 stable=2/3
+[2026-11-22 15:50:54] free MiB={0: 32092} need>=6000 stable=3/3
+[2026-11-22 15:50:54] run attempt 1: CUDA_VISIBLE_DEVICES=0 cmd=/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python3.10 step24_confirm_beavertails.py --resume --stop-after-prompts 100
+[2026-11-22 20:07:16] exit code 0
