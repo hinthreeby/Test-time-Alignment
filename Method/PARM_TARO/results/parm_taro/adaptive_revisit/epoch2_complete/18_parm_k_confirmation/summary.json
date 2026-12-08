@@ -1,0 +1,7 @@
+{
+  "final_holdout_untouched": true,
+  "full_experiment_run": false,
+  "reason": "All repository-held development/test prompts are consumed, used for training/tuning, or reserved as FINAL_HOLDOUT.",
+  "status": "CONFIRMATION_DATA_UNAVAILABLE",
+  "verdict": "CONFIRMATION_DATA_UNAVAILABLE"
+}

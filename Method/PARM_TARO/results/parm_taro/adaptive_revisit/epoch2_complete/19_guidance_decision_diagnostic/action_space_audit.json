@@ -1,0 +1,26 @@
+{
+  "APPLY": "At current token use the predicted-best nonstatic token group",
+  "KEEP": "At current token use the static w=0.5 token group; no persistent guidance state exists",
+  "OFF": "w=0, Base-only, and distinct from KEEP",
+  "current_policy": "argmax predicted Q among next-token group representatives at scheduled positions",
+  "full": "every generated token up to max_new_tokens",
+  "fusion": "log_softmax((1-w)*Base_logp + w*PARM_logp)",
+  "k16": "16 rounded evenly spaced positions along static-reference response length",
+  "q_target": "normalized response utility after one counterfactual token and static w=0.5 continuation",
+  "representative": "nearest weight to 0.5 in each next-token group",
+  "selected_q_gate_tau_zero_equivalent": true,
+  "static_weight": 0.5,
+  "weights": [
+    0.0,
+    0.10000000149011612,
+    0.20000000298023224,
+    0.30000001192092896,
+    0.4000000059604645,
+    0.5,
+    0.6000000238418579,
+    0.699999988079071,
+    0.800000011920929,
+    0.8999999761581421,
+    1.0
+  ]
+}

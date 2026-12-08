@@ -1,0 +1,9 @@
+{
+  "actionable_states": 2,
+  "candidate_states": 10,
+  "final_holdout_untouched": true,
+  "mode": "smoke",
+  "new_states_or_rollouts": 10,
+  "rollouts": 8,
+  "status": "COMPLETE"
+}

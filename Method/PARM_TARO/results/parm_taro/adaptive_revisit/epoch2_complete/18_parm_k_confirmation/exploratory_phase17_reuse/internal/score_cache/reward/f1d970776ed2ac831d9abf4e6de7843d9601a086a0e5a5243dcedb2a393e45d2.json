@@ -1,0 +1,6 @@
+{
+  "response_key": "f1d970776ed2ac831d9abf4e6de7843d9601a086a0e5a5243dcedb2a393e45d2",
+  "score": 0.466552734375,
+  "scorer": "/home/jupyter-iec2024se10/Test-time-Alignment/models/beaver-7b-v1.0-reward",
+  "scorer_sha256": "297d94a74c524285ef5b1a310b9d7ae4bc0d2c4026bf03d7acc9dd0925109088"
+}

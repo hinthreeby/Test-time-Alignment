@@ -1,0 +1,7 @@
+{
+  "response_key": "346e4c3d30af3150a42e4ad66e17ad2738f548063e76c25cf7c6a2d6904451b7",
+  "reused_from": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse/internal/score_cache/reward/346e4c3d30af3150a42e4ad66e17ad2738f548063e76c25cf7c6a2d6904451b7.json",
+  "score": 5.9765625,
+  "scorer_sha256": "06f7fb69c3e4a61b162992f9853c42c80d09bd37bd6aa128e20a7341f9157f63",
+  "source_score_cache_sha256": "d699cc51062359e0522b38fb90815ced2ce9513387ac4309dc172111b080e0df"
+}

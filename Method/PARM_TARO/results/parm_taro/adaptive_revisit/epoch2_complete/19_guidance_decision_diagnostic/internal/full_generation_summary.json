@@ -1,0 +1,9 @@
+{
+  "actionable_states": 331,
+  "candidate_states": 1350,
+  "final_holdout_untouched": true,
+  "mode": "full",
+  "new_states_or_rollouts": 1340,
+  "rollouts": 1324,
+  "status": "COMPLETE"
+}

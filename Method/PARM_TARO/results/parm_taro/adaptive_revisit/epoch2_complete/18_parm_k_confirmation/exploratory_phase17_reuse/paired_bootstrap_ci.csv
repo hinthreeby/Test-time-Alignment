@@ -1,0 +1,25 @@
+seed_scope,metric,effect,estimate,ci95_low,ci95_high,replicates,bootstrap_unit
+42,MIP,D16,0.005899011823633726,-0.004558217359557351,0.016168645676346745,5000,unique prompt; all preferences and four architecture×k cells paired
+42,MIP,DFULL,0.008525241687438068,-0.0024461827337267624,0.019971842212182983,5000,unique prompt; all preferences and four architecture×k cells paired
+42,MIP,INTERACTION,0.0026262298638043413,-0.011885164363307268,0.01707887023770791,5000,unique prompt; all preferences and four architecture×k cells paired
+42,HV,D16,0.004260086041706523,-0.016604567849704818,0.025576278086704738,5000,unique prompt; all preferences and four architecture×k cells paired
+42,HV,DFULL,0.017232255296929178,-0.004343406671755534,0.03616249997541747,5000,unique prompt; all preferences and four architecture×k cells paired
+42,HV,INTERACTION,0.012972169255222654,-0.015228361389973112,0.0384197501216732,5000,unique prompt; all preferences and four architecture×k cells paired
+43,MIP,D16,0.002262608462696325,-0.007377941810514868,0.011719967463139299,5000,unique prompt; all preferences and four architecture×k cells paired
+43,MIP,DFULL,0.0001569495870086257,-0.011828216953449102,0.012149579259539743,5000,unique prompt; all preferences and four architecture×k cells paired
+43,MIP,INTERACTION,-0.0021056588756876993,-0.015983642325016718,0.011565336794316348,5000,unique prompt; all preferences and four architecture×k cells paired
+43,HV,D16,-0.006998775119915368,-0.020254885328125593,0.014764163145741924,5000,unique prompt; all preferences and four architecture×k cells paired
+43,HV,DFULL,0.004600394031076649,-0.019283959484082437,0.024142247863062422,5000,unique prompt; all preferences and four architecture×k cells paired
+43,HV,INTERACTION,0.011599169150992017,-0.02247215583352057,0.03165566322089144,5000,unique prompt; all preferences and four architecture×k cells paired
+44,MIP,D16,-0.002747736001967316,-0.014375047902202322,0.008947088384784236,5000,unique prompt; all preferences and four architecture×k cells paired
+44,MIP,DFULL,-0.004432837557123759,-0.018165408739503633,0.008813611775761555,5000,unique prompt; all preferences and four architecture×k cells paired
+44,MIP,INTERACTION,-0.001685101555156443,-0.018535654009497388,0.014407671318670549,5000,unique prompt; all preferences and four architecture×k cells paired
+44,HV,D16,-0.00901114000767339,-0.026795991576601567,0.015454891709685023,5000,unique prompt; all preferences and four architecture×k cells paired
+44,HV,DFULL,-0.0003141066293447792,-0.02628025347777265,0.01863601111985255,5000,unique prompt; all preferences and four architecture×k cells paired
+44,HV,INTERACTION,0.008697033378328611,-0.02828569100205973,0.03207644486712429,5000,unique prompt; all preferences and four architecture×k cells paired
+MEAN,MIP,D16,0.0018046280947875786,-0.0044010358160796225,0.008003912499996164,5000,unique prompt; all preferences and four architecture×k cells paired
+MEAN,MIP,DFULL,0.001416451239107645,-0.005098391335776999,0.008093022355756324,5000,unique prompt; all preferences and four architecture×k cells paired
+MEAN,MIP,INTERACTION,-0.00038817685567993365,-0.008690733091566804,0.007986455803978519,5000,unique prompt; all preferences and four architecture×k cells paired
+MEAN,HV,D16,-0.003916609695294078,-0.011906160236949744,0.008983379177864584,5000,unique prompt; all preferences and four architecture×k cells paired
+MEAN,HV,DFULL,0.007172847566220349,-0.00653537435530245,0.016067348207994485,5000,unique prompt; all preferences and four architecture×k cells paired
+MEAN,HV,INTERACTION,0.011089457261514427,-0.008409656477901024,0.020305543769790577,5000,unique prompt; all preferences and four architecture×k cells paired

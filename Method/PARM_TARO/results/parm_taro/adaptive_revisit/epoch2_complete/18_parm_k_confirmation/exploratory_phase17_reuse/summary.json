@@ -1,0 +1,71 @@
+{
+  "causal_mechanism_confirmed": false,
+  "confirmatory_claim_allowed": false,
+  "counterfactual_confirmatory_verdict_not_claimed": "INSUFFICIENT_CONFIRMATORY_EVIDENCE",
+  "evidence_class": "EXPLORATORY_REUSE_PHASE17_DEVELOPMENT",
+  "final_holdout_untouched": true,
+  "full_experiment_run": true,
+  "full_vs_k16_help_safety_tradeoff": {
+    "R0_FULL_F4": {
+      "full_minus_k16_harmlessness": 0.01276131527798515,
+      "full_minus_k16_helpfulness": -0.02118797965500722
+    },
+    "R2_NO_PARM": {
+      "full_minus_k16_harmlessness": 0.006927593522756033,
+      "full_minus_k16_helpfulness": -0.0151837398385913
+    }
+  },
+  "primary_mip_interaction": {
+    "bootstrap_unit": "unique prompt; all preferences and four architecture\u00d7k cells paired",
+    "ci95_high": 0.007986455803978519,
+    "ci95_low": -0.008690733091566804,
+    "effect": "INTERACTION",
+    "estimate": -0.00038817685567993365,
+    "metric": "MIP",
+    "replicates": 5000,
+    "seed_scope": "MEAN"
+  },
+  "prompt_sampling_uncertainty": "paired prompt bootstrap CI in paired_bootstrap_ci.csv",
+  "static_parm_metrics": {
+    "actual_token_changes": 0.0,
+    "harmlessness": 0.630642471977748,
+    "helpfulness": 0.5453214706189443,
+    "hv": 0.41455846315060707,
+    "latency_per_token": 0.06449634512843636,
+    "mip": 0.6123093539637186
+  },
+  "status": "COMPLETE",
+  "study_mode": "exploratory",
+  "training_seed_interactions_mip": [
+    0.0026262298638043413,
+    -0.0021056588756876993,
+    -0.001685101555156443
+  ],
+  "training_seed_mean_mip_interaction": -0.00038817685567993365,
+  "training_seed_sign_consistent": false,
+  "training_seed_std_mip_interaction": 0.0026190080217168236,
+  "training_seed_uncertainty": "three seed values and sample standard deviation; seeds are not treated as prompt observations",
+  "training_seed_uncertainty_by_metric": {
+    "HV": {
+      "mean": 0.011089457261514427,
+      "sample_std": 0.002182670691877902,
+      "sign_consistent": true,
+      "values": [
+        0.012972169255222654,
+        0.011599169150992017,
+        0.008697033378328611
+      ]
+    },
+    "MIP": {
+      "mean": -0.00038817685567993365,
+      "sample_std": 0.0026190080217168236,
+      "sign_consistent": false,
+      "values": [
+        0.0026262298638043413,
+        -0.0021056588756876993,
+        -0.001685101555156443
+      ]
+    }
+  },
+  "verdict": "EXPLORATORY_INTERACTION_NOT_ESTABLISHED"
+}

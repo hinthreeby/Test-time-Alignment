@@ -1,0 +1,12 @@
+{
+  "adaptive_trajectories": 5460,
+  "cases": 455,
+  "final_holdout_untouched": true,
+  "generation_protocol_version": "phase18_v2_canonical_static_batch1_adaptive_pair_batch2",
+  "gpu_seconds": 29669.75954492495,
+  "invalidated_legacy_batches": 5,
+  "new_batches": 2730,
+  "static_trajectories": 455,
+  "status": "COMPLETE",
+  "unique_prompts": 91
+}

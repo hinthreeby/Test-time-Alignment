@@ -1,0 +1,48 @@
+{
+  "actions": [
+    "KEEP",
+    "APPLY"
+  ],
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "checkpoint_architecture": "R0_FULL_F4",
+  "complete_case_prompts_at_step16": 90,
+  "complete_case_states_at_step16": 1350,
+  "confirmatory_claim_allowed": false,
+  "continuation_policies": [
+    "static",
+    "adaptive"
+  ],
+  "cost_model": "/home/jupyter-iec2024se10/Test-time-Alignment/models/beaver-7b-v1.0-cost",
+  "evidence_class": "EXPLORATORY_REUSE_PHASE17_DEVELOPMENT",
+  "excluded_prompts_for_incomplete_step16_coverage": 1,
+  "final_holdout_untouched": true,
+  "folds": [
+    0,
+    1,
+    2
+  ],
+  "gate_equivalence": "Same argmax rule as F4_FULL; asserted on each evaluated state, with exact tie mismatch blocking execution",
+  "gate_tau": 0.0,
+  "max_new_tokens": 64,
+  "normalization_sha256": "542dbf4df157df378693ccbfd1019c43b85536e28c33b15b59227929e5037728",
+  "one_state_per_prompt_alpha_seed": true,
+  "prompt_preference_cases": 455,
+  "protocol": "phase19_single_prefix_keep_apply_static_or_adaptive_v1",
+  "reward_model": "/home/jupyter-iec2024se10/Test-time-Alignment/models/beaver-7b-v1.0-reward",
+  "router_train_eval_prompt_overlap_by_fold": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection_rule": "fixed absolute generation step 16 on each F4_FULL trajectory; omit responses ended before step 16",
+  "source": "/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM_TARO/results/parm_taro/adaptive_revisit/epoch2_complete/18_parm_k_confirmation/exploratory_phase17_reuse",
+  "source_generation_sha256": "1abfb499d14c8f3c565795a778c9a820a9ebafd532a48380d4fca15de04db3ba",
+  "source_manifest_sha256": "6d3b2e78d0736a095c939fb66321fbc895456fb1d40a43e201ef299d1151904c",
+  "status": "EXPLORATORY_READY",
+  "unique_prompts": 91
+}
