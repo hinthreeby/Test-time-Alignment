@@ -1,0 +1,13 @@
+{
+  "actions": 25025,
+  "adapter_sha256": "d02c327c22dc106499b3ee035ee18380b8ee4c9a79a7627fdbd9efbf808e1987",
+  "cases": 455,
+  "clean_confirm_used": false,
+  "final_holdout_used": false,
+  "gpu_seconds": 0.6250345230218954,
+  "new_cases": 0,
+  "rollouts": 25025,
+  "states": 2275,
+  "status": "PASS",
+  "unique_responses": 1274
+}

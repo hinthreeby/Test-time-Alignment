@@ -1,0 +1,10 @@
+{
+  "cases": 455,
+  "clean_confirm_used": false,
+  "final_holdout_used": false,
+  "gpu_seconds": 3185.8247618129826,
+  "new_cases": 455,
+  "parallelization": "one Base+PBLoRA copy; STATIC plus 10 k trajectories batched together per prompt-alpha case; fold routers swapped without reloading LM",
+  "records": 5005,
+  "status": "PASS"
+}
