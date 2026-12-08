@@ -1,0 +1,64 @@
+{
+ "candidate_r_available": [
+  0.1,
+  0.3
+ ],
+ "chosen_r_by_heldout_fold": {
+  "0": 0.3,
+  "1": 0.3,
+  "2": 0.3
+ },
+ "n_configs_run": 14,
+ "n_configs_prereg": 37,
+ "nested_dmip_vs_static": {
+  "est": -0.006061480490480456,
+  "lo": -0.018476053625845465,
+  "hi": 0.005801008013297021
+ },
+ "nested_ent_minus_pos": {
+  "est": 0.024962530334070813,
+  "lo": 0.008072703205683781,
+  "hi": 0.04117766710550238
+ },
+ "nested_ent_minus_rand": {
+  "est": 0.007946317242179082,
+  "lo": -0.009241953238558727,
+  "hi": 0.024997280084937373
+ },
+ "nested_ent_minus_even": "NOT_RUN",
+ "controls_condition_met": false,
+ "note_if_non_inferior_to_static_but_not_better_than_controls": "label stays INCONCLUSIVE_CI_WIDE per PREREG; see vs-static CI and ent-minus-control CIs",
+ "c2_label": [
+  "INCONCLUSIVE_CI_WIDE"
+ ],
+ "fixed_r_tests_unadjusted": [
+  {
+   "config": "ent_r0.1",
+   "d_mip": -0.03036044021950269,
+   "d_mip_lo": -0.04863979832117603,
+   "d_mip_hi": -0.012171215512367585,
+   "gate_rate_measured": 0.14379276443456743,
+   "tokens_differ_from_static_mean": 57.32087912087912
+  },
+  {
+   "config": "ent_r0.3",
+   "d_mip": -0.006061480490480456,
+   "d_mip_lo": -0.018476053625845465,
+   "d_mip_hi": 0.005801008013297021,
+   "gate_rate_measured": 0.31009965355890085,
+   "tokens_differ_from_static_mean": 37.84175824175824
+  },
+  {
+   "config": "ent_r0.5",
+   "d_mip": -0.0061090800969625806,
+   "d_mip_lo": -0.015646036346864622,
+   "d_mip_hi": 0.002383001830953148,
+   "gate_rate_measured": 0.4971473624672123,
+   "tokens_differ_from_static_mean": 15.393406593406594
+  }
+ ],
+ "gate_inferior_all_2a": false,
+ "static_mip_this_run": 0.6123093539637183,
+ "static_hv_this_run": 0.41455846315060707,
+ "warning": "dev EXPLORATORY; static MIP differs across sets (0.588-0.637); latency not reported (shards shared one GPU)"
+}

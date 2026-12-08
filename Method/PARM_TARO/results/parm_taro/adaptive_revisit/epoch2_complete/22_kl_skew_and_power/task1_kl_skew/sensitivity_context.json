@@ -1,0 +1,80 @@
+{
+ "actionable_states": 612,
+ "by_position": {
+  "0": {
+   "max_z_shift": 0.8660550435476515,
+   "mean_feature_infer": 6.6011793869733815,
+   "mean_feature_train": 5.566656910181045,
+   "mean_z_shift": 0.3496267773052471,
+   "n": 100
+  },
+  "1": {
+   "max_z_shift": 0.8505953608198205,
+   "mean_feature_infer": 0.7122838193178177,
+   "mean_feature_train": 0.4868584537506104,
+   "mean_z_shift": 0.07623414184344399,
+   "n": 100
+  },
+  "2": {
+   "max_z_shift": 0.3723119416844577,
+   "mean_feature_infer": 0.3281722187995911,
+   "mean_feature_train": 0.18195091664791108,
+   "mean_z_shift": 0.0491540164526618,
+   "n": 100
+  },
+  "4": {
+   "max_z_shift": 0.4656943358329092,
+   "mean_feature_infer": 0.3620656228065491,
+   "mean_feature_train": 0.20824120163917542,
+   "mean_z_shift": 0.0519790233265597,
+   "n": 100
+  },
+  "8": {
+   "max_z_shift": 0.5012806159378622,
+   "mean_feature_infer": 0.4990877676010132,
+   "mean_feature_train": 0.34713845133781435,
+   "mean_z_shift": 0.0518710259989528,
+   "n": 100
+  },
+  "16": {
+   "max_z_shift": 1.3538129514808297,
+   "mean_feature_infer": 0.3119470716405798,
+   "mean_feature_train": 0.19234764942416438,
+   "mean_z_shift": 0.04040039276803481,
+   "n": 1350
+  },
+  "24": {
+   "max_z_shift": 0.3337875101728942,
+   "mean_feature_infer": 0.33622037708759306,
+   "mean_feature_train": 0.21438588976860046,
+   "mean_z_shift": 0.04151834877759474,
+   "n": 100
+  },
+  "32": {
+   "max_z_shift": 0.4642162817290295,
+   "mean_feature_infer": 0.3709685027599335,
+   "mean_feature_train": 0.24998552083969117,
+   "mean_z_shift": 0.040782411401307304,
+   "n": 100
+  },
+  "48": {
+   "max_z_shift": 0.17148689825166752,
+   "mean_feature_infer": 0.23866709053516388,
+   "mean_feature_train": 0.15661194384098054,
+   "mean_z_shift": 0.027691931884259894,
+   "n": 100
+  },
+  "63": {
+   "max_z_shift": 0.15363992098978718,
+   "mean_feature_infer": 0.18831202030181884,
+   "mean_feature_train": 0.1210065883398056,
+   "mean_z_shift": 0.022758451505571695,
+   "n": 100
+  }
+ },
+ "max_abs_dQ_max": 0.005082994699478149,
+ "max_abs_dQ_over_reps_median": 0.00022581219673156738,
+ "states_where_dQ_max_exceeds_margin": 2,
+ "top1_top2_Q_margin_median": 0.051986709237098694,
+ "top1_top2_Q_margin_p05": 0.004369255900382995
+}

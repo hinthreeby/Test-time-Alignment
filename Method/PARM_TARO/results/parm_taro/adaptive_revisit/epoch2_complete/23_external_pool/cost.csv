@@ -1,0 +1,4 @@
+N prompts,tokens (2 configs x 5 alpha x 64),hours @0.1243 s/tok (shared GPU),"hours @0.0532 s/tok (4 shards, free GPU)"
+300,192000,6.6,2.8
+1000,640000,22.1,9.5
+2000,1280000,44.2,18.9

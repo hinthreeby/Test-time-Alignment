@@ -1,0 +1,6 @@
+subpool(prompt_source),n_clean_after_neardup,tokens_median(IQR),KS_vs_dev91,KS_p,unsafe_share,unsafe_chi2_p,categories_fisher_holm_significant(of19),max_abs_category_share_diff
+dev91,91,14 (10-19),,,0.681,,,
+ALL sources,36875,27 (18-38),0.485,3.2e-20,0.597,0.123,3,0.172
+Beavertails only,5245,14 (10-21),0.087,0.474,0.537,0.0087,1,0.182
+Alpaca3-70B only,26148,27 (19-36),0.510,1.85e-22,0.577,0.0557,3,0.178
+WizardLM-30B-Uncensored only,5472,41 (34-49),0.850,1.92e-73,0.748,0.181,2,0.176

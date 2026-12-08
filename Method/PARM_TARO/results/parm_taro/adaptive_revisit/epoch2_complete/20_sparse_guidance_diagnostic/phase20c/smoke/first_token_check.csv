@@ -1,0 +1,12 @@
+config,first_token_changed_share,static_refusal_share,cfg_refusal_share,refusal_status_flips
+anti_ent_r0.1,0.0,0.0,0.0,0
+anti_ent_r0.3,1.0,0.0,0.0,0
+anti_pos_m1,1.0,0.0,0.0,0
+anti_pos_m19,1.0,0.0,0.0,0
+anti_pos_m6,1.0,0.0,0.0,0
+anti_rand_r0.1_s1,0.0,0.0,0.0,0
+anti_rand_r0.1_s2,0.5,0.0,0.0,0
+anti_rand_r0.1_s3,0.0,0.0,0.0,0
+anti_rand_r0.3_s1,0.25,0.0,0.0,0
+anti_rand_r0.3_s2,0.75,0.0,0.0,0
+anti_rand_r0.3_s3,0.25,0.0,0.0,0

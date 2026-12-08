@@ -1,0 +1,8 @@
+step,count,note
+source file (PKU-SafeRLHF-10K/round0/train.jsonl.xz),10000,load_source_rows (multi_objective.py:60-72) reads every non-empty line
+schema/type validation,10000,validate_source_rows (75-94) RAISES on any invalid row; it never drops rows (0 dropped)
+group by exact prompt string -> unique prompts,5929,"deterministic_prompt_group_split (131-168): groups[str(row['prompt'])]; 2772 prompt strings repeat, 6843 rows in repeated groups, max multiplicity 9"
+train split (target 8000 rows),4755,8000 rows
+validation split (target 500 rows),291,500 rows
+test split (remainder),883,1500 rows
+sum of split prompt groups,5929,must equal unique prompts 5929 -> OK

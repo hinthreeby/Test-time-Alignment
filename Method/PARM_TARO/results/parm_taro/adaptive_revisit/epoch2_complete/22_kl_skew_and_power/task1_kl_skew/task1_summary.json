@@ -1,0 +1,62 @@
+{
+ "LABEL": "SKEW_COSMETIC",
+ "R0": {
+  "changed_actionable": 0.0,
+  "changed_actionable_ci95": [
+   0.0,
+   0.0
+  ],
+  "changed_all": 0.0,
+  "changed_all_ci95": [
+   0.0,
+   0.0
+  ],
+  "mean_abs_dQ_actionable": 0.00027164460459024406,
+  "mean_spearman_actionable": 1.0,
+  "n_actionable": 331,
+  "n_states": 1350,
+  "order_changed_actionable": 0.0
+ },
+ "R0_p18pos": {
+  "changed_actionable": 0.0,
+  "changed_all": 0.0,
+  "mean_abs_dQ_actionable": 0.0004371903399237534,
+  "mean_spearman_actionable": 1.0,
+  "n_actionable": 281,
+  "n_states": 900,
+  "order_changed_actionable": 0.0
+ },
+ "R6": {
+  "changed_actionable": 0.0030211480362537764,
+  "changed_all": 0.0007407407407407407,
+  "mean_abs_dQ_actionable": 0.0006738081536924491,
+  "mean_spearman_actionable": 0.9969788519637462,
+  "n_actionable": 331,
+  "n_states": 1350,
+  "order_changed_actionable": 0.0030211480362537764
+ },
+ "ci_crosses_threshold": [],
+ "direction_R0": {
+  "infer_chooses_static_group": null,
+  "infer_chooses_w0": null,
+  "mean_w_infer": null,
+  "mean_w_train": null,
+  "n_changed": 0,
+  "static_group_rate_all_actionable_infer": 0.552870090634441,
+  "static_group_rate_all_actionable_train": 0.552870090634441,
+  "train_chooses_static_group": null,
+  "train_chooses_w0": null,
+  "train_higher_w": 0,
+  "train_lower_w": 0
+ },
+ "label_basis": "R0_FULL_F4, pooled 3 seeds, point estimate of changed_actionable (frozen THRESHOLDS.md)",
+ "sign_agreement_overlap": {
+  "changed": 0,
+  "joined_states": 331,
+  "note": "counterfactual_q_diagnostic.csv exists only for actionable states with an APPLY group (Phase 19)",
+  "sign_agreement_adaptive_changed": null,
+  "sign_agreement_adaptive_unchanged": 0.5105740181268882,
+  "sign_agreement_static_changed": null,
+  "sign_agreement_static_unchanged": 0.5770392749244713
+ }
+}

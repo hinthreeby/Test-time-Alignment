@@ -1,0 +1,7 @@
+{
+ "folds": {
+  "0fccceb32ca4df208765ad0b3e9b5f41dbad0082c1015387fa71f8caef2d7d3e": 0,
+  "11698f67b24b654dc72ea0d6a0a9c1ddd49bc342aedd3fdb72203cde716df411": 1
+ },
+ "rule": "sort prompt sha256; fold = rank mod 3"
+}

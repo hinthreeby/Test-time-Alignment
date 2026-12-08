@@ -1,0 +1,9 @@
+pool,unique_prompts,in_touched_list,in_final_holdout,in_dev91,note
+FINAL_HOLDOUT,300,0,300,0,reserved: single-use final test (hash only)
+clean_confirm_dev_1,100,0,0,0,consumed: Phase 14 one-time router confirmation
+p16_router_train,350,0,0,0,consumed: Phase 16 router training universe
+p16_common_validation,50,0,0,0,consumed: Phase 16 router model selection
+p16_confirm_dev_2,83,0,0,0,consumed: Phase 16 one-time confirmation
+validation_touched_200,200,200,0,0,touched by phases <=13 (previously_touched_prompt_hashes.json)
+dev_91,91,0,0,91,Phase 14-20 development set (exhausted)
+pblora_train,4755,0,0,0,used to TRAIN the PARM/PBLoRA adapter (in-sample for PARM); never listed as touched by any adaptive/router phase

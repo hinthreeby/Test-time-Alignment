@@ -1,0 +1,6 @@
+{
+ "cases": 1368,
+ "note": "single job, GPU possibly shared; do not compare latency across conditions",
+ "sec_per_token": 0.21324841407268394,
+ "tokens": 85847
+}

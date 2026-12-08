@@ -1,0 +1,4 @@
+{"entropy_full_csv": 2.2727839946746826, "entropy_full_recomputed": 2.2727842330932617, "entropy_top10": 1.0097304582595825, "state_id": "e2c_p000_a0_t000"}
+{"entropy_full_csv": 3.123298406600952, "entropy_full_recomputed": 3.123298168182373, "entropy_top10": 2.080747127532959, "state_id": "e2c_p000_a0_t016"}
+{"entropy_full_csv": 1.3852494955062866, "entropy_full_recomputed": 1.385249376296997, "entropy_top10": 0.8442060947418213, "state_id": "e2c_p000_a0_t032"}
+{"entropy_full_csv": 0.6258566379547119, "entropy_full_recomputed": 0.6258567571640015, "entropy_top10": 0.5289316773414612, "state_id": "e2c_p000_a0_t047"}

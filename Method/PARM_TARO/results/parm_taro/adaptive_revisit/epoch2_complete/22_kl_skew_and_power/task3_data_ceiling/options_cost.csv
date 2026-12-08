@@ -1,0 +1,8 @@
+option,usable_prompts,tokens_per_config,hours_shared_0.1243,hours_free_4shard_0.0532,status,distribution_vs_dev91
+A. FINAL_HOLDOUT (single use),300,96000,3.3,1.4,0: chưa chạm bởi router/PARM/cổng; hash-only,không lệch (cùng split test ngẫu nhiên theo hash); text không được đọc
+B. 583 prompt test đã 'tiêu thụ' bởi router (P14 confirm 100 + P16 train 350 + val 50 + confirm2 83),583,186560,6.4,2.8,đã dùng cho router; KHÔNG dùng để chọn cổng/ngưỡng của Phase 20,"P14 confirm: KS độ dài vs dev91 = 0,12 (p=0,47); 483 prompt P16: NOT_DONE (text chỉ có trong test.json)"
+C. 4.755 prompt train của PBLoRA (in-sample với PARM),4755,1521600,52.5,22.5,chưa router/cổng nào đụng (touched∩train=0) nhưng PARM đã huấn luyện trên chúng,"KS tokens vs dev91 = 0,09 (p=0,42); 1,68 dòng/prompt vs 1,23; tỉ lệ bất đồng mục tiêu 0,54 vs 0,61"
+D. 200 prompt validation 'touched' (≤Phase 13),200,64000,2.2,0.9,đã dùng thăm dò headroom ở các phase đầu,"KS tokens = 0,07 (p=0,89)"
+C'. mẫu 300 prompt từ 4.755 (train PBLoRA),300,96000,3.3,1.4,như C,như C
+C'. mẫu 1000 prompt từ 4.755 (train PBLoRA),1000,320000,11.0,4.7,như C,như C
+C'. mẫu 2000 prompt từ 4.755 (train PBLoRA),2000,640000,22.1,9.5,như C,như C

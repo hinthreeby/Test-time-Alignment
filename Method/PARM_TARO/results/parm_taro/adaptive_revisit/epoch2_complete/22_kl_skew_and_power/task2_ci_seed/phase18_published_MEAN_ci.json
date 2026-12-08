@@ -1,0 +1,62 @@
+[
+ {
+  "bootstrap_unit": "unique prompt; all preferences and four architecture\u00d7k cells paired",
+  "ci95_high": "0.008003912499996164",
+  "ci95_low": "-0.0044010358160796225",
+  "effect": "D16",
+  "estimate": "0.0018046280947875786",
+  "metric": "MIP",
+  "replicates": "5000",
+  "seed_scope": "MEAN"
+ },
+ {
+  "bootstrap_unit": "unique prompt; all preferences and four architecture\u00d7k cells paired",
+  "ci95_high": "0.008093022355756324",
+  "ci95_low": "-0.005098391335776999",
+  "effect": "DFULL",
+  "estimate": "0.001416451239107645",
+  "metric": "MIP",
+  "replicates": "5000",
+  "seed_scope": "MEAN"
+ },
+ {
+  "bootstrap_unit": "unique prompt; all preferences and four architecture\u00d7k cells paired",
+  "ci95_high": "0.007986455803978519",
+  "ci95_low": "-0.008690733091566804",
+  "effect": "INTERACTION",
+  "estimate": "-0.00038817685567993365",
+  "metric": "MIP",
+  "replicates": "5000",
+  "seed_scope": "MEAN"
+ },
+ {
+  "bootstrap_unit": "unique prompt; all preferences and four architecture\u00d7k cells paired",
+  "ci95_high": "0.008983379177864584",
+  "ci95_low": "-0.011906160236949744",
+  "effect": "D16",
+  "estimate": "-0.003916609695294078",
+  "metric": "HV",
+  "replicates": "5000",
+  "seed_scope": "MEAN"
+ },
+ {
+  "bootstrap_unit": "unique prompt; all preferences and four architecture\u00d7k cells paired",
+  "ci95_high": "0.016067348207994485",
+  "ci95_low": "-0.00653537435530245",
+  "effect": "DFULL",
+  "estimate": "0.007172847566220349",
+  "metric": "HV",
+  "replicates": "5000",
+  "seed_scope": "MEAN"
+ },
+ {
+  "bootstrap_unit": "unique prompt; all preferences and four architecture\u00d7k cells paired",
+  "ci95_high": "0.020305543769790577",
+  "ci95_low": "-0.008409656477901024",
+  "effect": "INTERACTION",
+  "estimate": "0.011089457261514427",
+  "metric": "HV",
+  "replicates": "5000",
+  "seed_scope": "MEAN"
+ }
+]

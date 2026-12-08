@@ -1,0 +1,14 @@
+{
+ "PASS": true,
+ "actionable_equal": 1350,
+ "apply_index_equal": 1350,
+ "cand_tokens_equal": 1350,
+ "chosen_index_equal": 1350,
+ "dq_max": 0.0,
+ "dq_median": 0.0,
+ "frac_all_equal": 1.0,
+ "n": 1350,
+ "other_dims_max_diff": 0.0,
+ "rerun_max_abs_q_diff": 0.0,
+ "rerun_max_abs_x_diff": 0.0
+}

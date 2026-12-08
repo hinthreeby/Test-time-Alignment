@@ -1,0 +1,21 @@
+{
+ "definition": "tau_r = quantile(1-r) of Base entropy H_t pooled over every generated step of the static_parm trajectories (dev, all alpha)",
+ "full": {
+  "0.05": 4.344877,
+  "0.1": 3.770574,
+  "0.2": 3.071769,
+  "0.3": 2.515442,
+  "0.5": 1.5628585,
+  "0.8": 0.313654
+ },
+ "n_steps": 28776,
+ "static_mean_H": 1.8132889865512927,
+ "top10": {
+  "0.05": 2.13403725,
+  "0.1": 2.036042,
+  "0.2": 1.837318,
+  "0.3": 1.6301725,
+  "0.5": 1.154077,
+  "0.8": 0.22437899999999977
+ }
+}

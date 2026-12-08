@@ -1,0 +1,90 @@
+{
+ "labels": [
+  "C1_MET",
+  "POSITION_SUFFICES"
+ ],
+ "c1_rows": [
+  {
+   "r": 0.05,
+   "entropy_captured": 0.07877423858591058,
+   "entropy_ci": [
+    0.03051463786243791,
+    0.1405165010964473
+   ],
+   "diff_vs_random": 0.028049161018130687,
+   "diff_ci": [
+    -0.02060469685389204,
+    0.08989216054347993
+   ],
+   "meets_c1": false
+  },
+  {
+   "r": 0.1,
+   "entropy_captured": 0.20337225273043757,
+   "entropy_ci": [
+    0.1292874743466443,
+    0.2918538413906822
+   ],
+   "diff_vs_random": 0.1015905298773237,
+   "diff_ci": [
+    0.02589658804928108,
+    0.19042412906043152
+   ],
+   "meets_c1": false
+  },
+  {
+   "r": 0.2,
+   "entropy_captured": 0.45389785339709543,
+   "entropy_ci": [
+    0.34858758185476435,
+    0.561872759351013
+   ],
+   "diff_vs_random": 0.2551142598427272,
+   "diff_ci": [
+    0.14827986230464316,
+    0.3652233882315102
+   ],
+   "meets_c1": false
+  },
+  {
+   "r": 0.3,
+   "entropy_captured": 0.6697272063257137,
+   "entropy_ci": [
+    0.5695567664405252,
+    0.7661380212321761
+   ],
+   "diff_vs_random": 0.3701934068282401,
+   "diff_ci": [
+    0.26903104886024337,
+    0.46629772264199604
+   ],
+   "meets_c1": true
+  }
+ ],
+ "position_ge_entropy_at_r_0.1_0.2_0.3": true,
+ "top10_available": true,
+ "n_bootstrap": 5000,
+ "n_perms": 200,
+ "seed": 20260101,
+ "rep": {
+  "static_mip": 0.6200241767373065,
+  "oracle_mip": 0.6395782335096374,
+  "oracle_gain_mip": 0.019554056772330988,
+  "n_gain_gt0": 432,
+  "n_oracle_w_ne_static": 432,
+  "n_changed_at_position0": 276,
+  "n_pos0_states": 500,
+  "n_num_distinct_next_tokens_gt1": 759,
+  "n_num_distinct_gt1_at_pos0": 420,
+  "mean_gain_in_changed": 0.11316005076580433,
+  "n_oracle_w0": 236,
+  "n_oracle_w_ge_0p6": 172,
+  "reference_stage4": {
+   "static_mip": 0.6200241767373065,
+   "oracle_mip": 0.6395782335096374,
+   "oracle_gain_mip": 0.019554056772330908,
+   "token_changing_fraction": 0.1728
+  },
+  "ref_note": "432 = states with strictly positive oracle gain = states where oracle w != 0.5 = token_changing_fraction 0.1728 of Phase 4"
+ }
+}

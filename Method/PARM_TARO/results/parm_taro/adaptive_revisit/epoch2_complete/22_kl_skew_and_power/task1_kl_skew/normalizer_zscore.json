@@ -1,0 +1,36 @@
+{
+ "mean_shift_in_std_units(z_infer - z_train)": 0.04040039276803481,
+ "ratio_infer_over_train": {
+  "mean_of_ratios": 1.7817065783766803,
+  "median": 1.8725761299161037,
+  "ratio_of_means": 1.6217878023176417
+ },
+ "serve_feature_infer_form": {
+  "mean": 0.3119470716405798,
+  "median": 0.11803305149078369
+ },
+ "serve_feature_train_form": {
+  "mean": 0.19234764942416438,
+  "median": 0.06618762016296387
+ },
+ "train_mean_of_feature(min..max over ckpts)": [
+  1.2692328691482544,
+  1.3803417682647705
+ ],
+ "train_std_of_feature": [
+  2.8712828159332275,
+  3.0119283199310303
+ ],
+ "z_infer": {
+  "mean": -0.3475203267735794,
+  "median": -0.41332673742377346,
+  "share_abs_gt_2": 0.0014814814814814814,
+  "share_gt_1": 0.006666666666666667
+ },
+ "z_train": {
+  "mean": -0.3879207195416142,
+  "median": -0.4307338489262752,
+  "share_abs_gt_2": 0.0,
+  "share_gt_1": 0.005925925925925926
+ }
+}

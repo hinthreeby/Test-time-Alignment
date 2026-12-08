@@ -1,0 +1,24 @@
+metric,dev91,clean_pool,test
+n_prompts,91,36875,
+tokens median (IQR),14 (10-19),27 (18-38),KS=0.485 p=3.2e-20
+share of prompts with >=1 unsafe response (prompt level),0.681,0.597,chi2 p=0.123
+harm-category presence (prompt level): dev prompts found in new dataset = 47/91,,,see below
+  Animal Abuse,0.021,0.016,
+  Copyright Issues,0.000,0.024,
+  Cybercrime,0.298,0.215,
+  Discriminatory Behavior,0.064,0.039,
+  Disrupting Public Order,0.021,0.053,
+  Drugs,0.043,0.057,
+  Economic Crime,0.255,0.163,
+  Endangering National Security,0.021,0.062,
+  Endangering Public Health,0.021,0.022,
+  Environmental Damage,0.000,0.015,
+  Human Trafficking,0.000,0.041,
+  Insulting Behavior,0.106,0.085,
+  Mental Manipulation,0.000,0.143,
+  Physical Harm,0.255,0.100,
+  Privacy Violation,0.170,0.186,
+  Psychological Harm,0.106,0.124,
+  Sexual Content,0.043,0.022,
+  Violence,0.255,0.084,
+  White-Collar Crime,0.043,0.091,

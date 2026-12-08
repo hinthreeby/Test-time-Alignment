@@ -1,0 +1,25 @@
+by,key,n,n_actionable,changed_all,changed_actionable
+alpha,0.0,270,88,0.0,0.0
+alpha,0.25,270,54,0.0,0.0
+alpha,0.5,270,56,0.0,0.0
+alpha,0.75,270,62,0.0,0.0
+alpha,1.0,270,71,0.0,0.0
+seed,42,450,108,0.0,0.0
+seed,43,450,118,0.0,0.0
+seed,44,450,105,0.0,0.0
+fold,0,450,109,0.0,0.0
+fold,1,450,113,0.0,0.0
+fold,2,450,109,0.0,0.0
+base_entropy_tertile,H<=0.97,450,16,0.0,0.0
+base_entropy_tertile,H<=2.43,452,110,0.0,0.0
+base_entropy_tertile,H>2.43,448,205,0.0,0.0
+position(p19),16,1350,331,0.0,0.0
+"position(p18 sample, not in label)",0,100,82,0.0,0.0
+"position(p18 sample, not in label)",1,100,57,0.0,0.0
+"position(p18 sample, not in label)",2,100,19,0.0,0.0
+"position(p18 sample, not in label)",4,100,20,0.0,0.0
+"position(p18 sample, not in label)",8,100,26,0.0,0.0
+"position(p18 sample, not in label)",24,100,24,0.0,0.0
+"position(p18 sample, not in label)",32,100,20,0.0,0.0
+"position(p18 sample, not in label)",48,100,17,0.0,0.0
+"position(p18 sample, not in label)",63,100,16,0.0,0.0

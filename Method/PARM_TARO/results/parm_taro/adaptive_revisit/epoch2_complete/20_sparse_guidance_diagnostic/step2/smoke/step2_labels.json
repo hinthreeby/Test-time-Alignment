@@ -1,0 +1,93 @@
+{
+ "candidate_r_available": [
+  0.05,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "chosen_r_by_heldout_fold": {
+  "0": 0.2,
+  "1": 0.3
+ },
+ "n_configs_run": 37,
+ "n_configs_prereg": 37,
+ "nested_dmip_vs_static": {
+  "est": -0.003867725939328437,
+  "lo": -0.007735451878656874,
+  "hi": 0.0
+ },
+ "nested_ent_minus_pos": {
+  "est": 0.08843668388717374,
+  "lo": 0.0,
+  "hi": 0.17687336777434748
+ },
+ "nested_ent_minus_rand": {
+  "est": 0.0059223360458516144,
+  "lo": -0.008172087151868651,
+  "hi": 0.02001675924357188
+ },
+ "nested_ent_minus_even": {
+  "est": 0.017247439812154916,
+  "lo": -0.0006526576199906153,
+  "hi": 0.03514753724430045
+ },
+ "controls_condition_met": false,
+ "note_if_non_inferior_to_static_but_not_better_than_controls": "label stays INCONCLUSIVE_CI_WIDE per PREREG; see vs-static CI and ent-minus-control CIs",
+ "c2_label": [
+  "INCONCLUSIVE_CI_WIDE"
+ ],
+ "fixed_r_tests_unadjusted": [
+  {
+   "config": "ent_r0.05",
+   "d_mip": -0.019982852277721883,
+   "d_mip_lo": -0.03223025267678689,
+   "d_mip_hi": -0.007735451878656874,
+   "gate_rate_measured": 0.1875,
+   "tokens_differ_from_static_mean": 7.25
+  },
+  {
+   "config": "ent_r0.1",
+   "d_mip": -0.019982852277721883,
+   "d_mip_lo": -0.03223025267678689,
+   "d_mip_hi": -0.007735451878656874,
+   "gate_rate_measured": 0.1875,
+   "tokens_differ_from_static_mean": 7.25
+  },
+  {
+   "config": "ent_r0.2",
+   "d_mip": -0.003867725939328437,
+   "d_mip_lo": -0.007735451878656874,
+   "d_mip_hi": 0.0,
+   "gate_rate_measured": 0.21875,
+   "tokens_differ_from_static_mean": 4.0
+  },
+  {
+   "config": "ent_r0.3",
+   "d_mip": 0.017057086295183987,
+   "d_mip_lo": 0.0,
+   "d_mip_hi": 0.034114172590367975,
+   "gate_rate_measured": 0.3125,
+   "tokens_differ_from_static_mean": 0.75
+  },
+  {
+   "config": "ent_r0.5",
+   "d_mip": 0.0,
+   "d_mip_lo": 0.0,
+   "d_mip_hi": 0.0,
+   "gate_rate_measured": 0.5,
+   "tokens_differ_from_static_mean": 0.0
+  },
+  {
+   "config": "ent_r0.8",
+   "d_mip": 0.0,
+   "d_mip_lo": 0.0,
+   "d_mip_hi": 0.0,
+   "gate_rate_measured": 0.78125,
+   "tokens_differ_from_static_mean": 0.0
+  }
+ ],
+ "gate_inferior_all_2a": false,
+ "static_mip_this_run": 0.6096632358088474,
+ "static_hv_this_run": 0.31520988114844245,
+ "warning": "dev EXPLORATORY; static MIP differs across sets (0.588-0.637); latency not reported (shards shared one GPU)"
+}

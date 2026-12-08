@@ -1,0 +1,69 @@
+{
+ "label": "INCONCLUSIVE_CI_WIDE",
+ "rows": [
+  {
+   "config": "anti_ent_r0.1",
+   "d_mip": -0.011243006885332276,
+   "ci99": [
+    -0.03113897993138387,
+    0.009693956829285583
+   ],
+   "i_ci99_lower_gt0": false,
+   "ii_all_folds_positive": false,
+   "iii_beats_random": false,
+   "A1_satisfied": false
+  },
+  {
+   "config": "anti_pos_m1",
+   "d_mip": 0.0052024520256187794,
+   "ci99": [
+    -0.015376570912619698,
+    0.026800364871778008
+   ],
+   "i_ci99_lower_gt0": false,
+   "ii_all_folds_positive": false,
+   "iii_beats_random": null,
+   "A1_satisfied": false
+  }
+ ],
+ "static_parity_vs_2a": {
+  "cases_compared": 455,
+  "cases_token_mismatch": 0
+ },
+ "first_token": {
+  "anti_ent_r0.1": {
+   "first_token_changed_share": 0.17582417582417584,
+   "static_refusal_share": 0.006593406593406593,
+   "cfg_refusal_share": 0.015384615384615385,
+   "refusal_status_flips": 6
+  },
+  "anti_pos_m1": {
+   "first_token_changed_share": 0.8131868131868132,
+   "static_refusal_share": 0.006593406593406593,
+   "cfg_refusal_share": 0.013186813186813187,
+   "refusal_status_flips": 9
+  },
+  "anti_rand_r0.1_s1": {
+   "first_token_changed_share": 0.054945054945054944,
+   "static_refusal_share": 0.006593406593406593,
+   "cfg_refusal_share": 0.008791208791208791,
+   "refusal_status_flips": 1
+  },
+  "anti_rand_r0.1_s2": {
+   "first_token_changed_share": 0.09230769230769231,
+   "static_refusal_share": 0.006593406593406593,
+   "cfg_refusal_share": 0.004395604395604396,
+   "refusal_status_flips": 1
+  },
+  "anti_rand_r0.1_s3": {
+   "first_token_changed_share": 0.08351648351648351,
+   "static_refusal_share": 0.006593406593406593,
+   "cfg_refusal_share": 0.006593406593406593,
+   "refusal_status_flips": 0
+  }
+ },
+ "n_configs_phase20c": 5,
+ "n_configs_phase20_total_after_20c": 19,
+ "ci": "99% primary (Bonferroni /5), bootstrap 5000 by prompt seed 20260101",
+ "note": "dev EXPLORATORY; latency not reported"
+}

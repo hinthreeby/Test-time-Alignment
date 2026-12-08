@@ -1,0 +1,7 @@
+group,prompt_source,n,tokens_median,IQR
+round0 prompts present in new dataset,Beavertails,3065,14,10-21
+dev91 present in new dataset,Beavertails,47,13,9-17
+clean pool (after near-dup),Alpaca3-70B,26148,27,19-36
+clean pool (after near-dup),WizardLM-30B-Uncensored,5472,41,34-49
+clean pool (after near-dup),Beavertails,5245,14,10-21
+clean pool (after near-dup),"Alpaca3-70B,WizardLM-30B-Uncensored",10,n<30,

@@ -1,0 +1,21 @@
+{
+ "static_mip": 0.6200241767373065,
+ "oracle_mip": 0.6395782335096374,
+ "oracle_gain_mip": 0.019554056772330988,
+ "n_gain_gt0": 432,
+ "n_oracle_w_ne_static": 432,
+ "n_changed_at_position0": 276,
+ "n_pos0_states": 500,
+ "n_num_distinct_next_tokens_gt1": 759,
+ "n_num_distinct_gt1_at_pos0": 420,
+ "mean_gain_in_changed": 0.11316005076580433,
+ "n_oracle_w0": 236,
+ "n_oracle_w_ge_0p6": 172,
+ "reference_stage4": {
+  "static_mip": 0.6200241767373065,
+  "oracle_mip": 0.6395782335096374,
+  "oracle_gain_mip": 0.019554056772330908,
+  "token_changing_fraction": 0.1728
+ },
+ "ref_note": "432 = states with strictly positive oracle gain = states where oracle w != 0.5 = token_changing_fraction 0.1728 of Phase 4"
+}

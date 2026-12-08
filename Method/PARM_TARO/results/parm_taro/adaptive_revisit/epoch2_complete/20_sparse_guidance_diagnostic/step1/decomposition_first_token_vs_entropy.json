@@ -1,0 +1,22 @@
+{
+ "total_gain_sum": 48.88514193082747,
+ "gain_sum_pos0": 36.109562692268895,
+ "share_gain_pos0": 0.7386613041517597,
+ "share_gain_after_removing_pos0": 0.2613386958482403,
+ "n_gain_states": 432,
+ "n_gain_states_pos0": 276,
+ "share_gain_in_states_below_median_entropy": 0.06107323152182767,
+ "share_gain_in_top20pct_entropy": 0.4538978533970955,
+ "overlap_entropy_r0.1_with_pos0": 0.44,
+ "pos0_share_inside_entropy_gate_r0.1": 0.22,
+ "overlap_entropy_r0.2_with_pos0": 0.46,
+ "pos0_share_inside_entropy_gate_r0.2": 0.46,
+ "overlap_entropy_r0.3_with_pos0": 0.4573333333333333,
+ "pos0_share_inside_entropy_gate_r0.3": 0.686,
+ "overlap_entropy_r0.5_with_pos0": 0.376,
+ "pos0_share_inside_entropy_gate_r0.5": 0.94,
+ "mean_entropy_pos0": 3.685730498433113,
+ "mean_entropy_nonpos0": 1.650076966513222,
+ "spearman_entropy_gain_all": 0.37406392110873227,
+ "spearman_entropy_gain_nonpos0": 0.25448466211147114
+}

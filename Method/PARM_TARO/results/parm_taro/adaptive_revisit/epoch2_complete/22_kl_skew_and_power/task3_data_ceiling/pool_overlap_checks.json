@@ -1,0 +1,10 @@
+{
+ "dev\u2229touched": 0,
+ "reserve == p16 train+val+confirm2": true,
+ "test accounted = confirm1+final+reserve": 883,
+ "test prompt groups (manifest)": 883,
+ "touched\u2229train": 0,
+ "touched\u2229val": 200,
+ "train\u2229val": 0,
+ "val - touched - dev": 0
+}

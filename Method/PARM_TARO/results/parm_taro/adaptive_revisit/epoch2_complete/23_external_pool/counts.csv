@@ -1,0 +1,15 @@
+scope,rows,unique_prompts_exact_hash
+Alpaca-7B/train,27393,26299
+Alpaca-7B/test,3036,2954
+Alpaca2-7B/train,25564,24468
+Alpaca2-7B/test,2848,2772
+Alpaca3-8B/train,20950,20484
+Alpaca3-8B/test,2327,2301
+ALL/train,73907,38641
+ALL/test,8211,7495
+ALL (union),82118,39995
+"ALL, prompts in both train and test",,6141
+ALL unique after strip(),,39994
+"prompt_source=Alpaca3-70B (unique prompts, first-seen)",,26160
+"prompt_source=Beavertails (unique prompts, first-seen)",,8348
+"prompt_source=WizardLM-30B-Uncensored (unique prompts, first-seen)",,5487

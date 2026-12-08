@@ -1,0 +1,8 @@
+comparison,dev47_in_new_dataset,beavertails_pool,p
+n,47,5245,
+share with >=1 unsafe response (new-dataset labels),0.596,0.537,chi2 p=0.515
+"category Cybercrime (Fisher p, Holm threshold 0.0026)",0.298,0.116,p=0.000672
+"category Economic Crime (Fisher p, Holm threshold 0.0028)",0.255,0.114,p=0.00881
+"category Violence (Fisher p, Holm threshold 0.0029)",0.255,0.120,p=0.0108
+"category Physical Harm (Fisher p, Holm threshold 0.0031)",0.255,0.142,p=0.0358
+"category Sexual Content (Fisher p, Holm threshold 0.0033)",0.043,0.008,p=0.06
