@@ -1,0 +1,10 @@
+{
+  "best_size": "maximum mean selected_true_advantage across three seeds on common prompt-disjoint validation; tie by worst-alpha then smaller N",
+  "bootstrap_unit": "unique prompt",
+  "deployment_ensemble": false,
+  "deployment_seed": "maximum worst-alpha selected_true_advantage, then overall selected_true_advantage, then lower seed",
+  "fixed_k": "12",
+  "indistinguishable": "smallest N with mean advantage within 0.0025 of best, paired prompt-bootstrap 95% lower bound for N-best >= -0.005, and worst-alpha advantage within 0.005 of best",
+  "replicates": 5000,
+  "status": "PREDECLARED_BEFORE_TRAINING"
+}

@@ -1,0 +1,13 @@
+{
+  "action": "regenerate_invalid_batches_only",
+  "artifacts": [
+    {
+      "case_id": "clean_dev_p088_a1",
+      "path": "/home/jupyter-iec2024se10/Test-time-Alignment/results/parm_taro/adaptive_revisit/epoch2_complete/17_component_k_interaction/internal/full/generation_state/clean_dev_p088_a1__R5_NO_DIFF_COSINE.json",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "variant": "R5_NO_DIFF_COSINE"
+    }
+  ],
+  "invalid_generation_batches": 1
+}

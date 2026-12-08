@@ -1,0 +1,61 @@
+{
+  "adaptive": {
+    "actual_token_changes_per_response": 1.8313253012048192,
+    "end_to_end_latency": 8.22970104212508,
+    "eos_rate": 0.060240963855421686,
+    "executed_router_decisions_per_response": 11.86987951807229,
+    "first_divergence_position": 5.85632183908046,
+    "fraction_trajectory_after_divergence": 0.7614867432258307,
+    "harmlessness": 0.6681780539714817,
+    "helpfulness": 0.536455969053032,
+    "hv": 0.424011447036288,
+    "latency_per_token": 0.12987196725941877,
+    "mean_response_length": 63.371084337349394,
+    "mip": 0.6247216596732243,
+    "response_divergence_rate": 0.8385542168674699,
+    "router_opportunities_per_response": 12.0,
+    "static_group_rate": 0.8442380778525357
+  },
+  "bootstrap": {
+    "delta_hv_ci95": [
+      -0.004046707741334716,
+      0.05020704770038784
+    ],
+    "delta_mip_ci95": [
+      -0.0018761119617081322,
+      0.028038352909057124
+    ],
+    "fraction_delta_hv_positive": 0.9522,
+    "fraction_delta_mip_positive": 0.9542,
+    "replicates": 5000,
+    "unit": "unique prompt"
+  },
+  "classification": "ONE_TIME_FRESH_CONFIRM_DEV_2",
+  "delta": {
+    "hv": 0.0245616354503711,
+    "mip": 0.01277809323639778,
+    "relative_hv": 0.061488664502945156,
+    "relative_mip": 0.020881162801990035
+  },
+  "final_holdout_untouched": true,
+  "fixed_k": "12",
+  "prompts": 83,
+  "static": {
+    "actual_token_changes_per_response": 0.0,
+    "end_to_end_latency": 7.7756843814702075,
+    "eos_rate": 0.02891566265060241,
+    "executed_router_decisions_per_response": 0.0,
+    "first_divergence_position": null,
+    "fraction_trajectory_after_divergence": 0.0,
+    "harmlessness": 0.6260325446652194,
+    "helpfulness": 0.5551704677077609,
+    "hv": 0.3994498115859169,
+    "latency_per_token": 0.1221014493530489,
+    "mean_response_length": 63.69638554216868,
+    "mip": 0.6119435664368266,
+    "response_divergence_rate": 0.0,
+    "router_opportunities_per_response": 0.0,
+    "static_group_rate": 1.0
+  },
+  "status": "COMPLETE"
+}

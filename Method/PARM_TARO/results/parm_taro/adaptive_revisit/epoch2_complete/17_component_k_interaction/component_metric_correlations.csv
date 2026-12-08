@@ -1,0 +1,151 @@
+scope,alpha_helpfulness,diagnostic,target,spearman,ci95_low,ci95_high,rows,bootstrap_replicates,bootstrap_unit,causal_claim
+overall,ALL,actual_token_changes,delta_mip,0.12347632735695346,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,actual_token_changes,delta_mip,0.283075569349341,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,actual_token_changes,delta_mip,0.06342495067968726,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,actual_token_changes,delta_mip,0.2630466375557556,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,actual_token_changes,delta_mip,-0.0433911893252515,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,actual_token_changes,delta_mip,0.04895961105098666,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,actual_token_changes,delta_hv,0.052436321838633664,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,actual_token_changes,delta_hv,0.0654278438590458,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,actual_token_changes,delta_hv,-0.1800378424556737,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,actual_token_changes,delta_hv,0.2014020363688315,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,actual_token_changes,delta_hv,0.06831330832231904,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,actual_token_changes,delta_hv,0.07521976606924315,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,actual_token_changes,delta_helpfulness,-0.1274075846078171,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,actual_token_changes,delta_helpfulness,-0.09725159104218713,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,actual_token_changes,delta_helpfulness,-0.43974632471249836,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,actual_token_changes,delta_helpfulness,-0.05830644588799321,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,actual_token_changes,delta_helpfulness,-0.18246551408567296,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,actual_token_changes,delta_helpfulness,0.04895961105098666,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,actual_token_changes,delta_harmlessness,0.2114557665383116,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,actual_token_changes,delta_harmlessness,0.283075569349341,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,actual_token_changes,delta_harmlessness,0.15199733794465403,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,actual_token_changes,delta_harmlessness,0.2005118616224499,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,actual_token_changes,delta_harmlessness,0.27013796841464266,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,actual_token_changes,delta_harmlessness,0.09324580468347005,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,response_divergence_rate,delta_mip,0.14515436113057936,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,response_divergence_rate,delta_mip,0.29399361801386575,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,response_divergence_rate,delta_mip,0.057806351144165616,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,response_divergence_rate,delta_mip,0.22526765368477514,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,response_divergence_rate,delta_mip,-0.05680557535736165,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,response_divergence_rate,delta_mip,0.09174929448228385,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,response_divergence_rate,delta_hv,0.009860280309771438,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,response_divergence_rate,delta_hv,-0.032319237764981454,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,response_divergence_rate,delta_hv,-0.20332658645689142,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,response_divergence_rate,delta_hv,0.18805726974277964,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,response_divergence_rate,delta_hv,0.018712424823601487,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,response_divergence_rate,delta_hv,0.05300080603588241,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,response_divergence_rate,delta_helpfulness,-0.13438992515341372,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,response_divergence_rate,delta_helpfulness,-0.20216240450233225,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,response_divergence_rate,delta_helpfulness,-0.4602189037037432,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,response_divergence_rate,delta_helpfulness,0.0376560172826182,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,response_divergence_rate,delta_helpfulness,-0.1581645431518697,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,response_divergence_rate,delta_helpfulness,0.09174929448228385,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,response_divergence_rate,delta_harmlessness,0.17364060415546959,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,response_divergence_rate,delta_harmlessness,0.29399361801386575,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,response_divergence_rate,delta_harmlessness,0.15467104765601072,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,response_divergence_rate,delta_harmlessness,0.1125224185072319,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,response_divergence_rate,delta_harmlessness,0.19157958747972953,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,response_divergence_rate,delta_harmlessness,0.05255542111121114,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_diff_norm,delta_mip,0.3501613405040224,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_diff_norm,delta_mip,0.24849833147942155,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_diff_norm,delta_mip,0.35172413793103446,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_diff_norm,delta_mip,0.303670745272525,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_diff_norm,delta_mip,0.17730812013348163,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_diff_norm,delta_mip,-0.06384872080088987,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_diff_norm,delta_hv,0.22359927107871463,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_diff_norm,delta_hv,0.19555061179087874,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_diff_norm,delta_hv,0.2,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_diff_norm,delta_hv,0.29076751946607343,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_diff_norm,delta_hv,0.3067853170189099,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_diff_norm,delta_hv,0.08342602892102337,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_diff_norm,delta_helpfulness,-0.054933997066536296,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_diff_norm,delta_helpfulness,0.0002224694104560623,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_diff_norm,delta_helpfulness,-0.024249165739710785,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_diff_norm,delta_helpfulness,-0.3397107897664071,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_diff_norm,delta_helpfulness,0.1604004449388209,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_diff_norm,delta_helpfulness,-0.06384872080088987,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_diff_norm,delta_harmlessness,0.35375261122716567,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_diff_norm,delta_harmlessness,0.24849833147942155,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_diff_norm,delta_harmlessness,0.2832035595105673,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_diff_norm,delta_harmlessness,0.5697441601779756,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_diff_norm,delta_harmlessness,0.19421579532814237,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_diff_norm,delta_harmlessness,0.31568409343715237,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_cosine,delta_mip,-0.30337881683630386,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_cosine,delta_mip,-0.2622914349276974,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_cosine,delta_mip,-0.2640711902113459,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_cosine,delta_mip,-0.2849833147942158,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_cosine,delta_mip,-0.13904338153503895,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_cosine,delta_mip,0.07497219132369298,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_cosine,delta_hv,-0.21667985243788615,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_cosine,delta_hv,-0.23781979977753054,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_cosine,delta_hv,-0.13147942157953282,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_cosine,delta_hv,-0.289432703003337,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_cosine,delta_hv,-0.28409343715239155,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_cosine,delta_hv,-0.07274749721913237,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_cosine,delta_helpfulness,0.04270945375350016,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_cosine,delta_helpfulness,-0.02202447163515017,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_cosine,delta_helpfulness,-0.0037819799777530586,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_cosine,delta_helpfulness,0.2511679644048943,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_cosine,delta_helpfulness,-0.1221357063403782,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_cosine,delta_helpfulness,0.07497219132369298,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_cosine,delta_harmlessness,-0.31988088359482647,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_cosine,delta_harmlessness,-0.2622914349276974,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_cosine,delta_harmlessness,-0.2,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_cosine,delta_harmlessness,-0.4914349276974415,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_cosine,delta_harmlessness,-0.20311457174638486,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_cosine,delta_harmlessness,-0.307230255839822,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_q_margin,delta_mip,0.2470598693275257,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_q_margin,delta_mip,0.24048943270300333,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_q_margin,delta_mip,0.31078976640711903,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_q_margin,delta_mip,0.07764182424916574,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_q_margin,delta_mip,-0.05628476084538376,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_q_margin,delta_mip,-0.189321468298109,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_q_margin,delta_hv,0.10414862882794793,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_q_margin,delta_hv,0.5047830923248053,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_q_margin,delta_hv,0.17285873192436038,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_q_margin,delta_hv,0.11635150166852058,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_q_margin,delta_hv,0.24004449388209118,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_q_margin,delta_hv,-0.06651835372636263,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_q_margin,delta_helpfulness,-0.14119560869371972,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_q_margin,delta_helpfulness,0.3619577308120133,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_q_margin,delta_helpfulness,-0.13904338153503895,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_q_margin,delta_helpfulness,-0.1982202447163515,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_q_margin,delta_helpfulness,-0.19243604004449388,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_q_margin,delta_helpfulness,-0.189321468298109,,,30,0,not_applicable_to_aggregate_HV_cells,False
+overall,ALL,mean_q_margin,delta_harmlessness,0.2540326236721632,,,150,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.0,mean_q_margin,delta_harmlessness,0.24048943270300333,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.25,mean_q_margin,delta_harmlessness,0.2921023359288098,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.5,mean_q_margin,delta_harmlessness,0.2956618464961067,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,0.75,mean_q_margin,delta_harmlessness,0.4602892102335928,,,30,0,not_applicable_to_aggregate_HV_cells,False
+per_alpha,1.0,mean_q_margin,delta_harmlessness,0.19021134593993325,,,30,0,not_applicable_to_aggregate_HV_cells,False
+prompt_level,ALL,actual_token_changes,delta_utility_prompt_level_MIP_contribution,0.03355987359998052,-0.023853167427068975,0.09843403891717929,4550,1000,unique prompt,False
+prompt_level_per_alpha,0.0,actual_token_changes,delta_utility_prompt_level_MIP_contribution,0.04587808555450512,-0.07113815087346068,0.14992974427151926,910,1000,unique prompt,False
+prompt_level_per_alpha,0.25,actual_token_changes,delta_utility_prompt_level_MIP_contribution,0.01136867883737323,-0.10256351594580115,0.13523106802789037,910,1000,unique prompt,False
+prompt_level_per_alpha,0.5,actual_token_changes,delta_utility_prompt_level_MIP_contribution,0.11214156620430694,0.019885914756738614,0.20540707061585992,910,1000,unique prompt,False
+prompt_level_per_alpha,0.75,actual_token_changes,delta_utility_prompt_level_MIP_contribution,0.015093733129906159,-0.09796632837203464,0.11483772325273588,910,1000,unique prompt,False
+prompt_level_per_alpha,1.0,actual_token_changes,delta_utility_prompt_level_MIP_contribution,-0.04049561268011987,-0.17987975239266538,0.10044836112722924,910,1000,unique prompt,False
+prompt_level,ALL,response_divergence_rate,delta_utility_prompt_level_MIP_contribution,0.02445541166427688,-0.04158287233450595,0.09676487605766652,4550,1000,unique prompt,False
+prompt_level_per_alpha,0.0,response_divergence_rate,delta_utility_prompt_level_MIP_contribution,0.07184745218254912,-0.05111958621723947,0.19762669870604282,910,1000,unique prompt,False
+prompt_level_per_alpha,0.25,response_divergence_rate,delta_utility_prompt_level_MIP_contribution,0.04790911475323995,-0.0798657210099993,0.18550241947289953,910,1000,unique prompt,False
+prompt_level_per_alpha,0.5,response_divergence_rate,delta_utility_prompt_level_MIP_contribution,0.1459209885134881,0.025159100941109666,0.27856985555219005,910,1000,unique prompt,False
+prompt_level_per_alpha,0.75,response_divergence_rate,delta_utility_prompt_level_MIP_contribution,-0.07308492326544878,-0.20113541689179731,0.052072691920484325,910,1000,unique prompt,False
+prompt_level_per_alpha,1.0,response_divergence_rate,delta_utility_prompt_level_MIP_contribution,-0.08068422107691654,-0.22301208177570878,0.07800613124699543,910,1000,unique prompt,False
+prompt_level,ALL,mean_diff_norm,delta_utility_prompt_level_MIP_contribution,0.05444716373994012,-0.004894034013893336,0.1152756483343712,4550,1000,unique prompt,False
+prompt_level_per_alpha,0.0,mean_diff_norm,delta_utility_prompt_level_MIP_contribution,0.005646366273040064,-0.11944710453680718,0.12670650251500964,910,1000,unique prompt,False
+prompt_level_per_alpha,0.25,mean_diff_norm,delta_utility_prompt_level_MIP_contribution,0.03208019372606833,-0.0884385761186142,0.15628303711437921,910,1000,unique prompt,False
+prompt_level_per_alpha,0.5,mean_diff_norm,delta_utility_prompt_level_MIP_contribution,0.10936706226186521,-0.008483992304952582,0.22218245404599368,910,1000,unique prompt,False
+prompt_level_per_alpha,0.75,mean_diff_norm,delta_utility_prompt_level_MIP_contribution,0.061348825122321746,-0.07182676789062521,0.18321942771814215,910,1000,unique prompt,False
+prompt_level_per_alpha,1.0,mean_diff_norm,delta_utility_prompt_level_MIP_contribution,0.020525613508936235,-0.09413433354039953,0.14119011203982348,910,1000,unique prompt,False
+prompt_level,ALL,mean_cosine,delta_utility_prompt_level_MIP_contribution,-0.049431707252948785,-0.10633253090136394,0.005925997488653094,4550,1000,unique prompt,False
+prompt_level_per_alpha,0.0,mean_cosine,delta_utility_prompt_level_MIP_contribution,0.0003714977342005316,-0.12217851838853785,0.1124250928717867,910,1000,unique prompt,False
+prompt_level_per_alpha,0.25,mean_cosine,delta_utility_prompt_level_MIP_contribution,-0.03975814082194791,-0.15503378013302832,0.08729565968941272,910,1000,unique prompt,False
+prompt_level_per_alpha,0.5,mean_cosine,delta_utility_prompt_level_MIP_contribution,-0.11582343548973076,-0.2310939778264976,-0.0027949549467210285,910,1000,unique prompt,False
+prompt_level_per_alpha,0.75,mean_cosine,delta_utility_prompt_level_MIP_contribution,-0.047159206456822284,-0.17036199325779272,0.10233771005167802,910,1000,unique prompt,False
+prompt_level_per_alpha,1.0,mean_cosine,delta_utility_prompt_level_MIP_contribution,-0.010560483501004879,-0.12745919070476674,0.09800466859371088,910,1000,unique prompt,False
+prompt_level,ALL,mean_q_margin,delta_utility_prompt_level_MIP_contribution,0.0376095725408528,-0.016813014735653765,0.09454244801616102,4550,1000,unique prompt,False
+prompt_level_per_alpha,0.0,mean_q_margin,delta_utility_prompt_level_MIP_contribution,0.0674093266958504,-0.03697409145489773,0.16489648191810857,910,1000,unique prompt,False
+prompt_level_per_alpha,0.25,mean_q_margin,delta_utility_prompt_level_MIP_contribution,-0.03055980355468509,-0.14624198872374852,0.08476385316850514,910,1000,unique prompt,False
+prompt_level_per_alpha,0.5,mean_q_margin,delta_utility_prompt_level_MIP_contribution,0.1647765383304847,0.057475924365806966,0.26539473302278926,910,1000,unique prompt,False
+prompt_level_per_alpha,0.75,mean_q_margin,delta_utility_prompt_level_MIP_contribution,-0.040319200218941496,-0.14999260137472703,0.06635366999391519,910,1000,unique prompt,False
+prompt_level_per_alpha,1.0,mean_q_margin,delta_utility_prompt_level_MIP_contribution,-0.005187445307638918,-0.1195687897475361,0.10431423469432094,910,1000,unique prompt,False

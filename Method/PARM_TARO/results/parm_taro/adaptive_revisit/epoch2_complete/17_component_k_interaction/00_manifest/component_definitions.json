@@ -1,0 +1,103 @@
+{
+  "action": {
+    "candidate_dependent": true,
+    "input": 929,
+    "projection": "Linear(929,128)+Tanh"
+  },
+  "base": {
+    "input": 4096,
+    "projection": "Linear(4096,128)+Tanh"
+  },
+  "cosine": {
+    "definition": "cosine(unit(h_Base),unit(h_PARM))",
+    "input": 1
+  },
+  "diff": {
+    "definition": "h_PARM-h_Base",
+    "input": 4096,
+    "projection": "Linear(4096,64)+Tanh"
+  },
+  "full_head": "385 -> 128 -> 1",
+  "hidden_source": "last transformer layer at current final prefix token; raw norms recorded before unit normalization; projections consume unit-normalized hidden states",
+  "normalization": "action-feature mean/std fit on outer-fold TRAIN prompts only; hidden states unit-normalized per state",
+  "occlusions": {
+    "FULL_F4": [],
+    "MASK_BASE": [
+      "base"
+    ],
+    "MASK_BASE_PARM_DIFF": [
+      "base",
+      "parm",
+      "diff"
+    ],
+    "MASK_COSINE": [
+      "cosine"
+    ],
+    "MASK_DIFF": [
+      "diff"
+    ],
+    "MASK_HIDDEN_ALL": [
+      "base",
+      "parm",
+      "diff",
+      "cosine"
+    ],
+    "MASK_PARM": [
+      "parm"
+    ]
+  },
+  "parm": {
+    "input": 4096,
+    "projection": "Linear(4096,64)+Tanh"
+  },
+  "variants": {
+    "R0_FULL_F4": [
+      "action",
+      "base",
+      "parm",
+      "diff",
+      "cosine"
+    ],
+    "R1_NO_BASE": [
+      "action",
+      "parm",
+      "diff",
+      "cosine"
+    ],
+    "R2_NO_PARM": [
+      "action",
+      "base",
+      "diff",
+      "cosine"
+    ],
+    "R3_NO_DIFF": [
+      "action",
+      "base",
+      "parm",
+      "cosine"
+    ],
+    "R4_NO_COSINE": [
+      "action",
+      "base",
+      "parm",
+      "diff"
+    ],
+    "R5_NO_DIFF_COSINE": [
+      "action",
+      "base",
+      "parm"
+    ],
+    "R6_ACTION_ONLY": [
+      "action"
+    ],
+    "R7_ACTION_PLUS_DIFF": [
+      "action",
+      "diff"
+    ],
+    "R8_ACTION_PLUS_BASE_PARM": [
+      "action",
+      "base",
+      "parm"
+    ]
+  }
+}
