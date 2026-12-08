@@ -1,0 +1,26 @@
+{
+  "auto_mapping": null,
+  "base_model_name_or_path": "/home/jupyter-iec2024se10/Test-time-Alignment/models/alpaca-7b-reproduced",
+  "bias": "none",
+  "d_initial": 0.1,
+  "inference_mode": true,
+  "layers_pattern": null,
+  "layers_to_transform": null,
+  "modules_to_save": null,
+  "obj_num": 2,
+  "peft_type": "PREF_VERA",
+  "pref_vec_init": [
+    0.6,
+    0.4
+  ],
+  "projection_prng_key": 0,
+  "r": 256,
+  "revision": null,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj"
+  ],
+  "task_type": "CAUSAL_LM",
+  "vera_dropout": 0.05
+}
