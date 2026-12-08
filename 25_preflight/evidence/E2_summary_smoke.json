@@ -1,0 +1,17 @@
+{
+ "by_alpha": {
+  "0.5": {
+   "mean": 16.0,
+   "median": 16.0
+  }
+ },
+ "cap_hit_rate": 1.0,
+ "eos_rate": 0.0,
+ "max_new_tokens": 16,
+ "mean": 16.0,
+ "median": 16.0,
+ "n_generations": 2,
+ "p90": 16.0,
+ "sec_per_token": 0.15829007962383912,
+ "total_seconds": 5.065282547962852
+}

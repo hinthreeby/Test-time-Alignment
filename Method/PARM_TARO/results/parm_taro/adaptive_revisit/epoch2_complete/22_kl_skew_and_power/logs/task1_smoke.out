@@ -1,0 +1,21 @@
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:411: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:419: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:461: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float16)
+CUDA extension not installed.
+CUDA extension not installed.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+sample=p19 states=40 todo=40 out=states_p19_smoke.jsonl
+estimate: ~0.7-1.5 s/state (2 forwards + 4 router calls on CPU) => 0-1 min
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:07<00:07,  7.95s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  4.87s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  5.33s/it]
+/home/jupyter-iec2024se10/Test-time-Alignment/PARM_TARO/adaptive_revisit/epoch2_complete/core.py:131: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than tensor.new_tensor(sourceTensor).
+  "topk_token_ids": pi.new_tensor(qi).cpu().tolist(), "topk_probabilities": qv.cpu().tolist(),
+[25/40] p19|confirm_p0012_a4|s42 0.72s/state elapsed=0.3min
+[40/40] p19|confirm_p0021_a4|s42 0.72s/state elapsed=0.5min
+task1 measure done

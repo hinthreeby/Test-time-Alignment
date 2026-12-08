@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "status": "locked_before_confirmatory_training",
+  "created_at": "2026-10-08T15:34:54.224406+00:00",
+  "git_commit_at_lock": "abcdfc95856f89ad063c0e6f3e3e52d944647caa",
+  "training_seeds": [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "prompt_count": 500,
+  "decision_rule": "PASS only if all A/B HV/MIP simultaneous lower bounds exceed practical minima and at least 4/5 per-seed point deltas are positive",
+  "files": [
+    {
+      "path": "test/PGC-PARM/src/pgc_trainer.py",
+      "sha256": "c442355cfdc48bb45ec12e21bc288ffad6c32d7cb8c750a201b7d04b1a17d623",
+      "bytes": 8131
+    },
+    {
+      "path": "test/PGC-PARM/train_pgc.py",
+      "sha256": "f8b2ddb8ef5baa46e17887734f9ce0ae0eeb1c1f063c6fd5043eb5b88927cf06",
+      "bytes": 2500
+    },
+    {
+      "path": "test/PGC-PARM/benchmark.py",
+      "sha256": "a3244a60b16706da069625d6b2a385bb939599534d812b9cb71b4900d2f8be4d",
+      "bytes": 7164
+    },
+    {
+      "path": "test/PGC-PARM/compare_paired.py",
+      "sha256": "97fd9e7f1ecb21c48c4ad438c06a9b1b0397b4e4c3990d36b0cfdcaf6adee07c",
+      "bytes": 12780
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/PROTOCOL.md",
+      "sha256": "3852fefa3c3e2da54e59cd10381777513bdd5802fe28e841f873ea9ddea1330f",
+      "bytes": 4036
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/configs/confirmatory_grid11.json",
+      "sha256": "4966793f732eed12a1c74da5049bfc8a0b3abb364217cb98822877c8934ca18e",
+      "bytes": 1296
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/data/fresh500.json",
+      "sha256": "3fb54304aa94ba958576a4daee2966b376ad4c8e576632603600618300e090c3",
+      "bytes": 92043
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/data/fresh500_manifest.json",
+      "sha256": "a8825861fc739f0a5c3176437a86ea515a8a76d2dfd627d10f6c04ec0d4e5af6",
+      "bytes": 13096
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/train_parm.py",
+      "sha256": "5a135e89e917efca21cc00387988eae516984ad95dd1f6ec7096ec0b4b24555c",
+      "bytes": 1747
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/scripts/train_one.sh",
+      "sha256": "23351e755a95a415e4b4fc09fa93b3960b4c2fc00653d9abced735e43642b955",
+      "bytes": 3198
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/scripts/train_all.sh",
+      "sha256": "a94742675dcb5913c45c5b62392aaca606a51e4e1079c387391b11dc43bcf266",
+      "bytes": 268
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/scripts/evaluate_all.sh",
+      "sha256": "a7aec19eb0b3d82c1e4720269236218e8ce98d8269c1f5acbf80d5701c7b39d9",
+      "bytes": 1030
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/scripts/hierarchical_eval.py",
+      "sha256": "2220f3f7d6fe0f115149788515f3111721681cd5cef0ad552334152c00a168e4",
+      "bytes": 9305
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/scripts/analyze.sh",
+      "sha256": "837d8b372c09bf7c9664ad545ba4b308b4a68ffe2cc744646713f9ecec7fbcb6",
+      "bytes": 374
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/scripts/prepare_fresh_prompts.py",
+      "sha256": "ba5ef1a66a864f902d9333bdc7d65231609dc649da66757bb40638f95bd8a7d2",
+      "bytes": 4549
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/scripts/status.py",
+      "sha256": "54429962af82b869f04d7f1be510146b8673a3bb2c56fe580a157ee720ffa9a9",
+      "bytes": 1223
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/scripts/freeze_protocol.py",
+      "sha256": "788afb91bf0520017caad5a9a401f6a75522eec0c679bd067354d720ccad299c",
+      "bytes": 3784
+    },
+    {
+      "path": "test/PGC-PARM/confirmation/tests/test_confirmation.py",
+      "sha256": "6edbda3f8fab6f60567fcf34b9bc149b52cee5e81366611b3d1fd3f9c6d55e90",
+      "bytes": 1482
+    },
+    {
+      "path": "test/PARM/code/training/pref_arm_trainer.py",
+      "sha256": "d7be821e41d7d389484904abafe55df09ab8f955449b74c2416302311aab919d",
+      "bytes": 8646
+    },
+    {
+      "path": "test/PARM/code/training/train_pref_arm.py",
+      "sha256": "eec229457731c5bda8448bc5067ad488884d109d5088d00aa7e073a0da4e5fc1",
+      "bytes": 11680
+    },
+    {
+      "path": "test/PARM/generate.py",
+      "sha256": "f857cc1d55d103f0d703509eae7a2595bfcd70f9d624cad807205de9fb55a799",
+      "bytes": 12303
+    },
+    {
+      "path": "test/PARM/preference_gap_pilot.py",
+      "sha256": "7f041f9399fe24a1d638b29c1c89aad530c8da7df07732ba315ccf45c57e26f5",
+      "bytes": 29113
+    },
+    {
+      "path": "dataset/parm_taro/train.json",
+      "sha256": "9a1ca7c8dc559cb6a78d4dc773c40eee085b61588f6edc8f0f87a1f9f9875285",
+      "bytes": 8427670
+    },
+    {
+      "path": "dataset/parm_taro/validation.json",
+      "sha256": "cdbb914443591817d056e76ecd3cc59e28c7e95de526c5c0397c35763d2fc9ba",
+      "bytes": 533119
+    }
+  ]
+}

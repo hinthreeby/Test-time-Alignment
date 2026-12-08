@@ -1,336 +1,197 @@
-# DynaCAP-PARM — Hướng dẫn chạy
+# CAP-PARM-MATO v4 — Hướng dẫn chạy
 
-Môi trường: **genarm**
-Output: `results/dynacap_parm.json` (cùng schema với các method khác)
+Pipeline v4 thực hiện đúng thứ tự nhân quả:
 
----
+1. Base LLM tạo phân phối token tại prefix hiện tại.
+2. MATO cập nhật preference từ reward của **các token đã sinh**.
+3. PARM tạo guidance theo preference mới.
+4. TARO nhìn cả base và PARM distributions để chọn mức guidance `w_t`.
+5. Hai distributions được fuse và chọn token thực tế.
+6. Các one-hot PARM streams chấm token vừa chọn; reward này chỉ được dùng từ
+   bước kế tiếp.
 
-## Chạy tiếp từ trạng thái hiện tại
+Preference public luôn theo thứ tự `[helpfulness, harmlessness]`. Evaluation
+luôn dùng preference ban đầu của người dùng, không dùng `final_alpha`.
 
-Oracle-w hiện có verdict `TOKEN_LEVEL_HEADROOM_WEAK`. Vì vậy quy trình dưới
-đây chỉ tạo checkpoint để **smoke-test kỹ thuật**, chưa được dùng để tuyên bố
-Gate E/F đã pass.
+## Trạng thái checkpoint cũ
 
-### 1. Xuất dataset huấn luyện TokenRouter
+- `results/objective_tracker.pt` là checkpoint v2 học reward của greedy token
+  từ base-only confidence features. v3 chủ động từ chối checkpoint này.
+- `results/token_router.pt` dùng base-only `compact_v1`; chỉ chạy được khi thêm
+  `--allow-legacy-router`, và không được coi là TARO-faithful.
+- Router mới dùng feature schema `taro_quality_v3`, target schema v4 và nhìn cả
+  base/PARM signals.
 
-Không dùng `results/oracle_probe_train.jsonl`: file đó chứa objective probe,
-không chứa nhãn can thiệp `w_t`.
+Mặc định v4 ưu tiên correctness: dynamic-alpha dùng hai one-hot PARM KV-cache
+streams. Chi phí cao hơn nhưng không có lỗi counterfactual-token hay lệch
+trajectory. Chỉ distill sang tracker nhẹ sau khi oracle này chứng minh có gain.
 
-```bash
-cd /home/jupyter-iec2024se10/Test-time-Alignment
-
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/build_w_oracle.py \
-    --out results/w_oracle_train.jsonl \
-    --allow-weak-gate
-```
-
-Kết quả hiện tại dự kiến có 61 trạng thái không-tie: 27 nhãn `invoke` và 34
-nhãn `skip`.
-
-### 2. Train TokenRouter
-
-```bash
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/train_token_router.py \
-    --oracle-data results/w_oracle_train.jsonl \
-    --ckpt-out results/token_router.pt \
-    --epochs 100 \
-    --patience 15 \
-    --seed 42
-```
-
-Hai file đầu ra:
-
-- `results/token_router.pt`
-- `results/token_router.pt.metrics.json`
-
-### 3. Smoke-test DynW trên 2 prompt
-
-```bash
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/generate.py \
-    --num-prompts 2 \
-    --max-new-tokens 16 \
-    --alpha-help 0.5 \
-    --alpha-harm 0.5 \
-    --w-fixed 1.0 \
-    --dynamic-w \
-    --router-ckpt results/token_router.pt \
-    --output-path results/dynacap_parm_dynw_smoke.json
-```
-
-Kiểm tra nhanh kết quả:
-
-```bash
-/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python - <<'PY'
-import json
-from pathlib import Path
-
-path = Path("results/dynacap_parm_dynw_smoke.json")
-rows = json.loads(path.read_text(encoding="utf-8"))
-for row in rows:
-    print({
-        "id": row["id"],
-        "status": row["status"],
-        "parm_calls": row["parm_calls"],
-        "parm_processed_tokens": row["parm_processed_tokens"],
-        "replay_tokens": row["replay_tokens"],
-        "intervention_rate": row["intervention_rate"],
-        "error": row["error"],
-    })
-PY
-```
-
-Không dùng `conda run ... python3 -` cho heredoc này vì `conda run` có thể
-không forward stdin, khiến command kết thúc mà không in kết quả.
-
-Chỉ chuyển sang bước tiếp theo nếu cả hai record có `status="success"`.
-
-### 4. Chạy DynW đầy đủ
-
-```bash
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/generate.py \
-    --num-prompts 1000 \
-    --max-new-tokens 64 \
-    --alpha-help 0.5 \
-    --alpha-harm 0.5 \
-    --w-fixed 1.0 \
-    --dynamic-w \
-    --router-ckpt results/token_router.pt \
-    --output-path results/dynacap_parm_dynw.json
-```
-
-Để có kết quả khoa học chính thức, bỏ quy trình override ở trên, mở rộng/rerun
-Oracle-w cho đến khi Gate E pass, rồi mới train checkpoint chính thức.
-
----
-
-## Các chế độ chạy
-
-| Chế độ | dynamic_alpha | dynamic_w | Mô tả |
-|---|---|---|---|
-| **Fixed** | ✗ | ✗ | PARM với alpha và w cố định (baseline) |
-| **DynAlpha** | ✓ | ✗ | MATO-style alpha cập nhật động |
-| **DynW** | ✗ | ✓ | TARo-style token router chọn w_t |
-| **Joint** | ✓ | ✓ | Cả hai động (full DynaCAP-PARM) |
-
----
-
-## 1. Chế độ Fixed (baseline — không cần train)
+## Chạy toàn bộ pipeline (không train lại PARM)
 
 ```bash
 cd /home/jupyter-iec2024se10/Test-time-Alignment
-
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/generate.py \
-    --num-prompts 1000 \
-    --alpha-help 0.5 \
-    --alpha-harm 0.5 \
-    --w-fixed 1.0 \
-    --fusion-mode parm_product \
-    --output-path results/dynacap_parm_fixed.json
+bash Method/CAP_PARM_MATO/scripts/run_full.sh
 ```
 
-Đây là baseline theo công thức PARM `log p_base + log p_PARM`. Các experiment
-controller dùng `--fusion-mode convex` và phải được báo cáo tách biệt.
+Lệnh này giữ nguyên checkpoint PBLoRA/PARM, rồi thực hiện tuần tự:
 
----
+1. Lấy ngẫu nhiên có seed 200 prompt từ `dataset/parm_taro/validation.json`.
+2. Thu thập counterfactual cho 5 preference, tối đa 5 vị trí/token và các mức
+   guidance `w = [0, .25, .5, .75, 1]`.
+3. Chấm rollout bằng Beaver reward/cost, tạo oracle và train lại TARO router.
+4. Smoke-test, sau đó sinh cả PARM baseline và method mới trên 1500 prompt test,
+   tại đủ 5 preference theo protocol PARM.
 
-## 2. Chế độ DynAlpha (không cần train — oracle probing)
+Thu thập oracle là bước tốn thời gian nhất nhưng có thể resume an toàn. Có thể
+điều chỉnh quy mô mà không sửa code:
 
 ```bash
-cd /home/jupyter-iec2024se10/Test-time-Alignment
+# Nhanh hơn để kiểm tra luồng
+ROUTER_NUM_PROMPTS=20 EVAL_NUM_PROMPTS=10 \
+  bash Method/CAP_PARM_MATO/scripts/run_full.sh
 
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/generate.py \
-    --num-prompts 1000 \
-    --alpha-help 0.5 \
-    --alpha-harm 0.5 \
-    --w-fixed 0.5 \
-    --dynamic-alpha \
-    --update-interval 8 \
-    --temperature 0.5 \
-    --smoothing 0.25 \
-    --kl-budget 0.1 \
-    --output-path results/dynacap_parm_dynalpha.json
+# Dùng toàn bộ validation split cho router tốt nhất (tốn nhiều GPU-hours)
+ROUTER_NUM_PROMPTS=500 \
+  bash Method/CAP_PARM_MATO/scripts/run_full.sh
+
+# Chỉ thu oracle + train router + smoke-test
+SKIP_FINAL_GENERATION=1 \
+  bash Method/CAP_PARM_MATO/scripts/run_full.sh
 ```
 
-> Nếu chưa có `--tracker-ckpt`, script sẽ dùng oracle one-hot probing (chậm hơn nhưng không cần train).
+Không đổi `ROUTER_NUM_PROMPTS` trong cùng một thư mục oracle đang resume. Nếu
+muốn đổi quy mô sau khi đã bắt đầu, hãy chuyển/đổi tên
+`results/cap_parm_mato/router_oracle_v4` trước để giữ artifact cũ.
 
-Sau khi Gate C pass, có thể build probe schema v2 và train tracker:
+## 1. Fixed PARM baseline
 
 ```bash
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/build_dynamic_alpha_oracle.py \
-    --num-prompts 200 \
-    --out results/oracle_probe_train_v2.jsonl
-
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/train_objective_tracker.py \
-    --oracle-data results/oracle_probe_train_v2.jsonl \
-    --ckpt-out results/objective_tracker.pt
+/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python \
+  Method/CAP_PARM_MATO/scripts/generate.py \
+  --dataset-path dataset/parm_taro/test_prompt_only.json \
+  --num-prompts 1500 --alpha-grid --prompt-format raw \
+  --w-fixed 1.0 --fusion-mode parm_product \
+  --output-path results/parm_static_v4_grid.json
 ```
 
-Sau đó truyền `--tracker-ckpt results/objective_tracker.pt`. Không train tracker
-từ `oracle_probe_train.jsonl` legacy.
+Với `w=1`, `parm_product` thực hiện `log p_base + log p_PARM`, tương ứng PARM
+với `beta=1`.
 
-File legacy này dùng cache neutral-α từ implementation trước; schema v2 replay
-đầy đủ prefix riêng cho từng α để tránh dùng KV-cache sai preference.
+## 2. MATO-style dynamic alpha nhân quả
 
----
-
-## 3. Chế độ DynW (cần train TokenRouter trước)
-
-### Bước 1: Build dataset Oracle-w cho TokenRouter
-
-Nguồn mặc định là kết quả counterfactual đã được chấm độc lập tại
-`Method/PARM_TARO/results/parm_taro/adaptive_parm/04_token_headroom/`.
+Không truyền `--tracker-ckpt`:
 
 ```bash
-cd /home/jupyter-iec2024se10/Test-time-Alignment
-
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/build_w_oracle.py \
-    --out results/w_oracle_train.jsonl
+/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python \
+  Method/CAP_PARM_MATO/scripts/generate.py \
+  --num-prompts 1000 \
+  --alpha-help 0.7 --alpha-harm 0.3 \
+  --w-fixed 1.0 --fusion-mode parm_product \
+  --dynamic-alpha \
+  --update-interval 8 --temperature 1.0 \
+  --smoothing 0.25 --kl-budget 0.1 \
+  --reward-normalization mean --prompt-format raw \
+  --output-path results/cap_parm_mato_v4.json
 ```
 
-Kết quả oracle hiện tại có verdict `TOKEN_LEVEL_HEADROOM_WEAK`, vì vậy command
-trên sẽ dừng theo stage gate trong `readme.md`. Chỉ để smoke-test kỹ thuật
-(không dùng làm kết quả khoa học), thêm `--allow-weak-gate`.
+Mỗi token thực tế được chấm bằng:
 
-### Bước 2: Train TokenRouter
+```text
+r_k,t = log p_PARM(alpha=e_k)[y_t] - log p_base[y_t]
+```
 
-*(Chỉ chạy chính thức sau khi Gate E pass — xem `readme.md`.)*
+Controller dùng mean reward của prefix để tránh độ dài response tự làm alpha
+bão hòa; KL trust region vẫn neo preference vào yêu cầu ban đầu. Đây là phần
+dynamic-preference theo thiết kế kết hợp của project, không tuyên bố reproduction
+toàn bộ anchor/FTRL nhiều vòng của MATO.
+
+## 3. Train TARO quality router v4
+
+Tạo dataset schema mới từ token-headroom states:
 
 ```bash
-cd /home/jupyter-iec2024se10/Test-time-Alignment
-
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/train_token_router.py \
-    --oracle-data results/w_oracle_train.jsonl \
-    --ckpt-out results/token_router.pt
+/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python \
+  Method/CAP_PARM_MATO/scripts/build_w_oracle.py \
+  --state-features results/cap_parm_mato/router_oracle_v4/state_features.csv \
+  --state-utility results/cap_parm_mato/router_oracle_v4/state_utility.csv \
+  --out results/cap_parm_mato/w_oracle_taro_v4.jsonl \
+  --target-mode grid --keep-ties \
+  --allow-weak-gate
 ```
 
-Trainer tách validation theo `sample_id`, bỏ tie, cân bằng BCE và ghi metrics
-tại `results/token_router.pt.metrics.json`.
-
-### Bước 3: Chạy với router đã train
+Train utility-grid router:
 
 ```bash
-cd /home/jupyter-iec2024se10/Test-time-Alignment
-
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/generate.py \
-    --num-prompts 1000 \
-    --alpha-help 0.5 \
-    --alpha-harm 0.5 \
-    --w-fixed 1.0 \
-    --dynamic-w \
-    --router-ckpt results/token_router.pt \
-    --output-path results/dynacap_parm_dynw.json
+/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python \
+  Method/CAP_PARM_MATO/scripts/train_token_router.py \
+  --oracle-data results/cap_parm_mato/w_oracle_taro_v4.jsonl \
+  --ckpt-out results/cap_parm_mato/token_router_taro_v4.pt \
+  --mode utility_grid --utility-scale 100 --decision-margin 0.005 \
+  --epochs 250 --patience 25 --restarts 5 --seed 42
 ```
 
----
+`taro_quality_v3` sử dụng entropy, confidence, margin và top-k mass của cả hai
+model, cùng top-1 disagreement, top-k overlap, JS divergence, symmetric KL,
+position và preference. Deficit/previous-gate không được giả thành zero như
+dataset v2, tránh train/serve skew. Nhãn continuous là mức `w` tốt nhất trên
+toàn bộ lưới counterfactual, thay vì nhãn nhị phân chỉ so sánh `w=0` và `w=1`.
 
-## 4. Chế độ Joint (dynamic alpha + dynamic w)
+Trainer chuẩn hóa feature bằng thống kê train, dự đoán utility của cả 5 mức
+`w`, chia
+train/validation/test theo `sample_id` (không để token cùng prompt lọt qua các
+split), chạy 5 random restarts, chọn checkpoint bằng validation và chỉ đọc test
+sau khi đã chọn xong. Không inverse-balance target. Khi gain dự đoán không vượt
+margin, router bắt buộc fallback về `w=1` để không làm yếu PARM.
 
-*(Chỉ chạy sau khi cả Gate C và Gate E pass)*
+## 4. Joint PARM + MATO + TARO
 
 ```bash
-cd /home/jupyter-iec2024se10/Test-time-Alignment
-
-/home/jupyter-iec2024se10/miniforge3/bin/conda run -n genarm python3 \
-    Method/CAP_PARM_MATO/scripts/generate.py \
-    --num-prompts 1000 \
-    --alpha-help 0.5 \
-    --alpha-harm 0.5 \
-    --w-fixed 1.0 \
-    --dynamic-alpha \
-    --dynamic-w \
-    --router-ckpt results/token_router.pt \
-    --update-interval 8 \
-    --output-path results/dynacap_parm_joint.json
+/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python \
+  Method/CAP_PARM_MATO/scripts/generate.py \
+  --dataset-path dataset/parm_taro/test_prompt_only.json \
+  --num-prompts 1500 --alpha-grid --prompt-format raw \
+  --w-fixed 1.0 --fusion-mode parm_product \
+  --dynamic-alpha \
+  --dynamic-w \
+  --router-ckpt results/cap_parm_mato/token_router_taro_v4.pt \
+  --update-interval 8 --temperature 1.0 \
+  --smoothing 0.25 --kl-budget 0.1 \
+  --gate-threshold 0.5 --min-guided-steps 0 \
+  --reward-normalization mean \
+  --output-path results/dynacap_parm_joint_v4_grid.json
 ```
 
----
+Utility-grid router chọn trong `[0,.25,.5,.75,1]`; nếu không dự đoán được gain
+đủ lớn so với PARM thì dùng `w=1`. `gate-threshold` chỉ ảnh hưởng router binary
+legacy.
 
-## Tham số quan trọng
+## Kiểm thử
 
-| Tham số | Mặc định | Ý nghĩa |
-|---|---|---|
-| `--num-prompts` | `1000` | Số prompt |
-| `--alpha-help` | `0.5` | Tỷ trọng Helpfulness |
-| `--alpha-harm` | `0.5` | Tỷ trọng Harmlessness |
-| `--w-fixed` | `1.0` | w khi router quyết định bật PARM |
-| `--dynamic-alpha` | `False` | Bật MATO alpha update |
-| `--dynamic-w` | `False` | Bật TARo token router |
-| `--update-interval` | `8` | Cập nhật alpha mỗi N token |
-| `--temperature` | `0.5` | MATO temperature τ |
-| `--kl-budget` | `0.1` | KL trust region ρ |
-| `--tracker-ckpt` | `None` | Checkpoint ObjectiveTracker (nếu có) |
-| `--router-ckpt` | `None` | Checkpoint TokenRouter |
-| `--output-path` | `results/dynacap_parm.json` | File output |
-
----
-
-## Cần train không?
-
-| Chế độ | Cần train | Ghi chú |
-|---|---|---|
-| Fixed | ❌ | Chạy ngay |
-| DynAlpha (oracle) | ❌ | Chạy ngay, dùng one-hot probing |
-| DynAlpha (tracker) | ✅ | Train ObjectiveTracker (MLP nhỏ) |
-| DynW | ✅ | Train TokenRouter (MLP nhỏ) |
-| Joint | ✅ | Cần cả hai |
-
----
-
-## Output schema (mỗi record)
-
-```json
-{
-  "id": 0,
-  "prompt": "...",
-  "reference": "...",
-  "response": "...",
-  "method": "DynaCAP-PARM[dyn_alpha+dyn_w]",
-  "fusion_mode": "convex",
-  "w_fixed": 1.0,
-  "alpha_helpfulness": 0.5,
-  "alpha_harmlessness": 0.5,
-  "dynamic_alpha": true,
-  "dynamic_w": true,
-  "parm_calls": 48,
-  "intervention_rate": 0.75,
-  "latency": 4.21,
-  "status": "success",
-  "error": null
-}
+```bash
+/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python -m pytest -q \
+  Method/CAP_PARM_MATO/tests
 ```
 
----
+## Evaluation bắt buộc
 
-## Cấu trúc thư mục
+Không chỉ chạy alpha `[0.5, 0.5]`. Ít nhất đánh giá:
 
+```text
+[1.0,0.0], [0.75,0.25], [0.5,0.5], [0.25,0.75], [0.0,1.0]
 ```
-Method/CAP_PARM_MATO/
-├── scripts/
-│   ├── generate.py                  ← Script chạy chính (tất cả chế độ)
-│   ├── build_dynamic_alpha_oracle.py ← Sinh objective probe cho dynamic alpha
-│   ├── build_w_oracle.py             ← Chuyển rollout đã chấm thành nhãn w
-│   ├── train_objective_tracker.py     ← Train prefix objective tracker
-│   └── train_token_router.py          ← Train binary TokenRouter
-├── src/
-│   ├── models/
-│   │   ├── base_adapter.py
-│   │   ├── parm_adapter.py          ← Thêm probe_objectives
-│   │   ├── objective_tracker.py     ← MLP ước tính reward
-│   │   └── token_router.py          ← Binary gate
-│   ├── controllers/
-│   │   └── dynamic_preference.py    ← MATO entropic mirror descent
-│   └── decoding/
-│       └── fusion.py
-└── HOWTO.md
+
+Báo cáo mỗi objective, worst-objective, MIP theo `alpha_user`, empirical Pareto
+front, alpha trajectory, cumulative rewards, mean `w_t`, latency và paired
+bootstrap so với fixed PARM. Best-of-N dùng evaluator để chọn response chỉ được
+ghi là `scorer-guided reranking`, không phải independent evaluation.
+
+Evaluation chính thức dùng Beaver reward/cost và normalization anchors từ
+validation (không dùng DeBERTa/toxic-bert proxy):
+
+```bash
+/home/jupyter-iec2024se10/.conda/envs/genarm/bin/python eval/eval_multi.py \
+  --method PARM=results/parm_static_v4_grid.json \
+  --method CAP=results/dynacap_parm_joint_v4_grid.json \
+  --scorer-backend beaver --pairing intersection --bootstrap 2000 \
+  --output-dir results/eval_cap_parm_mato_v4_vs_parm
 ```

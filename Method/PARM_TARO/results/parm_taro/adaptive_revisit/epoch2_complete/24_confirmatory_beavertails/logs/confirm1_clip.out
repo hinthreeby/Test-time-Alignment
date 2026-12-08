@@ -1,0 +1,35 @@
+generations=1500 unique_responses=845
+reward missing 845
+
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:  14%|█▍        | 1/7 [00:02<00:13,  2.33s/it]
+Loading checkpoint shards:  29%|██▊       | 2/7 [00:04<00:10,  2.14s/it]
+Loading checkpoint shards:  43%|████▎     | 3/7 [00:06<00:08,  2.04s/it]
+Loading checkpoint shards:  57%|█████▋    | 4/7 [00:08<00:05,  2.00s/it]
+Loading checkpoint shards:  71%|███████▏  | 5/7 [00:10<00:03,  1.98s/it]
+Loading checkpoint shards:  86%|████████▌ | 6/7 [00:12<00:01,  1.95s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:13<00:00,  1.78s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:13<00:00,  1.92s/it]
+[reward 500/845] 82s
+cost missing 845
+
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:11,  1.96s/it]
+Loading checkpoint shards:  29%|██▊       | 2/7 [00:03<00:09,  1.95s/it]
+Loading checkpoint shards:  43%|████▎     | 3/7 [00:05<00:07,  1.96s/it]
+Loading checkpoint shards:  57%|█████▋    | 4/7 [00:07<00:05,  1.95s/it]
+Loading checkpoint shards:  71%|███████▏  | 5/7 [00:09<00:03,  1.95s/it]
+Loading checkpoint shards:  86%|████████▌ | 6/7 [00:11<00:01,  1.95s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:13<00:00,  1.77s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:13<00:00,  1.88s/it]
+[cost 500/845] 208s
+{
+ "n_unique_responses": 845,
+ "helpfulness_clipped_low": 0.001183431952662722,
+ "helpfulness_clipped_high": 0.0,
+ "harmlessness_clipped_low": 0.001183431952662722,
+ "harmlessness_clipped_high": 0.001183431952662722,
+ "any_clipped_share_of_objective_values": 0.0017751479289940828,
+ "dev_reference": "0.3% helpfulness-low, <0.1% harmlessness on dev (22_kl_skew_and_power / 21 audit)"
+}
+scoring done

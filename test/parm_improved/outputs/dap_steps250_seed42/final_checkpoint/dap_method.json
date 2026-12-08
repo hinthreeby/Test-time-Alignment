@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "method": "DAP-PARM",
+  "baseline": "PARM/PBLoRA",
+  "changed_component": "training preference sampler only",
+  "formula": "lambda_i(t)=u_i^p(t)/sum_j u_j^p(t)",
+  "helpfulness_rays": [
+    0.05,
+    0.275,
+    0.5,
+    0.725,
+    0.95
+  ],
+  "min_exponent": 0.05,
+  "anneal_horizon": 1.0,
+  "max_steps": 250,
+  "additional_trainable_parameters": 0,
+  "additional_inference_compute": 0,
+  "train_wall_seconds": 3222.345911487995,
+  "cuda_peak_allocated_bytes": 8658095616,
+  "cuda_peak_reserved_bytes": 13098811392
+}

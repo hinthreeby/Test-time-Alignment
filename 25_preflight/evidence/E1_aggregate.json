@@ -1,0 +1,32 @@
+{
+  "static": {
+    "cases": 5000,
+    "seconds": 51981.55988356436,
+    "tokens": 317334,
+    "sec_per_token": 0.16380709247532366,
+    "mean_length64": 63.4668,
+    "choose_seconds": 0,
+    "choose_calls": 0,
+    "sec_per_decision": 0
+  },
+  "router_k16": {
+    "cases": 5000,
+    "seconds": 58822.80269288155,
+    "tokens": 315744,
+    "sec_per_token": 0.18629903558858302,
+    "mean_length64": 63.1488,
+    "choose_seconds": 5112.763220428606,
+    "choose_calls": 79076,
+    "sec_per_decision": 0.06465632076013715
+  },
+  "base_only": {
+    "cases": 5000,
+    "seconds": 48409.24959567527,
+    "tokens": 300510,
+    "sec_per_token": 0.16109031178887648,
+    "mean_length64": 60.102,
+    "choose_seconds": 0,
+    "choose_calls": 0,
+    "sec_per_decision": 0
+  }
+}

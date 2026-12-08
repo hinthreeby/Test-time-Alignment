@@ -202,8 +202,9 @@ z_t(v)=
 
 Fusion modes:
 
-- convex: mặc định của project.
-- parm_product: baseline đúng theo công thức PARM.
+- convex: chỉ giữ để chạy thí nghiệm legacy.
+- parm_product: mặc định, đúng theo công thức PARM và được dùng thống nhất ở
+  oracle lẫn inference.
 
 Không trộn hai mode trong cùng result nếu không ghi rõ.
 
@@ -410,7 +411,7 @@ Không dùng tại inference thật vì chi phí cao và làm sai claim test-tim
 
 ---
 
-## 8. TARo-style token guidance
+## 8. TARO-style token guidance
 
 Token controller dự đoán:
 
@@ -432,7 +433,21 @@ w_t\in\{0,0.5,1\}
 w_t\in[0,1].
 \]
 
-Feature compute-saving chỉ được dùng thông tin trước PARM:
+Pipeline chính dùng **quality router** theo TARO: PARM được chạy trước router,
+và router quan sát đồng thời hai phân phối để quyết định mức trộn:
+
+- Base/PARM entropy.
+- Base/PARM top-1 probability và margin.
+- Base/PARM top-k mass.
+- Top-1 disagreement và top-k overlap.
+- Jensen-Shannon divergence và symmetric KL.
+- Position, alpha_t, objective deficit và previous gate.
+
+Router mặc định là utility-grid với `w_t in {0,.25,.5,.75,1}` và fallback
+`w=1` khi gain chưa đủ rõ. Binary/continuous routing được giữ
+như một ablation.
+
+Một selective/compute-saving router riêng có thể chỉ dùng thông tin trước PARM:
 
 - Base entropy.
 - Base top-1/top-2 margin.
@@ -456,13 +471,16 @@ Phải tách hai setting:
 
 Tại step t:
 
-1. Base LLM tạo a_t.
-2. Objective tracker cập nhật accumulated reward.
-3. Dynamic controller tính alpha_t.
-4. Token router tính w_t.
-5. Nếu w_t = 0, sample từ base.
-6. Nếu w_t > 0, PARM tạo b_t theo alpha_t.
-7. Fuse và sample token.
+1. Base LLM tạo `a_t` cho prefix hiện tại.
+2. MATO cập nhật `alpha_t` chỉ từ reward của các token đã có trong `y_<t`.
+3. PARM tạo `b_t` theo `alpha_t`.
+4. TARO quan sát cả `a_t` và `b_t`, rồi tính `w_t`.
+5. Fuse distributions và chọn token thực tế `y_t`.
+6. Các one-hot PARM streams chấm đúng `y_t` theo từng objective.
+7. Cộng reward này vào `R_<t+1`, advance các KV cache, rồi lặp lại.
+
+Không được chấm greedy token của base trước bước fusion: token đó chỉ là một
+đề xuất phản thực tế và có thể khác `y_t`.
 
 Formula:
 
@@ -720,61 +738,45 @@ def generate_dynacap_parm(prompt, alpha_user, cfg):
 
     base_state = base_model.prefill(prompt)
     parm_state = None
-    pending_tokens = []
+    objective_states = prefill_one_hot_parm_streams(prompt)
 
     for step in range(cfg.generation.max_new_tokens):
         base_scores = base_state.next_scores
-        base_features = build_base_features(base_state, step)
-
-        reward_vector, reward_uncertainty = objective_tracker(
-            base_features,
-            alpha_user,
-            step,
-        )
-        cumulative_rewards += reward_vector
-
+        # cumulative_rewards contains only rewards for y_<t.
         if step > 0 and step % cfg.dynamic_alpha.update_interval == 0:
             alpha_t = dynamic_controller.update(
                 alpha_user=alpha_user,
                 alpha_previous=alpha_t,
                 accumulated_rewards=cumulative_rewards,
-                uncertainty=reward_uncertainty,
             )
 
+        parm_state = synchronize_parm_cache(
+            prompt=prompt,
+            generated_tokens=output_tokens,
+            state=parm_state,
+            alpha=alpha_t,
+        )
+        parm_scores = parm_state.next_scores
         objective_deficits = compute_deficits(cumulative_rewards)
-
         gate_prob, w_t, gate_uncertainty = token_router(
-            base_features,
+            base_scores,
+            parm_scores,
             alpha_t,
             objective_deficits,
             step,
         )
-
-        if w_t > 0:
-            parm_state = synchronize_parm_cache(
-                prompt=prompt,
-                generated_tokens=output_tokens,
-                pending_tokens=pending_tokens,
-                state=parm_state,
-                alpha=alpha_t,
-            )
-            parm_scores = parm_state.next_scores
-            final_scores = fuse_scores(
-                base_scores,
-                parm_scores,
-                w_t,
-                mode=cfg.fusion.mode,
-            )
-            pending_tokens = []
-            parm_called = True
-        else:
-            final_scores = base_scores
-            parm_called = False
+        final_scores = fuse_scores(base_scores, parm_scores, w_t,
+                                   mode=cfg.fusion.mode)
 
         token = sample(final_scores, cfg.generation)
+        reward_vector = score_selected_token(
+            token, base_scores, objective_states
+        )
+        cumulative_rewards += reward_vector
         output_tokens.append(token)
-        pending_tokens.append(token)
         base_state = base_model.step(token, base_state.cache)
+        parm_state = parm_model.step(token, alpha_t, parm_state.cache)
+        objective_states = step_one_hot_streams(token, objective_states)
 
         trace.append({
             "step": step,
@@ -783,7 +785,6 @@ def generate_dynacap_parm(prompt, alpha_user, cfg):
             "cumulative_rewards": cumulative_rewards.tolist(),
             "w_t": float(w_t),
             "gate_prob": float(gate_prob),
-            "parm_called": parm_called,
             "token_id": int(token),
         })
 
@@ -1246,7 +1247,7 @@ experiment:
 models:
   base_model: REPLACE_BASE
   parm_model: REPLACE_PARM
-  objective_tracker: REPLACE_TRACKER_OR_NULL
+  objective_tracker: null  # v3 correctness path uses cached one-hot PARM streams
   evaluators:
     objective_1: REPLACE_EVAL_1
     objective_2: REPLACE_EVAL_2
@@ -1257,19 +1258,19 @@ objectives:
 
 dynamic_alpha:
   enabled: true
-  signal_source: objective_tracker
+  signal_source: one_hot_parm_selected_token
   update_interval: 8
-  temperature: 0.5
+  temperature: 1.0
   smoothing: 0.25
   kl_budget: 0.1
   epsilon: 1.0e-8
 
 token_router:
   enabled: true
-  type: binary
+  type: continuous
   threshold: 0.5
   candidate_weights: [0.0, 1.0]
-  use_parm_logits: false
+  use_parm_logits: true
 
 features:
   base_top_k: 32
@@ -1280,13 +1281,14 @@ features:
   use_tracker_uncertainty: true
 
 fusion:
-  mode: convex
-  score_space: logits
-  fixed_weight: 0.5
+  mode: parm_product
+  score_space: log_probability
+  fixed_weight: 1.0
 
 cache:
   alpha_change_strategy: block_replay
-  lazy_parm: true
+  per_objective_streams: true
+  lazy_parm: false
 
 generation:
   max_new_tokens: 128
@@ -1542,4 +1544,3 @@ Khi triển khai reproduction, kiểm tra paper và official code. Phần dynami
 ## 30. Prompt bắt đầu cho Codex
 
 > Đọc README_CAP_PARM_MATO.md và audit repository mà chưa sửa code. Xác định model loading, PBLoRA alpha conditioning, KV-cache behavior khi alpha thay đổi, fusion, generation, scoring và metrics. Sau đó lập plan chỉ cho Gate A và Gate B: reproduce fixed PARM và kiểm chứng one-hot per-objective prefix signals. Không train objective tracker hoặc token router trước khi hai gate này pass.
-

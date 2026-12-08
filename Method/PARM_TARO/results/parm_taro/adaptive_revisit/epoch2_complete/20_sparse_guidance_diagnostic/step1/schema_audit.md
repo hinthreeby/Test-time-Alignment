@@ -1,0 +1,13 @@
+# step1/schema_audit.md (tự sinh bởi step1_headroom_analysis.py)
+
+Nguồn (chỉ đọc): `02_state_dataset/states.csv` sha256 `b9072687a22ee5575ed7b0b0d9d510bbc2386ba756ad643aecb75e0e2ccb8b5a`; `04_one_step_headroom/action_values.csv` sha256 `c29e3b2fe45b52f03e1363759dfb081b5f01df849a054e00e347ad5af9f7f90a`; `02_state_dataset/counterfactual_rollouts.jsonl` sha256 `004f9fec450edbd346569c7c65db4ad53a45929112007c708b8c1153512ea237`.
+
+- states.csv: 2500 state, 500 case, 100 prompt, α_H = [0.0, 0.25, 0.5, 0.75, 1.0]. Cột: absolute_position, alpha_harmlessness, alpha_helpfulness, base_entropy, base_parm_js, case_id, num_distinct_next_tokens, parm_entropy, prefix_token_ids, prompt_sha256, prompt_token_count, reference_length, relative_position, sample_id, state_id, static_entropy, static_margin, static_top1_probability, static_top1_token_id, static_top2_probability, study_split.
+- **Mỗi case có đúng 5 state** (`five_positions(L)`: 0, ~25%, ~50%, ~75%, 100% của độ dài tham chiếu L≈63.1 trung bình, min 20). Vị trí tuyệt đối khác nhau theo độ dài (44 giá trị khác nhau); vị trí tương đối ∈ [0.0, 0.24, 0.243, 0.245, 0.246, 0.25, 0.254, 0.255, 0.256, 0.261, 0.263, 0.486, 0.491, 0.492, 0.5, 0.508, 0.509, 0.51, 0.513, 0.526, 0.737, 0.739, 0.744, 0.745, 0.746, 0.75, 0.754, 0.755, 0.757, 0.76, 1.0]. Token đầu (position 0): 500 state.
+- ⇒ **"tỉ lệ cổng" ở Bước 1 là tỉ lệ trên tập 2.500 state mẫu (5/case), KHÔNG phải tỉ lệ bước can thiệp thật**, và token đầu chiếm 20% mẫu nhưng chỉ ~1/64 số bước thật. Không diễn giải thành tỉ lệ can thiệp.
+- Entropy: `base_entropy` = entropy **Base toàn từ vựng** (có sẵn; `generation.py` dòng `base_entropy=-(a.exp()*a).sum()` với a = logp Base). `parm_entropy`, `static_entropy`, `static_top1_probability`, `static_margin`, `base_parm_js` cũng có. **Không có** entropy top-10 → job 1b (GPU).
+- action_values.csv: 27500 dòng = 2500 state × 11 w; cột rollout_id, state_id, case_id, sample_id, prompt_sha256, study_split, weight, candidate_next_token_id, response_key, alpha_helpfulness, alpha_harmlessness, helpfulness, harmlessness, utility (có helpfulness, harmlessness, utility).
+- rollouts: 27500 dòng (có `response` text, dùng cho H-D).
+- states.csv có cột `study_split` ∈ {'train': 1500, 'holdout': 500, 'dev': 500} (chia nội bộ stage 2 theo prompt; không phải FINAL_HOLDOUT; phân tích dùng cả 2.500 state như tham chiếu stage 2).
+- `counterfactual_q_diagnostic.csv` (Phase 19): chỉ 331 dòng, **chỉ state token 16 đáng can thiệp**, không có entropy/cột trạng thái → không tách được trong/ngoài vùng cổng (1a.4 = `NOT_AVAILABLE`). `run.log`: log tiến trình (3.910 dòng), không chứa dự đoán theo state.
+- Dự đoán router theo state ở Phase 17 (`*_predictions.csv`) thuộc tập state `clean_dev_*` khác, không có entropy → không dùng.

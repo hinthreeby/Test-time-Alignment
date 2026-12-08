@@ -1,0 +1,1 @@
+smoke=False prompts=1000 alphas=5 cases_total=15000 pairs_todo=0 maxnew=64

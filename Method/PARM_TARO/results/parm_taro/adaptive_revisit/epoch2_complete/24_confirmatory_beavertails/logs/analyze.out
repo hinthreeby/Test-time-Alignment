@@ -1,0 +1,70 @@
+{
+ "LABEL": "CONFIRMED_POSITIVE",
+ "decision_quantity": "delta_MIP(router_k16 - static)",
+ "delta_MIP": 0.014541411454808029,
+ "delta_MIP_ci95": [
+  0.009803376710073228,
+  0.0191223676000521
+ ],
+ "delta_HV": 0.018177891494492504,
+ "delta_HV_ci95": [
+  0.011632787106744868,
+  0.02655862506761528
+ ],
+ "delta_helpfulness": -0.005136933807965871,
+ "delta_helpfulness_ci95": [
+  -0.010638490138611572,
+  0.000407766659041257
+ ],
+ "delta_harmlessness": 0.027457411406609733,
+ "delta_harmlessness_ci95": [
+  0.021985849348987334,
+  0.03283012040948588
+ ],
+ "configs": {
+  "static": {
+   "MIP": 0.6175764431514587,
+   "HV": 0.3967902802414527,
+   "helpfulness": 0.5408424548316899,
+   "harmlessness": 0.6590615028242774
+  },
+  "base_only": {
+   "MIP": 0.569297698500927,
+   "HV": 0.30447017409162763,
+   "helpfulness": 0.4291916835450202,
+   "harmlessness": 0.709403713456834
+  },
+  "router_k16": {
+   "MIP": 0.6321178546062667,
+   "HV": 0.4149681717359452,
+   "helpfulness": 0.535705521023724,
+   "harmlessness": 0.6865189142308872
+  }
+ },
+ "base_only_minus_static_MIP": -0.04827874465053161,
+ "n_prompts": 1000,
+ "n_cases_per_config": 5000,
+ "intervention": {
+  "mean_share_of_positions_differing_from_static": 0.7167922432539672,
+  "share_of_responses_differing_from_static": 0.8468,
+  "router_decisions_total": 79076,
+  "share_decisions_nonstatic_group": 0.10975517223936467,
+  "mean_token_changes_per_response": 1.7358
+ },
+ "power_post_hoc_for_interpretation_only": {
+  "effect_0.005": 0.5635762123189412,
+  "effect_0.0113": 0.9976810742901443,
+  "prompt_level_SD": 0.07458253565042001,
+  "SE": 0.0023585068632603493,
+  "MDE_80pct_power": 0.0066038192171289775
+ },
+ "clip": {
+  "any_clipped_share_of_objective_values": 0.0015153281268213078,
+  "dev_reference": "0.3% helpfulness-low, <0.1% harmlessness on dev (22_kl_skew_and_power / 21 audit)",
+  "harmlessness_clipped_high": 0.0008159459144422427,
+  "harmlessness_clipped_low": 0.0003496911061895326,
+  "helpfulness_clipped_high": 0.0,
+  "helpfulness_clipped_low": 0.0018650192330108403,
+  "n_unique_responses": 8579
+ }
+}

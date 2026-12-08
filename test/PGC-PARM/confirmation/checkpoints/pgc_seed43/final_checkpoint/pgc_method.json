@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "method": "PGC-PARM",
+  "baseline": "PARM/PBLoRA",
+  "main_gradient": "linear preference-weighted PARM loss",
+  "auxiliary_gradient": "STCH(mu=0.1)",
+  "correction": "d=g_stch-g_linear; remove component of d opposing g_linear",
+  "strength": 0.25,
+  "additional_trainable_parameters": 0,
+  "additional_forward_passes": 0,
+  "backward_passes_per_microbatch": 2,
+  "additional_inference_compute": 0,
+  "train_wall_seconds": 8301.378305168008,
+  "cuda_peak_allocated_bytes": 8668271104,
+  "cuda_peak_reserved_bytes": 14893973504
+}

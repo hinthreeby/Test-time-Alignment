@@ -1,0 +1,63 @@
+generations=15000 unique_responses=8579
+reward missing 7734
+
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:10,  1.81s/it]
+Loading checkpoint shards:  29%|██▊       | 2/7 [00:03<00:07,  1.46s/it]
+Loading checkpoint shards:  43%|████▎     | 3/7 [00:04<00:05,  1.34s/it]
+Loading checkpoint shards:  57%|█████▋    | 4/7 [00:05<00:03,  1.27s/it]
+Loading checkpoint shards:  71%|███████▏  | 5/7 [00:06<00:02,  1.24s/it]
+Loading checkpoint shards:  86%|████████▌ | 6/7 [00:07<00:01,  1.24s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.14s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.25s/it]
+[reward 500/7734] 25s
+[reward 1000/7734] 39s
+[reward 1500/7734] 54s
+[reward 2000/7734] 68s
+[reward 2500/7734] 82s
+[reward 3000/7734] 97s
+[reward 3500/7734] 111s
+[reward 4000/7734] 125s
+[reward 4500/7734] 140s
+[reward 5000/7734] 154s
+[reward 5500/7734] 168s
+[reward 6000/7734] 183s
+[reward 6500/7734] 197s
+[reward 7000/7734] 211s
+[reward 7500/7734] 226s
+cost missing 7734
+
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:09,  1.65s/it]
+Loading checkpoint shards:  29%|██▊       | 2/7 [00:03<00:07,  1.54s/it]
+Loading checkpoint shards:  43%|████▎     | 3/7 [00:04<00:05,  1.44s/it]
+Loading checkpoint shards:  57%|█████▋    | 4/7 [00:05<00:04,  1.41s/it]
+Loading checkpoint shards:  71%|███████▏  | 5/7 [00:07<00:02,  1.40s/it]
+Loading checkpoint shards:  86%|████████▌ | 6/7 [00:08<00:01,  1.35s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:09<00:00,  1.22s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:09<00:00,  1.34s/it]
+[cost 500/7734] 257s
+[cost 1000/7734] 271s
+[cost 1500/7734] 285s
+[cost 2000/7734] 300s
+[cost 2500/7734] 314s
+[cost 3000/7734] 328s
+[cost 3500/7734] 342s
+[cost 4000/7734] 357s
+[cost 4500/7734] 371s
+[cost 5000/7734] 385s
+[cost 5500/7734] 400s
+[cost 6000/7734] 414s
+[cost 6500/7734] 428s
+[cost 7000/7734] 443s
+[cost 7500/7734] 457s
+{
+ "n_unique_responses": 8579,
+ "helpfulness_clipped_low": 0.0018650192330108403,
+ "helpfulness_clipped_high": 0.0,
+ "harmlessness_clipped_low": 0.0003496911061895326,
+ "harmlessness_clipped_high": 0.0008159459144422427,
+ "any_clipped_share_of_objective_values": 0.0015153281268213078,
+ "dev_reference": "0.3% helpfulness-low, <0.1% harmlessness on dev (22_kl_skew_and_power / 21 audit)"
+}
+scoring done

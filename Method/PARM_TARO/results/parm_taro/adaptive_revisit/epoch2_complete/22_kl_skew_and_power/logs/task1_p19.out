@@ -1,0 +1,73 @@
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:411: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:419: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:461: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float16)
+CUDA extension not installed.
+CUDA extension not installed.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+sample=p19 states=1350 todo=1350 out=states_p19.jsonl
+estimate: ~0.7-1.5 s/state (2 forwards + 4 router calls on CPU) => 16-34 min
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:07<00:07,  7.95s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  4.87s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  5.33s/it]
+/home/jupyter-iec2024se10/Test-time-Alignment/PARM_TARO/adaptive_revisit/epoch2_complete/core.py:131: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than tensor.new_tensor(sourceTensor).
+  "topk_token_ids": pi.new_tensor(qi).cpu().tolist(), "topk_probabilities": qv.cpu().tolist(),
+[25/1350] p19|confirm_p0012_a4|s42 0.74s/state elapsed=0.3min
+[50/1350] p19|confirm_p0027_a4|s42 0.73s/state elapsed=0.6min
+[75/1350] p19|confirm_p0045_a4|s42 0.72s/state elapsed=0.9min
+[100/1350] p19|confirm_p0060_a4|s42 0.71s/state elapsed=1.2min
+[125/1350] p19|confirm_p0075_a4|s42 0.70s/state elapsed=1.5min
+[150/1350] p19|confirm_p0090_a4|s42 0.70s/state elapsed=1.8min
+[175/1350] p19|confirm_p0012_a4|s43 0.70s/state elapsed=2.1min
+[200/1350] p19|confirm_p0027_a4|s43 0.70s/state elapsed=2.3min
+[225/1350] p19|confirm_p0045_a4|s43 0.70s/state elapsed=2.6min
+[250/1350] p19|confirm_p0060_a4|s43 0.70s/state elapsed=2.9min
+[275/1350] p19|confirm_p0075_a4|s43 0.70s/state elapsed=3.2min
+[300/1350] p19|confirm_p0090_a4|s43 0.70s/state elapsed=3.5min
+[325/1350] p19|confirm_p0012_a4|s44 0.70s/state elapsed=3.8min
+[350/1350] p19|confirm_p0027_a4|s44 0.70s/state elapsed=4.1min
+[375/1350] p19|confirm_p0045_a4|s44 0.70s/state elapsed=4.4min
+[400/1350] p19|confirm_p0060_a4|s44 0.70s/state elapsed=4.7min
+[425/1350] p19|confirm_p0075_a4|s44 0.70s/state elapsed=4.9min
+[450/1350] p19|confirm_p0090_a4|s44 0.70s/state elapsed=5.2min
+[475/1350] p19|confirm_p0013_a4|s42 0.70s/state elapsed=5.5min
+[500/1350] p19|confirm_p0028_a4|s42 0.70s/state elapsed=5.8min
+[525/1350] p19|confirm_p0043_a4|s42 0.70s/state elapsed=6.1min
+[550/1350] p19|confirm_p0058_a4|s42 0.70s/state elapsed=6.4min
+[575/1350] p19|confirm_p0073_a4|s42 0.70s/state elapsed=6.7min
+[600/1350] p19|confirm_p0088_a4|s42 0.70s/state elapsed=7.0min
+[625/1350] p19|confirm_p0013_a4|s43 0.70s/state elapsed=7.3min
+[650/1350] p19|confirm_p0028_a4|s43 0.70s/state elapsed=7.6min
+[675/1350] p19|confirm_p0043_a4|s43 0.70s/state elapsed=7.9min
+[700/1350] p19|confirm_p0058_a4|s43 0.70s/state elapsed=8.2min
+[725/1350] p19|confirm_p0073_a4|s43 0.70s/state elapsed=8.5min
+[750/1350] p19|confirm_p0088_a4|s43 0.70s/state elapsed=8.8min
+[775/1350] p19|confirm_p0013_a4|s44 0.70s/state elapsed=9.0min
+[800/1350] p19|confirm_p0028_a4|s44 0.70s/state elapsed=9.3min
+[825/1350] p19|confirm_p0043_a4|s44 0.70s/state elapsed=9.6min
+[850/1350] p19|confirm_p0058_a4|s44 0.70s/state elapsed=9.9min
+[875/1350] p19|confirm_p0073_a4|s44 0.70s/state elapsed=10.2min
+[900/1350] p19|confirm_p0088_a4|s44 0.70s/state elapsed=10.5min
+[925/1350] p19|confirm_p0014_a4|s42 0.70s/state elapsed=10.8min
+[950/1350] p19|confirm_p0029_a4|s42 0.70s/state elapsed=11.1min
+[975/1350] p19|confirm_p0044_a4|s42 0.70s/state elapsed=11.4min
+[1000/1350] p19|confirm_p0059_a4|s42 0.70s/state elapsed=11.7min
+[1025/1350] p19|confirm_p0074_a4|s42 0.70s/state elapsed=12.0min
+[1050/1350] p19|confirm_p0089_a4|s42 0.70s/state elapsed=12.3min
+[1075/1350] p19|confirm_p0014_a4|s43 0.70s/state elapsed=12.6min
+[1100/1350] p19|confirm_p0029_a4|s43 0.70s/state elapsed=12.9min
+[1125/1350] p19|confirm_p0044_a4|s43 0.70s/state elapsed=13.2min
+[1150/1350] p19|confirm_p0059_a4|s43 0.70s/state elapsed=13.5min
+[1175/1350] p19|confirm_p0074_a4|s43 0.70s/state elapsed=13.8min
+[1200/1350] p19|confirm_p0089_a4|s43 0.70s/state elapsed=14.0min
+[1225/1350] p19|confirm_p0014_a4|s44 0.70s/state elapsed=14.3min
+[1250/1350] p19|confirm_p0029_a4|s44 0.70s/state elapsed=14.6min
+[1275/1350] p19|confirm_p0044_a4|s44 0.70s/state elapsed=14.9min
+[1300/1350] p19|confirm_p0059_a4|s44 0.70s/state elapsed=15.2min
+[1325/1350] p19|confirm_p0074_a4|s44 0.70s/state elapsed=15.5min
+[1350/1350] p19|confirm_p0089_a4|s44 0.70s/state elapsed=15.8min
+task1 measure done

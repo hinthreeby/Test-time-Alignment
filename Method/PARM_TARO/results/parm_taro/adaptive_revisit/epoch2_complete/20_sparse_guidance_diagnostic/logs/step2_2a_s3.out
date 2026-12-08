@@ -1,0 +1,92 @@
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:411: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:419: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:461: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float16)
+CUDA extension not installed.
+CUDA extension not installed.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+phase=2a configs=12 cases=455 todo_cases=1356 (of 5460) already_done=4104
+estimated hours: 1.65 (from smoke sec/token=0.0685; upper bound, EOS stops early)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:19<00:19, 19.57s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:26<00:00, 11.86s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:26<00:00, 13.02s/it]
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/bitsandbytes/backends/cuda/ops.py:916: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  return torch.nn.functional.linear(A, B_dq, bias)
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py:141: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  freqs = (inv_freq_expanded.float() @ position_ids_expanded.float()).transpose(1, 2)
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/linear.py:125: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  return F.linear(input, self.weight, self.bias)
+/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM/peft/src/peft/tuners/pblora/layer.py:255: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  W2 = (lora_pref_vec@pblora_W2).view(r2, r2)
+/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM/peft/src/peft/tuners/pblora/layer.py:256: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  deltaw = pblora_B[:,:r1]@pblora_W1@pblora_A[:r1,:] + pblora_B[:,r1:]@W2@pblora_A[r1:,:]
+/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM/peft/src/peft/tuners/pblora/layer.py:299: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  result = result + F.linear(dropout(x), deltaw) * scaling
+[20/1356] ent_r0.1 d20_p015_a4 0.2157s/tok elapsed=5.7min
+[40/1356] ent_r0.1 d20_p031_a4 0.2145s/tok elapsed=10.4min
+[60/1356] ent_r0.1 d20_p047_a4 0.2139s/tok elapsed=15.0min
+[80/1356] ent_r0.1 d20_p063_a4 0.2142s/tok elapsed=19.7min
+[100/1356] ent_r0.1 d20_p079_a4 0.2140s/tok elapsed=24.2min
+[120/1356] pos_r0.1 d20_p005_a2 0.2138s/tok elapsed=28.8min
+[140/1356] pos_r0.1 d20_p021_a2 0.2138s/tok elapsed=33.5min
+[160/1356] pos_r0.1 d20_p037_a2 0.2135s/tok elapsed=37.9min
+[180/1356] pos_r0.1 d20_p053_a2 0.2135s/tok elapsed=42.6min
+[200/1356] pos_r0.1 d20_p069_a2 0.2134s/tok elapsed=47.2min
+[220/1356] pos_r0.1 d20_p085_a2 0.2134s/tok elapsed=51.8min
+[240/1356] rand_r0.1_s1 d20_p011_a0 0.2134s/tok elapsed=56.3min
+[260/1356] rand_r0.1_s1 d20_p027_a0 0.2135s/tok elapsed=61.0min
+[280/1356] rand_r0.1_s1 d20_p043_a0 0.2135s/tok elapsed=65.3min
+[300/1356] rand_r0.1_s1 d20_p059_a0 0.2136s/tok elapsed=69.9min
+[320/1356] rand_r0.1_s1 d20_p075_a0 0.2136s/tok elapsed=74.6min
+[340/1356] rand_r0.1_s2 d20_p000_a3 0.2135s/tok elapsed=79.1min
+[360/1356] rand_r0.1_s2 d20_p016_a3 0.2135s/tok elapsed=83.5min
+[380/1356] rand_r0.1_s2 d20_p032_a3 0.2134s/tok elapsed=88.2min
+[400/1356] rand_r0.1_s2 d20_p048_a3 0.2133s/tok elapsed=92.5min
+[420/1356] rand_r0.1_s2 d20_p064_a3 0.2133s/tok elapsed=97.2min
+[440/1356] rand_r0.1_s2 d20_p080_a3 0.2133s/tok elapsed=101.7min
+[460/1356] ent_r0.3 d20_p006_a1 0.2133s/tok elapsed=106.2min
+[480/1356] ent_r0.3 d20_p022_a1 0.2133s/tok elapsed=110.8min
+[500/1356] ent_r0.3 d20_p038_a1 0.2134s/tok elapsed=115.5min
+[520/1356] ent_r0.3 d20_p054_a1 0.2134s/tok elapsed=120.1min
+[540/1356] ent_r0.3 d20_p070_a1 0.2133s/tok elapsed=124.7min
+[560/1356] ent_r0.3 d20_p086_a1 0.2133s/tok elapsed=129.3min
+[580/1356] pos_r0.3 d20_p011_a4 0.2133s/tok elapsed=133.9min
+[600/1356] pos_r0.3 d20_p027_a4 0.2133s/tok elapsed=138.6min
+[620/1356] pos_r0.3 d20_p043_a4 0.2133s/tok elapsed=143.3min
+[640/1356] pos_r0.3 d20_p059_a4 0.2133s/tok elapsed=148.0min
+[660/1356] pos_r0.3 d20_p075_a4 0.2133s/tok elapsed=152.6min
+[680/1356] rand_r0.3_s1 d20_p001_a2 0.2133s/tok elapsed=157.3min
+[700/1356] rand_r0.3_s1 d20_p017_a2 0.2133s/tok elapsed=161.9min
+[720/1356] rand_r0.3_s1 d20_p033_a2 0.2133s/tok elapsed=166.6min
+[740/1356] rand_r0.3_s1 d20_p049_a2 0.2133s/tok elapsed=171.3min
+[760/1356] rand_r0.3_s1 d20_p065_a2 0.2133s/tok elapsed=175.9min
+[780/1356] rand_r0.3_s1 d20_p081_a2 0.2133s/tok elapsed=180.6min
+[800/1356] rand_r0.3_s2 d20_p007_a0 0.2133s/tok elapsed=185.2min
+[820/1356] rand_r0.3_s2 d20_p023_a0 0.2134s/tok elapsed=189.8min
+[840/1356] rand_r0.3_s2 d20_p039_a0 0.2133s/tok elapsed=194.4min
+[860/1356] rand_r0.3_s2 d20_p055_a0 0.2134s/tok elapsed=199.0min
+[880/1356] rand_r0.3_s2 d20_p071_a0 0.2134s/tok elapsed=203.6min
+[900/1356] rand_r0.3_s2 d20_p087_a0 0.2134s/tok elapsed=208.2min
+[920/1356] ent_r0.5 d20_p012_a3 0.2134s/tok elapsed=212.9min
+[940/1356] ent_r0.5 d20_p028_a3 0.2134s/tok elapsed=217.5min
+[960/1356] ent_r0.5 d20_p044_a3 0.2134s/tok elapsed=222.2min
+[980/1356] ent_r0.5 d20_p060_a3 0.2134s/tok elapsed=226.9min
+[1000/1356] ent_r0.5 d20_p076_a3 0.2134s/tok elapsed=231.5min
+[1020/1356] pos_r0.5 d20_p002_a1 0.2134s/tok elapsed=236.1min
+[1040/1356] pos_r0.5 d20_p018_a1 0.2134s/tok elapsed=240.7min
+[1060/1356] pos_r0.5 d20_p034_a1 0.2134s/tok elapsed=245.4min
+[1080/1356] pos_r0.5 d20_p050_a1 0.2134s/tok elapsed=250.1min
+[1100/1356] pos_r0.5 d20_p066_a1 0.2134s/tok elapsed=254.8min
+[1120/1356] pos_r0.5 d20_p082_a1 0.2134s/tok elapsed=259.5min
+[1140/1356] rand_r0.5_s1 d20_p007_a4 0.2134s/tok elapsed=264.1min
+[1160/1356] rand_r0.5_s1 d20_p023_a4 0.2134s/tok elapsed=268.8min
+[1180/1356] rand_r0.5_s1 d20_p039_a4 0.2134s/tok elapsed=273.4min
+[1200/1356] rand_r0.5_s1 d20_p055_a4 0.2134s/tok elapsed=278.0min
+[1220/1356] rand_r0.5_s1 d20_p071_a4 0.2134s/tok elapsed=282.7min
+[1240/1356] rand_r0.5_s1 d20_p087_a4 0.2133s/tok elapsed=287.4min
+[1260/1356] rand_r0.5_s2 d20_p013_a2 0.2133s/tok elapsed=291.9min
+[1280/1356] rand_r0.5_s2 d20_p029_a2 0.2133s/tok elapsed=296.6min
+[1300/1356] rand_r0.5_s2 d20_p045_a2 0.2133s/tok elapsed=301.3min
+[1320/1356] rand_r0.5_s2 d20_p061_a2 0.2133s/tok elapsed=306.0min
+[1340/1356] rand_r0.5_s2 d20_p077_a2 0.2134s/tok elapsed=310.7min
+[1356/1356] rand_r0.5_s2 d20_p090_a1 0.2133s/tok elapsed=314.3min

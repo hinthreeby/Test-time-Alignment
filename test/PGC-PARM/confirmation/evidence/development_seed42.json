@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "exploratory_development_evidence_not_confirmatory",
+  "training_seed": 42,
+  "prompts": 200,
+  "alpha_count": 11,
+  "method": "PGC-PARM lambda=0.25",
+  "evaluator_A": {
+    "delta_hv": 0.0173473354330582,
+    "delta_mip": 0.0073530483337094,
+    "bootstrap_ci95_hv": [0.0024964854431615033, 0.03034071756411519],
+    "bootstrap_ci95_mip": [0.001326616025267169, 0.013492185428854607],
+    "decision": "PASS"
+  },
+  "evaluator_B": {
+    "delta_hv": 0.0064619027020911,
+    "delta_mip": -0.0029299851818197,
+    "bootstrap_ci95_hv": [-0.007222221221527823, 0.021642011765111626],
+    "bootstrap_ci95_mip": [-0.007027717162375574, 0.0014346628907549268],
+    "decision": "FAIL"
+  },
+  "limitations": [
+    "single training seed",
+    "method selected using development evidence",
+    "bootstrap captures prompt uncertainty but not retraining uncertainty"
+  ],
+  "sources": {
+    "paired_A_summary": {
+      "path": "test/PGC-PARM/results/grid11_full200/paired_A/summary.json",
+      "sha256": "5d7d12afb5baf7981cd6a0587c2ef609a333212e53f3051e038ccf9810e9c277"
+    },
+    "paired_B_summary": {
+      "path": "test/PGC-PARM/results/grid11_full200/paired_B/summary.json",
+      "sha256": "fa7470f8c0c78276068c3f9596a93cfa950f59dbecc05a08e70d59aff9f92b59"
+    }
+  }
+}

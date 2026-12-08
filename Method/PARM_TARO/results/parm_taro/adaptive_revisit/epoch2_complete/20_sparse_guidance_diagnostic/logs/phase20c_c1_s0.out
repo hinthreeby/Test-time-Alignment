@@ -1,0 +1,160 @@
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:411: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:419: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:461: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float16)
+CUDA extension not installed.
+CUDA extension not installed.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+phase=c1 configs=6 cases=455 todo=2730; est hours (1 process, upper bound): 6.57 (sec/token=0.1353)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:07<00:07,  8.00s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  4.81s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  5.29s/it]
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/bitsandbytes/backends/cuda/ops.py:916: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  return torch.nn.functional.linear(A, B_dq, bias)
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py:141: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  freqs = (inv_freq_expanded.float() @ position_ids_expanded.float()).transpose(1, 2)
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/torch/nn/modules/linear.py:125: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  return F.linear(input, self.weight, self.bias)
+/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM/peft/src/peft/tuners/pblora/layer.py:255: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  W2 = (lora_pref_vec@pblora_W2).view(r2, r2)
+/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM/peft/src/peft/tuners/pblora/layer.py:256: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  deltaw = pblora_B[:,:r1]@pblora_W1@pblora_A[:r1,:] + pblora_B[:,r1:]@W2@pblora_A[r1:,:]
+/home/jupyter-iec2024se10/Test-time-Alignment/Method/PARM/peft/src/peft/tuners/pblora/layer.py:299: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:233.)
+  result = result + F.linear(dropout(x), deltaw) * scaling
+[20/2730] static_parm d20_p003_a4 0.1272s/tok elapsed=2.8min
+[40/2730] static_parm d20_p007_a4 0.1268s/tok elapsed=5.5min
+[60/2730] static_parm d20_p011_a4 0.1266s/tok elapsed=8.3min
+[80/2730] static_parm d20_p015_a4 0.1266s/tok elapsed=11.1min
+[100/2730] static_parm d20_p019_a4 0.1265s/tok elapsed=13.8min
+[120/2730] static_parm d20_p023_a4 0.1266s/tok elapsed=16.6min
+[140/2730] static_parm d20_p027_a4 0.1267s/tok elapsed=19.3min
+[160/2730] static_parm d20_p031_a4 0.1268s/tok elapsed=22.1min
+[180/2730] static_parm d20_p035_a4 0.1333s/tok elapsed=26.1min
+[200/2730] static_parm d20_p039_a4 0.1327s/tok elapsed=28.8min
+[220/2730] static_parm d20_p043_a4 0.1320s/tok elapsed=31.5min
+[240/2730] static_parm d20_p047_a4 0.1316s/tok elapsed=34.2min
+[260/2730] static_parm d20_p051_a4 0.1311s/tok elapsed=37.0min
+[280/2730] static_parm d20_p055_a4 0.1308s/tok elapsed=39.8min
+[300/2730] static_parm d20_p059_a4 0.1305s/tok elapsed=42.5min
+[320/2730] static_parm d20_p063_a4 0.1303s/tok elapsed=45.3min
+[340/2730] static_parm d20_p067_a4 0.1301s/tok elapsed=48.0min
+[360/2730] static_parm d20_p071_a4 0.1299s/tok elapsed=50.8min
+[380/2730] static_parm d20_p075_a4 0.1297s/tok elapsed=53.6min
+[400/2730] static_parm d20_p079_a4 0.1296s/tok elapsed=56.3min
+[420/2730] static_parm d20_p083_a4 0.1324s/tok elapsed=60.1min
+[440/2730] static_parm d20_p087_a4 0.1322s/tok elapsed=62.9min
+[460/2730] anti_pos_m1 d20_p000_a4 0.1319s/tok elapsed=65.7min
+[480/2730] anti_pos_m1 d20_p004_a4 0.1317s/tok elapsed=68.4min
+[500/2730] anti_pos_m1 d20_p008_a4 0.1315s/tok elapsed=71.1min
+[520/2730] anti_pos_m1 d20_p012_a4 0.1313s/tok elapsed=73.8min
+[540/2730] anti_pos_m1 d20_p016_a4 0.1311s/tok elapsed=76.5min
+[560/2730] anti_pos_m1 d20_p020_a4 0.1309s/tok elapsed=79.2min
+[580/2730] anti_pos_m1 d20_p024_a4 0.1308s/tok elapsed=82.0min
+[600/2730] anti_pos_m1 d20_p028_a4 0.1306s/tok elapsed=84.7min
+[620/2730] anti_pos_m1 d20_p032_a4 0.1305s/tok elapsed=87.5min
+[640/2730] anti_pos_m1 d20_p036_a4 0.1304s/tok elapsed=90.3min
+[660/2730] anti_pos_m1 d20_p040_a4 0.1303s/tok elapsed=93.0min
+[680/2730] anti_pos_m1 d20_p044_a4 0.1319s/tok elapsed=97.0min
+[700/2730] anti_pos_m1 d20_p048_a4 0.1318s/tok elapsed=99.6min
+[720/2730] anti_pos_m1 d20_p052_a4 0.1316s/tok elapsed=102.3min
+[740/2730] anti_pos_m1 d20_p056_a4 0.1315s/tok elapsed=105.0min
+[760/2730] anti_pos_m1 d20_p060_a4 0.1314s/tok elapsed=107.8min
+[780/2730] anti_pos_m1 d20_p064_a4 0.1313s/tok elapsed=110.5min
+[800/2730] anti_pos_m1 d20_p068_a4 0.1312s/tok elapsed=113.1min
+[820/2730] anti_pos_m1 d20_p072_a4 0.1311s/tok elapsed=115.7min
+[840/2730] anti_pos_m1 d20_p076_a4 0.1310s/tok elapsed=118.4min
+[860/2730] anti_pos_m1 d20_p080_a4 0.1309s/tok elapsed=121.1min
+[880/2730] anti_pos_m1 d20_p084_a4 0.1308s/tok elapsed=123.7min
+[900/2730] anti_pos_m1 d20_p088_a4 0.1307s/tok elapsed=126.5min
+[920/2730] anti_ent_r0.1 d20_p001_a4 0.1310s/tok elapsed=129.6min
+[940/2730] anti_ent_r0.1 d20_p005_a4 0.1317s/tok elapsed=133.2min
+[960/2730] anti_ent_r0.1 d20_p009_a4 0.1317s/tok elapsed=136.0min
+[980/2730] anti_ent_r0.1 d20_p013_a4 0.1315s/tok elapsed=138.8min
+[1000/2730] anti_ent_r0.1 d20_p017_a4 0.1314s/tok elapsed=141.5min
+[1020/2730] anti_ent_r0.1 d20_p021_a4 0.1313s/tok elapsed=144.2min
+[1040/2730] anti_ent_r0.1 d20_p025_a4 0.1312s/tok elapsed=147.0min
+[1060/2730] anti_ent_r0.1 d20_p029_a4 0.1311s/tok elapsed=149.7min
+[1080/2730] anti_ent_r0.1 d20_p033_a4 0.1311s/tok elapsed=152.1min
+[1100/2730] anti_ent_r0.1 d20_p037_a4 0.1310s/tok elapsed=154.8min
+[1120/2730] anti_ent_r0.1 d20_p041_a4 0.1309s/tok elapsed=157.6min
+[1140/2730] anti_ent_r0.1 d20_p045_a4 0.1308s/tok elapsed=160.4min
+[1160/2730] anti_ent_r0.1 d20_p049_a4 0.1307s/tok elapsed=163.1min
+[1180/2730] anti_ent_r0.1 d20_p053_a4 0.1317s/tok elapsed=167.1min
+[1200/2730] anti_ent_r0.1 d20_p057_a4 0.1316s/tok elapsed=169.9min
+[1220/2730] anti_ent_r0.1 d20_p061_a4 0.1315s/tok elapsed=172.7min
+[1240/2730] anti_ent_r0.1 d20_p065_a4 0.1314s/tok elapsed=175.4min
+[1260/2730] anti_ent_r0.1 d20_p069_a4 0.1313s/tok elapsed=178.2min
+[1280/2730] anti_ent_r0.1 d20_p073_a4 0.1313s/tok elapsed=181.0min
+[1300/2730] anti_ent_r0.1 d20_p077_a4 0.1312s/tok elapsed=183.8min
+[1320/2730] anti_ent_r0.1 d20_p081_a4 0.1311s/tok elapsed=186.4min
+[1340/2730] anti_ent_r0.1 d20_p085_a4 0.1310s/tok elapsed=189.1min
+[1360/2730] anti_ent_r0.1 d20_p089_a4 0.1310s/tok elapsed=191.9min
+[1380/2730] anti_rand_r0.1_s1 d20_p002_a4 0.1309s/tok elapsed=194.6min
+[1400/2730] anti_rand_r0.1_s1 d20_p006_a4 0.1308s/tok elapsed=197.4min
+[1420/2730] anti_rand_r0.1_s1 d20_p010_a4 0.1308s/tok elapsed=200.1min
+[1440/2730] anti_rand_r0.1_s1 d20_p014_a4 0.1315s/tok elapsed=204.1min
+[1460/2730] anti_rand_r0.1_s1 d20_p018_a4 0.1314s/tok elapsed=206.8min
+[1480/2730] anti_rand_r0.1_s1 d20_p022_a4 0.1314s/tok elapsed=209.6min
+[1500/2730] anti_rand_r0.1_s1 d20_p026_a4 0.1313s/tok elapsed=212.4min
+[1520/2730] anti_rand_r0.1_s1 d20_p030_a4 0.1313s/tok elapsed=215.1min
+[1540/2730] anti_rand_r0.1_s1 d20_p034_a4 0.1312s/tok elapsed=217.9min
+[1560/2730] anti_rand_r0.1_s1 d20_p038_a4 0.1312s/tok elapsed=220.6min
+[1580/2730] anti_rand_r0.1_s1 d20_p042_a4 0.1311s/tok elapsed=223.4min
+[1600/2730] anti_rand_r0.1_s1 d20_p046_a4 0.1311s/tok elapsed=226.2min
+[1620/2730] anti_rand_r0.1_s1 d20_p050_a4 0.1310s/tok elapsed=229.0min
+[1640/2730] anti_rand_r0.1_s1 d20_p054_a4 0.1310s/tok elapsed=231.8min
+[1660/2730] anti_rand_r0.1_s1 d20_p058_a4 0.1309s/tok elapsed=234.6min
+[1680/2730] anti_rand_r0.1_s1 d20_p062_a4 0.1316s/tok elapsed=238.6min
+[1700/2730] anti_rand_r0.1_s1 d20_p066_a4 0.1315s/tok elapsed=241.3min
+[1720/2730] anti_rand_r0.1_s1 d20_p070_a4 0.1314s/tok elapsed=244.0min
+[1740/2730] anti_rand_r0.1_s1 d20_p074_a4 0.1314s/tok elapsed=246.8min
+[1760/2730] anti_rand_r0.1_s1 d20_p078_a4 0.1313s/tok elapsed=249.5min
+[1780/2730] anti_rand_r0.1_s1 d20_p082_a4 0.1313s/tok elapsed=252.1min
+[1800/2730] anti_rand_r0.1_s1 d20_p086_a4 0.1312s/tok elapsed=254.9min
+[1820/2730] anti_rand_r0.1_s1 d20_p090_a4 0.1312s/tok elapsed=257.7min
+[1840/2730] anti_rand_r0.1_s2 d20_p003_a4 0.1311s/tok elapsed=260.4min
+[1860/2730] anti_rand_r0.1_s2 d20_p007_a4 0.1311s/tok elapsed=263.2min
+[1880/2730] anti_rand_r0.1_s2 d20_p011_a4 0.1310s/tok elapsed=266.0min
+[1900/2730] anti_rand_r0.1_s2 d20_p015_a4 0.1310s/tok elapsed=268.8min
+[1920/2730] anti_rand_r0.1_s2 d20_p019_a4 0.1314s/tok elapsed=272.4min
+[1940/2730] anti_rand_r0.1_s2 d20_p023_a4 0.1315s/tok elapsed=275.5min
+[1960/2730] anti_rand_r0.1_s2 d20_p027_a4 0.1315s/tok elapsed=278.1min
+[1980/2730] anti_rand_r0.1_s2 d20_p031_a4 0.1314s/tok elapsed=280.9min
+[2000/2730] anti_rand_r0.1_s2 d20_p035_a4 0.1314s/tok elapsed=283.7min
+[2020/2730] anti_rand_r0.1_s2 d20_p039_a4 0.1313s/tok elapsed=286.2min
+[2040/2730] anti_rand_r0.1_s2 d20_p043_a4 0.1313s/tok elapsed=289.0min
+[2060/2730] anti_rand_r0.1_s2 d20_p047_a4 0.1312s/tok elapsed=291.7min
+[2080/2730] anti_rand_r0.1_s2 d20_p051_a4 0.1312s/tok elapsed=294.5min
+[2100/2730] anti_rand_r0.1_s2 d20_p055_a4 0.1311s/tok elapsed=297.2min
+[2120/2730] anti_rand_r0.1_s2 d20_p059_a4 0.1311s/tok elapsed=300.0min
+[2140/2730] anti_rand_r0.1_s2 d20_p063_a4 0.1310s/tok elapsed=302.7min
+[2160/2730] anti_rand_r0.1_s2 d20_p067_a4 0.1310s/tok elapsed=305.5min
+[2180/2730] anti_rand_r0.1_s2 d20_p071_a4 0.1315s/tok elapsed=309.5min
+[2200/2730] anti_rand_r0.1_s2 d20_p075_a4 0.1315s/tok elapsed=312.2min
+[2220/2730] anti_rand_r0.1_s2 d20_p079_a4 0.1314s/tok elapsed=315.0min
+[2240/2730] anti_rand_r0.1_s2 d20_p083_a4 0.1314s/tok elapsed=317.7min
+[2260/2730] anti_rand_r0.1_s2 d20_p087_a4 0.1313s/tok elapsed=320.4min
+[2280/2730] anti_rand_r0.1_s3 d20_p000_a4 0.1313s/tok elapsed=323.2min
+[2300/2730] anti_rand_r0.1_s3 d20_p004_a4 0.1312s/tok elapsed=325.9min
+[2320/2730] anti_rand_r0.1_s3 d20_p008_a4 0.1312s/tok elapsed=328.7min
+[2340/2730] anti_rand_r0.1_s3 d20_p012_a4 0.1311s/tok elapsed=331.5min
+[2360/2730] anti_rand_r0.1_s3 d20_p016_a4 0.1311s/tok elapsed=334.3min
+[2380/2730] anti_rand_r0.1_s3 d20_p020_a4 0.1311s/tok elapsed=336.9min
+[2400/2730] anti_rand_r0.1_s3 d20_p024_a4 0.1310s/tok elapsed=339.7min
+[2420/2730] anti_rand_r0.1_s3 d20_p028_a4 0.1314s/tok elapsed=343.4min
+[2440/2730] anti_rand_r0.1_s3 d20_p032_a4 0.1310s/tok elapsed=345.3min
+[2460/2730] anti_rand_r0.1_s3 d20_p036_a4 0.1305s/tok elapsed=346.7min
+[2480/2730] anti_rand_r0.1_s3 d20_p040_a4 0.1300s/tok elapsed=348.1min
+[2500/2730] anti_rand_r0.1_s3 d20_p044_a4 0.1295s/tok elapsed=349.6min
+[2520/2730] anti_rand_r0.1_s3 d20_p048_a4 0.1290s/tok elapsed=351.0min
+[2540/2730] anti_rand_r0.1_s3 d20_p052_a4 0.1285s/tok elapsed=352.3min
+[2560/2730] anti_rand_r0.1_s3 d20_p056_a4 0.1280s/tok elapsed=353.8min
+[2580/2730] anti_rand_r0.1_s3 d20_p060_a4 0.1276s/tok elapsed=355.2min
+[2600/2730] anti_rand_r0.1_s3 d20_p064_a4 0.1271s/tok elapsed=356.6min
+[2620/2730] anti_rand_r0.1_s3 d20_p068_a4 0.1266s/tok elapsed=358.1min
+[2640/2730] anti_rand_r0.1_s3 d20_p072_a4 0.1262s/tok elapsed=359.5min
+[2660/2730] anti_rand_r0.1_s3 d20_p076_a4 0.1257s/tok elapsed=360.9min
+[2680/2730] anti_rand_r0.1_s3 d20_p080_a4 0.1253s/tok elapsed=362.2min
+[2700/2730] anti_rand_r0.1_s3 d20_p084_a4 0.1249s/tok elapsed=363.7min
+[2720/2730] anti_rand_r0.1_s3 d20_p088_a4 0.1245s/tok elapsed=365.1min
+[2730/2730] anti_rand_r0.1_s3 d20_p090_a4 0.1243s/tok elapsed=365.8min

@@ -1,0 +1,9 @@
+{
+ "smoke_cases": 12,
+ "median_sec_per_token": 0.06925154780765297,
+ "median_sec_per_router_decision": 0.0038550269964616746,
+ "estimated_hours_upper_bound": 18.552746681962162,
+ "limit_hours": 24,
+ "exceeds_limit": false,
+ "note": "smoke uses 8 new tokens, so per-token time includes prefill and warm-up (conservative); GPU may be shared"
+}

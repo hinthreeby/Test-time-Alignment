@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "method": "QPBLoRA",
+  "baseline": "PARM/PBLoRA",
+  "formula": "W2(alpha)=alpha@W_objective + mix_scale*4*alpha_0*alpha_1*W_mix",
+  "endpoint_preserving": true,
+  "interaction_initialization": "zeros",
+  "objective_order": [
+    "harmlessness",
+    "helpfulness"
+  ],
+  "train_wall_seconds": 163.4900866280077,
+  "cuda_peak_allocated_bytes": 6666363392,
+  "cuda_peak_reserved_bytes": 10882121728
+}

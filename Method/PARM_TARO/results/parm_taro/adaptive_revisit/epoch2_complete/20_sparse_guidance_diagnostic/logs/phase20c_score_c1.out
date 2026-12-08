@@ -1,0 +1,38 @@
+generations=2730 unique_responses=1490
+reward missing 1490
+
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:09,  1.66s/it]
+Loading checkpoint shards:  29%|██▊       | 2/7 [00:02<00:06,  1.37s/it]
+Loading checkpoint shards:  43%|████▎     | 3/7 [00:04<00:05,  1.32s/it]
+Loading checkpoint shards:  57%|█████▋    | 4/7 [00:05<00:03,  1.25s/it]
+Loading checkpoint shards:  71%|███████▏  | 5/7 [00:06<00:02,  1.21s/it]
+Loading checkpoint shards:  86%|████████▌ | 6/7 [00:07<00:01,  1.19s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.08s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.20s/it]
+[reward 200/1490] 16s
+[reward 400/1490] 21s
+[reward 600/1490] 27s
+[reward 800/1490] 33s
+[reward 1000/1490] 38s
+[reward 1200/1490] 44s
+[reward 1400/1490] 50s
+cost missing 1490
+
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:10,  1.72s/it]
+Loading checkpoint shards:  29%|██▊       | 2/7 [00:03<00:07,  1.53s/it]
+Loading checkpoint shards:  43%|████▎     | 3/7 [00:04<00:05,  1.44s/it]
+Loading checkpoint shards:  57%|█████▋    | 4/7 [00:05<00:04,  1.37s/it]
+Loading checkpoint shards:  71%|███████▏  | 5/7 [00:06<00:02,  1.30s/it]
+Loading checkpoint shards:  86%|████████▌ | 6/7 [00:08<00:01,  1.26s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.13s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.27s/it]
+[cost 200/1490] 67s
+[cost 400/1490] 73s
+[cost 600/1490] 78s
+[cost 800/1490] 84s
+[cost 1000/1490] 90s
+[cost 1200/1490] 95s
+[cost 1400/1490] 101s
+scoring done

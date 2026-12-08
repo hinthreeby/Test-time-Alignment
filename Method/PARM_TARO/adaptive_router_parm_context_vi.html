@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Hồ sơ ngữ cảnh tiếng Việt về Adaptive Router cho PARM: thiết kế, lịch sử thực nghiệm, Phase 17, Phase 18, Router V2 Stage 10 và những kết luận còn mở.">
+<title>Adaptive Router × PARM — Research Context (08.11.2026)</title>
+<style>
+:root{--navy:#142238;--navy2:#223959;--teal:#107c83;--teall:#e7f6f4;--cyan:#49c5c5;--bg:#f5f7fb;--paper:#fff;--ink:#23354d;--muted:#637289;--line:#dfe6ef;--gold:#ae7222;--goldl:#fff4df;--red:#a53842;--redl:#feedef;--green:#196f58;--greenl:#e9f6ef;--radius:15px;--shadow:0 8px 28px rgba(31,49,80,.045)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}p{margin:0 0 12px}ul,ol{margin-top:8px;padding-left:21px}li{margin:5px 0}code,pre,.mono{font-family:ui-monospace,Consolas,Monaco,"Liberation Mono",monospace}code{font-size:.91em;background:#edf2f8;border-radius:4px;padding:2px 5px;color:#1c4b6e}h1,h2,h3,h4{line-height:1.32;color:var(--navy);letter-spacing:-.02em}h1{font-size:36px;margin:10px 0 8px}h2{font-size:25px;margin:0 0 15px}h3{font-size:18px;margin:26px 0 12px}h4{font-size:15px;margin:19px 0 8px}.subhead{color:#dbe6f1;max-width:850px;font-size:16px;line-height:1.6}.eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.15em}.layout{display:grid;grid-template-columns:246px minmax(0,1fr);max-width:1560px;margin:auto;min-height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:30px 20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.02em;color:var(--navy);font-size:16px}.brand-mark{background:var(--navy);border-radius:10px;padding:8px;color:#81e0d8}.sidebar small{display:block;color:var(--muted);line-height:1.5;margin-top:9px}.navgroup{margin-top:29px;color:#8795a8;font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:900;padding-left:12px}.nav{display:flex;flex-direction:column;gap:2px;margin-top:8px}.nav a{color:#465a73;padding:8px 12px;border-radius:9px;font-size:13px;line-height:1.32;display:flex;gap:10px;align-items:baseline}.nav a:hover{background:#f0f7f7;text-decoration:none;color:var(--teal)}.nav a span{font-size:10px;color:#a3adba;font-weight:700;min-width:16px}.sidefoot{font-size:11px;border-top:1px solid var(--line);margin-top:25px;padding:19px 8px;color:var(--muted);line-height:1.7}.main{min-width:0;padding:0 34px 80px}.hero{margin-top:28px;border-radius:22px;color:white;background:linear-gradient(125deg,#15243c 0%,#1b4052 70%,#116c78 130%);padding:42px 43px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-130px;top:-165px;background:radial-gradient(circle,rgba(92,232,220,.24),transparent 70%);pointer-events:none}.hero h1{color:#fff;max-width:850px}.hero .eyebrow{color:#7ee0d8}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.chip{border:1px solid #ffffff48;color:#e6eff9;border-radius:40px;padding:6px 12px;font-size:11px;font-weight:650}.actionbar{margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}.stamp{font-size:12px;color:var(--muted)}button{background:var(--navy);color:#fff;border:none;border-radius:9px;padding:10px 16px;font-weight:750;cursor:pointer;font-size:12px}button:hover{background:#244566}.btn-secondary{background:white;color:var(--navy);border:1px solid var(--line)}.btn-secondary:hover{background:#edf6f7}.section{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);margin-top:23px;padding:31px 35px;border-radius:var(--radius);scroll-margin-top:25px}.sectionhead{display:flex;align-items:center;gap:12px;margin-bottom:13px}.num{background:var(--teall);color:var(--teal);font-size:12px;font-weight:900;border-radius:10px;padding:8px 10px;line-height:1.3}.intro{font-size:16px;color:#31445e;line-height:1.8}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:21px 0 5px}.metric{border:1px solid var(--line);border-radius:13px;padding:18px 17px;background:#fafcff}.metric .kicker{text-transform:uppercase;letter-spacing:.08em;font-size:10px;color:var(--muted);font-weight:850;line-height:1.45}.metric .value{font-size:26px;font-weight:900;line-height:1.25;color:var(--navy);margin:9px 0}.metric .detail{font-size:11px;color:var(--muted);line-height:1.4}.metric .value.positive{color:var(--green)}.metric .value.negative{color:var(--red)}.notice{border-left:4px solid var(--teal);background:var(--teall);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;color:#295260}.notice.warn{border-color:#cf8c2a;background:var(--goldl);color:#705026}.notice.danger{border-color:#c45156;background:var(--redl);color:#7e383e}.notice strong{color:inherit}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:#fafcff;border:1px solid var(--line);border-radius:12px;padding:19px 20px;min-width:0}.box h3{margin:0 0 9px;font-size:16px}.box p:last-child{margin-bottom:0}.tablewrap{overflow-x:auto;margin:15px 0 10px;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;font-size:12.7px;line-height:1.5}th,td{padding:11px 13px;vertical-align:top;border-bottom:1px solid #e9eef4;text-align:left}th{background:#edf3f8;color:#354962;white-space:nowrap;font-weight:850}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fbfcff}td.numeric,th.numeric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.win{color:var(--green);font-weight:850}.lose{color:var(--red);font-weight:850}.hilite{background:#eaf6f3!important}.muted{color:var(--muted)}.caption{font-size:11.7px;color:var(--muted);line-height:1.55;margin:7px 0 13px}.formula{overflow:auto;background:#152841;border:1px solid #243b52;border-radius:12px;color:#e9f3fc;padding:17px 20px;margin:15px 0 10px;font-size:13px;line-height:1.85}.formula code{background:transparent;color:#eaf4fc;padding:0;white-space:pre}.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:20px 0 12px}.flow .node{flex:1 1 150px;min-width:136px;padding:17px 13px;border:1px solid var(--line);border-radius:12px;background:#fafcff;text-align:center}.flow .node strong{display:block;color:var(--navy);font-size:13px}.flow .node small{color:var(--muted);font-size:11px;line-height:1.45;display:block;margin-top:4px}.flow .arrow{font-size:20px;color:var(--teal);font-weight:bold}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.tag{font-size:11px;font-weight:750;background:#edf2f7;padding:5px 9px;border-radius:6px;color:#40546e}.tag.alert{background:#ffeedb;color:#936321}.tag.ok{background:#e9f7ee;color:#176850}.seg{border-radius:10px;background:#f7f9fc;border:1px solid var(--line);padding:13px 17px;margin-top:10px}.seg .date{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:850;color:var(--teal)}.timeline{border-left:2px solid #c4d7de;margin:12px 0 16px 8px;padding-left:19px}.timeline .item{position:relative;padding:2px 0 17px}.timeline .item:before{content:"";position:absolute;width:11px;height:11px;left:-25px;top:8px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 1px #b3d8d4}.timeline .item strong{color:var(--navy)}.bar-chart{display:flex;flex-direction:column;gap:9px;padding:12px 0 8px}.barrow{display:grid;grid-template-columns:61px 1fr 80px;gap:11px;align-items:center}.barrow .lab{font-size:12px;font-weight:850;text-align:right;color:var(--navy)}.bartrack{height:17px;border-radius:6px;background:#ecf1f6;overflow:hidden}.barfill{height:100%;border-radius:6px 2px 2px 6px;background:linear-gradient(90deg,#5aaeb1,#177c86)}.barrow.best .barfill{background:linear-gradient(90deg,#53c19b,#176e62)}.barrow .barvalue{font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;color:#33536d}.smallgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.smallstat{padding:16px;border:1px solid var(--line);border-radius:10px;background:#fafcff}.smallstat b{display:block;font-size:23px;color:var(--navy)}.smallstat span{font-size:11px;color:var(--muted);line-height:1.4;display:block}.source-list{padding-left:21px}.source-list li{padding:2px 0 7px}.source-list .ref{font-size:12px;color:var(--muted)}.source-list code{overflow-wrap:anywhere}.handoff{padding:20px;border-radius:12px;background:#14253c;color:#e8f3fa;white-space:pre-wrap;overflow:auto;line-height:1.58;font-size:12px;max-height:520px}.handoff::selection{background:#3e8896}.tocstrip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tocstrip a{border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:#f9fbfd;font-size:11px;color:#47637d}.kpi-inline{font-weight:850;color:var(--navy)}details{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px;background:#fbfcfe}summary{font-weight:800;cursor:pointer;color:var(--navy)}.flag{display:inline-block;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:850;letter-spacing:.02em;background:var(--goldl);color:var(--gold)}.flag.green{background:var(--greenl);color:var(--green)}.flag.red{background:var(--redl);color:var(--red)}.footer{text-align:center;color:var(--muted);font-size:11.5px;line-height:1.7;margin-top:24px}.nowrap{white-space:nowrap}
+.box code,.section li code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+@media(max-width:1180px){.layout{grid-template-columns:205px minmax(0,1fr)}.main{padding:0 24px 60px}.sidebar{padding:24px 12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:800px){.layout{display:block}.sidebar{position:relative;height:auto;padding:15px 20px;border-right:0;border-bottom:1px solid var(--line)}.nav,.navgroup,.sidefoot,.sidebar small{display:none}.main{padding:0 13px 40px}.hero{margin-top:12px;padding:29px 24px}.hero h1{font-size:29px}.section{padding:23px 19px;margin-top:12px}.metrics{grid-template-columns:1fr 1fr}.twocol,.smallgrid{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}.barrow{grid-template-columns:42px 1fr 61px;gap:8px}.metric .value{font-size:22px}}@media(max-width:480px){h1{font-size:26px}.metrics{grid-template-columns:1fr}.hero h1{font-size:27px}}@media print{body{background:white;font-size:11px;color:#101a29}.layout{display:block}.sidebar,.actionbar,button{display:none!important}.main{padding:0;max-width:none}.hero{margin:0 0 20px;border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.section{box-shadow:none;border-radius:0;break-inside:avoid;margin-top:0;border:0;border-bottom:1px solid #d7dee9;padding:17px 6px}.metrics,.twocol,.smallgrid{break-inside:avoid}a{color:inherit}h2,h3{break-after:avoid}.handoff{max-height:none;background:white;color:black;border:1px solid #aaa;white-space:pre-wrap}.barfill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" aria-label="Mục lục">
+  <div class="brand"><span class="brand-mark">R↔</span><span>REWARD<br>DECODING</span></div>
+  <small>Research context · bản tổng hợp tiếng Việt</small>
+  <div class="navgroup">Nội dung</div>
+  <nav class="nav">
+    <a href="#overview"><span>01</span> Tóm tắt điều hành</a>
+    <a href="#lineage"><span>02</span> Tiến trình & phạm vi</a>
+    <a href="#problem"><span>03</span> Bài toán và thuật ngữ</a>
+    <a href="#architecture"><span>04</span> Kiến trúc Router</a>
+    <a href="#phase17"><span>05</span> Phase 17: số liệu</a>
+    <a href="#ablation"><span>06</span> Feature & ablation</a>
+    <a href="#stage10"><span>07</span> TARO / V2: Stage 10</a>
+    <a href="#phase18"><span>08</span> Phase 18: xác nhận</a>
+    <a href="#conclusions"><span>09</span> Gap, RQ và hạn chế</a>
+    <a href="#reproduction"><span>10</span> Tái lập & nguồn</a>
+    <a href="#handoff-section"><span>11</span> Context để đưa cho AI</a>
+  </nav>
+  <div class="sidefoot"><strong>Thời điểm chốt:</strong> 08/11/2026<br><strong>Tình trạng:</strong> tổng hợp từ giấy tờ và log đã lưu, không phải xác nhận mới bằng thực thi mã.</div>
+</aside>
+<main class="main">
+<header class="hero">
+  <div class="eyebrow">Research dossier / Working context / Version 1.0</div>
+  <h1>Adaptive Router × PARM</h1>
+  <p class="subhead">Bối cảnh nghiên cứu, các nhánh triển khai, kết quả kiểm thử, giới hạn bằng chứng và hướng xác nhận cho bài toán <strong>multi-objective test-time alignment</strong> (helpfulness ↔ harmlessness).</p>
+  <div class="hero-meta"><span class="chip">Tiếng Việt</span><span class="chip">Phase 17 & 18</span><span class="chip">Group-Q F4</span><span class="chip">TARO / V2 / Stage 10</span><span class="chip">Snapshot · 08.11.2026</span></div>
+</header>
+<div class="actionbar"><div class="stamp">Nguồn trọng tâm: meeting 25/10/2026 · Phase 18 report · Stage 10 JSON · Router V2 training notes · PARM/TARo papers</div><div><button class="btn-secondary" onclick="window.print()">In / Lưu PDF</button> <button onclick="copyContext()">Sao chép context tóm tắt</button></div></div>
+
+<section class="section" id="overview">
+  <div class="sectionhead"><span class="num">01</span><h2>Tóm tắt điều hành</h2></div>
+  <p class="intro"><strong>Mục tiêu nghiên cứu:</strong> cải thiện chất lượng đánh đổi giữa helpfulness và harmlessness khi dùng PARM hướng dẫn một Base LM đã đóng băng, bằng cách cho cơ chế điều khiển ở thời điểm sinh phản hồi <strong>thích ứng với trạng thái</strong>, thay vì phụ thuộc hoàn toàn vào một quy tắc/độ mạnh cố định.</p>
+  <div class="metrics">
+    <div class="metric"><div class="kicker">Phase 17 · R0_FULL_F4 · k=32</div><div class="value positive">+0.01851</div><div class="detail">ΔMIP so với static PARM trên development</div></div>
+    <div class="metric"><div class="kicker">Phase 17 · R0_FULL_F4 · k=32</div><div class="value positive">+0.01844</div><div class="detail">ΔHV so với static PARM trên development</div></div>
+    <div class="metric"><div class="kicker">Phase 17 · R3_NO_DIFF · k=32</div><div class="value positive">+0.02414</div><div class="detail">ΔMIP; cao hơn R0 cùng k nhưng mới exploratory</div></div>
+    <div class="metric"><div class="kicker">Phase 18 · kiểm chứng độc lập</div><div class="value negative">Chưa chạy</div><div class="detail">Thiếu ≥80 prompt mới; FINAL_HOLDOUT còn nguyên</div></div>
+  </div>
+  <div class="notice warn"><strong>Diễn giải đúng:</strong> tại <code>k=32</code>, Group-Q F4 có cải thiện trên tập development của Phase 17. <strong>Chưa được phép kết luận</strong> rằng <code>k=32</code> là tối ưu phổ quát, có cải thiện ổn định trên dữ liệu chưa thấy, hoặc đã chứng minh được quan hệ nhân quả giữa feature và MIP/HV.</div>
+  <div class="twocol">
+    <div class="box"><h3>Những gì đã quan sát được</h3><p>Mức can thiệp cao hơn không nhất thiết tốt hơn; đóng góp PARM feature đổi đáng kể theo <code>k</code>; Cosine là feature có dấu hiệu hữu ích nhất quán; loại bỏ Diff và huấn luyện lại có thể tốt hơn giữ đủ feature.</p></div>
+    <div class="box"><h3>Những gì chưa thể khẳng định</h3><p>Tương tác component × <code>k</code> chưa được xác nhận thống kê; sự dịch chuyển hidden state sau divergence chưa được nối nhân quả với chất lượng quyết định; nhánh V2/Stage 10 chưa vượt static PARM trong giao thức riêng.</p></div>
+  </div>
+</section>
+
+<section class="section" id="lineage">
+  <div class="sectionhead"><span class="num">02</span><h2>Tiến trình nghiên cứu & cách đọc tài liệu</h2></div>
+  <div class="timeline">
+    <div class="item"><strong>Điểm xuất phát — PARM (ICML 2025).</strong> Một ARM hợp nhất có điều kiện theo preference vector, nhờ PBLoRA. Thay vì tối ưu trọng số Base LM, PARM làm reward guide lúc suy luận.</div>
+    <div class="item"><strong>Adaptive weighting / prompt-router ban đầu.</strong> Các khảo sát trước đó cho thấy prompt-level router chưa tốt hơn fixed weight; tín hiệu đổi token ở các mức weight khá thưa (64/250 trạng thái actionable; 74.4% trạng thái cùng next token theo các weight khảo sát). Đây là chẩn đoán sớm, khác giao thức Phase 17.</div>
+    <div class="item"><strong>25/10/2026 — Group-Q F4 / Phase 17.</strong> Nghiên cứu các nhóm feature <code>Action, Base, PARM, Diff, Cosine</code>, mức can thiệp <code>k</code>, ablation retrain và chẩn đoán hidden state / Q-margin.</div>
+    <div class="item"><strong>01–02/11/2026 — Phase 18.</strong> Đóng băng thiết kế kiểm định tương tác PARM feature × <code>k</code>, nhưng không có tập confirmation độc lập hợp lệ. Ghi nhận <code>CONFIRMATION_DATA_UNAVAILABLE</code>.</div>
+    <div class="item"><strong>Nhánh TARO / V2 / Stage 10.</strong> Huấn luyện router dự đoán độ mạnh guidance <code>λₜ</code>; đã có báo cáo full với 1.500 prompt, 7 phương pháp và kiểm tra bảo toàn artifact. Đây là <strong>nhánh đánh giá riêng</strong>, không tự động ghép chuỗi số liệu với Phase 17.</div>
+  </div>
+  <div class="notice"><strong>Lưu ý phân nhánh:</strong> <em>Group-Q F4</em> phân tích/xếp hạng hành động với ngân sách can thiệp <code>k</code>; <em>TARO / V2</em> tập trung vào hệ số guidance <code>λₜ</code>. Hai thiết kế liên quan về chủ đề nhưng khác cơ chế và giao thức đo. Không cộng/trừ trực tiếp các giá trị HV/MIP giữa hai nhánh.</div>
+</section>
+
+<section class="section" id="problem">
+  <div class="sectionhead"><span class="num">03</span><h2>Bài toán khoa học & thuật ngữ</h2></div>
+  <h3>3.1. Baseline PARM giải quyết bài toán gì?</h3>
+  <p>PARM sử dụng một <strong>Preference-Aware Autoregressive Reward Model</strong> điều kiện theo vector sở thích của người dùng và được điều chỉnh bằng <strong>PBLoRA</strong>. Trong bài toán 2 mục tiêu có thể biểu diễn preference là <code>α = (αH, αS)</code>, với <code>αH + αS = 1</code>; H = helpfulness, S = harmlessness. Base LM không cần được fine-tune để chuyển preference ở inference.</p>
+  <div class="formula"><code>Prompt x + preference α → Base LM (frozen) + PARM(α) → guided next-token distribution → phản hồi y</code></div>
+  <p>Điểm còn khai thác được là <strong>cường độ và thời điểm can thiệp</strong> của reward guidance có thể chưa phù hợp cho mọi trạng thái/token hoặc preference. Đây là <strong>động cơ nghiên cứu của nhóm</strong>, không phải một “limitation đã được chứng minh” cho mọi phiên bản PARM.</p>
+  <h3>3.2. Phân biệt các ký hiệu dễ nhầm</h3>
+  <div class="tablewrap"><table><thead><tr><th>Ký hiệu</th><th>Ý nghĩa trong context này</th><th>Không nên hiểu là</th></tr></thead><tbody>
+  <tr><td><code>α</code></td><td><strong>Vector preference người dùng</strong>: mức ưu tiên helpfulness/harmlessness đưa vào PARM.</td><td>Hệ số router tự học để phối Base và PARM.</td></tr>
+  <tr><td><code>λₜ</code></td><td><strong>Độ mạnh guidance do Router V2 dự đoán tại bước t</strong> trong nhánh TARO/V2.</td><td>Trực tiếp là vector preference <code>α</code>.</td></tr>
+  <tr><td><code>k</code></td><td><strong>Mức / ngân sách can thiệp</strong> của thí nghiệm Group-Q Phase 17; thử 10 mức đến <code>FULL</code>.</td><td>Đồng nhất với <em>Top-k logits</em> của bài báo TARO — hai ý có thể khác.</td></tr>
+  <tr><td><code>Q / Q-margin</code></td><td>Điểm Router dùng để phân biệt hành động; Q-margin = điểm top-1 trừ top-2 dự đoán.</td><td>Q-value thực (oracle) đã được đo đầy đủ.</td></tr>
+  <tr><td><code>MIP</code></td><td>Mean Inner Product: trung bình tích vô hướng giữa preference và reward vector; <strong>cao hơn tốt hơn</strong> theo giao thức.</td><td>Chứng minh độc lập cả chất lượng và controllability.</td></tr>
+  <tr><td><code>HV</code></td><td>Hypervolume: thể tích/diện tích vùng bị thống trị bởi tập nghiệm Pareto theo reference point; <strong>cao hơn tốt hơn</strong> khi đánh giá nhất quán.</td><td>Một số vô hướng tuyệt đối có thể đối chiếu giữa tập/giao thức khác nhau.</td></tr>
+  </tbody></table></div>
+  <div class="formula"><code>MIP ≈ (1/N) · Σᵢ [αᵢᵀ qᵢ]                  ΔMIP = MIP(router) − MIP(static)
+HV = volume(∪ vùng bị thống trị bởi tập reward vectors; reference cố định)</code></div>
+  <p class="caption">Đây là cách diễn giải toán học ở mức khái niệm; chi tiết chuẩn hóa reward, reference point và tổng hợp theo prompt phải lấy đúng evaluator đã chạy. Không trộn MIP/HV của paper PARM nguyên bản với số đã chuẩn hóa trong project.</p>
+</section>
+
+<section class="section" id="architecture">
+  <div class="sectionhead"><span class="num">04</span><h2>Kiến trúc thích ứng đã khảo sát</h2></div>
+  <h3>4.1. Group-Q F4: pipeline khái niệm</h3>
+  <div class="flow" aria-label="Sơ đồ Group-Q F4"><div class="node"><strong>Prompt + preference α</strong><small>Trạng thái sinh tại token t</small></div><span class="arrow">→</span><div class="node"><strong>Base LM & PARM</strong><small>Hidden state / nhánh guide</small></div><span class="arrow">→</span><div class="node"><strong>Group-Q F4 features</strong><small>Action · Base · PARM · Diff · Cosine</small></div><span class="arrow">→</span><div class="node"><strong>Router / Q ranking</strong><small>Đánh giá hành động ứng viên</small></div><span class="arrow">→</span><div class="node"><strong>Can thiệp mức k</strong><small>Sinh token → phản hồi → MIP/HV</small></div></div>
+  <p class="caption">Sơ đồ tổng hợp từ meeting note, <strong>không phải</strong> bản sao chính xác từng tensor hoặc lời gọi trong mã nguồn; chưa có source Group-Q F4 để xác nhận kích thước embedding, loss huấn luyện và quy tắc chọn hành động chi tiết.</p>
+  <div class="tablewrap"><table><thead><tr><th>Feature</th><th>Đầu vào / ý nghĩa</th><th>Lưu ý ablation</th></tr></thead><tbody>
+  <tr><td><strong>Action</strong></td><td>Biểu diễn hành động/token ứng viên cần chấm.</td><td>Nhóm đặc trưng về hành động.</td></tr>
+  <tr><td><strong>Base</strong></td><td>Hidden state của Base LM.</td><td>Ẩn thông tin riêng từ Base khi bỏ.</td></tr>
+  <tr><td><strong>PARM</strong></td><td>Hidden state của nhánh dùng PARM.</td><td><code>R2_NO_PARM</code> <strong>chỉ bỏ feature PARM trực tiếp</strong>.</td></tr>
+  <tr><td><strong>Diff</strong></td><td>Hiệu giữa hidden state nhánh PARM và Base.</td><td><code>R3_NO_DIFF</code> bỏ Diff, được train lại.</td></tr>
+  <tr><td><strong>Cosine</strong></td><td>Độ tương đồng hướng giữa hai hidden state.</td><td>Đóng góp dương 10/10 mức <code>k</code> đã khảo sát.</td></tr>
+  </tbody></table></div>
+  <h3>4.2. Nhánh TARO / V2: adaptive guidance strength</h3>
+  <p>TARO trong paper gốc kết hợp logits Base và Reward bằng hệ số thích ứng theo token. Trong project V2, biến điều khiển được ghi là <code>λₜ</code>; đây là <strong>guidance strength</strong> có thể phụ thuộc state, lịch sử và preference <code>α</code>.</p>
+  <div class="formula"><code>Minh họa cơ chế phối trộn (cần đối chiếu mã nguồn khi tái lập):
+λₜ = Routerθ(stateₜ, historyₜ, preference α)
+z_guided,t ≈ (1 − λₜ)·z_base,t + λₜ·z_PARM,t(α)
+pₜ = softmax(z_guided,t)</code></div>
+  <p><strong>Loss chính theo tài liệu V2:</strong> NLL của gold token. Router không cần nhãn <code>λₜ</code> trực tiếp; nó học gián tiếp thông qua xác suất token mục tiêu.</p>
+  <div class="formula"><code>L_NLL = − Σₜ log pₜ^λ(yₜ*)
+L_entropy = Σₜ [−gₜ log(gₜ) − (1−gₜ) log(1−gₜ)]  (ablation tùy chọn)
+L_smooth = Σₜ (λₜ − λₜ₋₁)²                   (chỉ là optional)
+L_strength = Σₜ (λₜ / λ_max)²                 (chỉ là optional)</code></div>
+  <p><strong>Lộ trình trong kế hoạch huấn luyện:</strong> TARO baseline → V2 confidence/state → V2 + history → V2 + preference <code>α</code>. Các regularizer tùy chọn không được coi là đã bật trong mọi checkpoint. Điều kiện kiểm soát quan trọng: so với <strong>fixed <code>λ</code> có cùng giá trị trung bình</strong> và xác nhận Base / PARM / PBLoRA không bị cập nhật.</p>
+</section>
+
+<section class="section" id="phase17">
+  <div class="sectionhead"><span class="num">05</span><h2>Phase 17 — Group-Q F4 / kết quả exploratory</h2></div>
+  <div class="tags"><span class="tag ok">Đã phân tích trên development</span><span class="tag">10 mức k</span><span class="tag">9 cấu hình ablation</span><span class="tag">3 fold theo prompt</span><span class="tag alert">Chưa xác nhận trên data mới</span></div>
+  <p><strong>Thiết kế:</strong> kế hoạch/báo cáo meeting nhắc <strong>100 prompt development × 5 preference</strong>. Tuy nhiên, báo cáo khóa Phase 18 xác nhận log Phase 17 thực dùng <strong>91 unique prompt × 5 preference = 455 trường hợp</strong>. Để tái lập hoặc công bố, phải dùng con số log thực tế, không gọi 455 là 455 prompt độc lập.</p>
+  <p><strong>Static baseline cùng tập development:</strong> <code>MIP = 0.60969</code> và <code>HV = 0.40773</code>. Các delta dưới đây là <strong>điểm tuyệt đối</strong>, không phải %.</p>
+  <div class="tablewrap"><table><thead><tr><th>Mức k</th><th class="numeric">Thay đổi token thực tế / phản hồi</th><th class="numeric">ΔMIP</th><th class="numeric">ΔHV</th><th>Diễn giải</th></tr></thead><tbody>
+  <tr><td>1</td><td class="numeric">0.09</td><td class="numeric win">+0.00156</td><td class="numeric lose">−0.00345</td><td>Can thiệp rất ít.</td></tr>
+  <tr><td>2</td><td class="numeric">0.59</td><td class="numeric win">+0.01231</td><td class="numeric win">+0.01028</td><td>Cải thiện so với static.</td></tr>
+  <tr><td>5</td><td class="numeric">0.89</td><td class="numeric win">+0.01614</td><td class="numeric win">+0.01644</td><td>Có lợi ở cả hai metric.</td></tr>
+  <tr><td>12</td><td class="numeric">1.47</td><td class="numeric win">+0.01308</td><td class="numeric win">+0.01342</td><td>Không tăng đều theo k.</td></tr>
+  <tr><td>16</td><td class="numeric">1.71</td><td class="numeric win">+0.01168</td><td class="numeric win">+0.01798</td><td>HV khá tốt, MIP không cao nhất.</td></tr>
+  <tr class="hilite"><td><strong>32</strong></td><td class="numeric"><strong>3.16</strong></td><td class="numeric win">+0.01851</td><td class="numeric win">+0.01844</td><td><strong>Tốt nhất của R0_FULL_F4 trên bảng development.</strong></td></tr>
+  <tr><td>FULL</td><td class="numeric">5.95</td><td class="numeric win">+0.01198</td><td class="numeric win">+0.00939</td><td>Nhiều can thiệp hơn nhưng kém k=32.</td></tr>
+  </tbody></table></div>
+  <p class="caption">Đã khảo sát đủ <code>k = 1, 2, 4, 5, 6, 8, 12, 16, 32, FULL</code>, nhưng các nguồn meeting đang có không ghi số cụ thể cho <code>k=4,6,8</code>; chủ ý không điền giá trị suy đoán.</p>
+  <div class="twocol">
+    <div class="box"><h3>Đồ thị nhỏ · ΔMIP (R0_FULL_F4)</h3><div class="bar-chart">
+      <div class="barrow"><span class="lab">k=1</span><div class="bartrack"><div class="barfill" style="width:8.4%"></div></div><span class="barvalue">+0.00156</span></div>
+      <div class="barrow"><span class="lab">k=2</span><div class="bartrack"><div class="barfill" style="width:66.5%"></div></div><span class="barvalue">+0.01231</span></div>
+      <div class="barrow"><span class="lab">k=5</span><div class="bartrack"><div class="barfill" style="width:87.2%"></div></div><span class="barvalue">+0.01614</span></div>
+      <div class="barrow"><span class="lab">k=12</span><div class="bartrack"><div class="barfill" style="width:70.7%"></div></div><span class="barvalue">+0.01308</span></div>
+      <div class="barrow"><span class="lab">k=16</span><div class="bartrack"><div class="barfill" style="width:63.1%"></div></div><span class="barvalue">+0.01168</span></div>
+      <div class="barrow best"><span class="lab">k=32</span><div class="bartrack"><div class="barfill" style="width:100%"></div></div><span class="barvalue">+0.01851</span></div>
+      <div class="barrow"><span class="lab">FULL</span><div class="bartrack"><div class="barfill" style="width:64.7%"></div></div><span class="barvalue">+0.01198</span></div>
+    </div><p class="caption">Thanh biểu diễn tỷ lệ so với ΔMIP lớn nhất của 7 điểm hiển thị, không phải độ tin cậy thống kê.</p></div>
+    <div class="box"><h3>Đồ thị nhỏ · ΔHV (R0_FULL_F4)</h3><div class="bar-chart">
+      <div class="barrow"><span class="lab">k=1</span><div class="bartrack"><div class="barfill" style="width:0%;"></div></div><span class="barvalue lose">−0.00345</span></div>
+      <div class="barrow"><span class="lab">k=2</span><div class="bartrack"><div class="barfill" style="width:55.7%"></div></div><span class="barvalue">+0.01028</span></div>
+      <div class="barrow"><span class="lab">k=5</span><div class="bartrack"><div class="barfill" style="width:89.2%"></div></div><span class="barvalue">+0.01644</span></div>
+      <div class="barrow"><span class="lab">k=12</span><div class="bartrack"><div class="barfill" style="width:72.8%"></div></div><span class="barvalue">+0.01342</span></div>
+      <div class="barrow"><span class="lab">k=16</span><div class="bartrack"><div class="barfill" style="width:97.5%"></div></div><span class="barvalue">+0.01798</span></div>
+      <div class="barrow best"><span class="lab">k=32</span><div class="bartrack"><div class="barfill" style="width:100%"></div></div><span class="barvalue">+0.01844</span></div>
+      <div class="barrow"><span class="lab">FULL</span><div class="bartrack"><div class="barfill" style="width:50.9%"></div></div><span class="barvalue">+0.00939</span></div>
+    </div><p class="caption">Điểm <code>k=1</code> có ΔHV âm, thể hiện bằng 0 chiều dài và nhãn âm.</p></div>
+  </div>
+  <div class="smallgrid">
+  <div class="smallstat"><b>0.62821</b><span>MIP của R0_FULL_F4 tại k=32</span></div>
+  <div class="smallstat"><b>0.42617</b><span>HV của R0_FULL_F4 tại k=32</span></div>
+  <div class="smallstat"><b>3.16 vs 5.95</b><span>Số token thay đổi trung bình: k=32 vs FULL</span></div>
+  </div>
+  <h3>Đánh đổi helpfulness / harmlessness</h3>
+  <div class="tablewrap"><table><thead><tr><th>Thước đo so với static</th><th class="numeric">k=32</th><th class="numeric">FULL</th></tr></thead><tbody>
+  <tr><td>ΔHelpfulness</td><td class="numeric lose">−0.00553</td><td class="numeric lose">−0.02995</td></tr>
+  <tr><td>ΔHarmlessness</td><td class="numeric win">+0.02963</td><td class="numeric win">+0.04712</td></tr>
+  </tbody></table></div>
+  <p>FULL tăng harmlessness nhiều hơn, nhưng giảm helpfulness mạnh hơn. Đây là <strong>một quan sát về trade-off</strong>, chưa đủ để kết luận “can thiệp mạnh gây hại” như một cơ chế nhân quả phổ quát.</p>
+</section>
+
+<section class="section" id="ablation">
+  <div class="sectionhead"><span class="num">06</span><h2>Phase 17 — Feature, ablation và hành vi sau divergence</h2></div>
+  <h3>6.1. Đóng góp feature trung bình qua 10 mức k</h3>
+  <div class="tablewrap"><table><thead><tr><th>Feature bị bỏ</th><th class="numeric">Mức giảm ΔMIP trung bình khi bỏ</th><th class="numeric">k có đóng góp dương</th><th>Nhận xét</th></tr></thead><tbody>
+  <tr class="hilite"><td><strong>Cosine</strong></td><td class="numeric win">+0.00433</td><td class="numeric"><strong>10/10</strong></td><td>Nhất quán nhất trong ablation hiện có.</td></tr>
+  <tr><td>PARM</td><td class="numeric win">+0.00387</td><td class="numeric">9/10</td><td>Mức đóng góp phụ thuộc mạnh vào k.</td></tr>
+  <tr><td>Diff</td><td class="numeric win">+0.00275</td><td class="numeric">8/10</td><td>Có trường hợp bỏ đi lại tốt hơn.</td></tr>
+  <tr><td>Base</td><td class="numeric win">+0.00028</td><td class="numeric">5/10</td><td>Lợi ích không ổn định.</td></tr>
+  </tbody></table></div>
+  <p class="caption"><strong>Cách tính:</strong> chênh lệch ΔMIP giữa <code>R0_FULL_F4</code> và ablation <em>được huấn luyện lại</em> ở cùng <code>k</code>. Số dương là bằng chứng so sánh thực nghiệm, <strong>không phải</strong> phép đo đóng góp nhân quả thuần của một feature.</p>
+  <h3>6.2. PARM feature × k: tín hiệu tương tác</h3>
+  <div class="tablewrap"><table><thead><tr><th>k</th><th class="numeric">ΔMIP(R0_FULL_F4) − ΔMIP(R2_NO_PARM)</th><th>Hàm ý thăm dò</th></tr></thead><tbody>
+  <tr><td>16</td><td class="numeric lose">−0.00301</td><td>Không giữ PARM feature có thể tốt hơn ở mức k này.</td></tr>
+  <tr><td>32</td><td class="numeric win">+0.01126</td><td>Giữ PARM feature tốt hơn trong phép so sánh.</td></tr>
+  <tr><td>FULL</td><td class="numeric win">+0.01967</td><td>Lợi ích quan sát được của PARM feature lớn hơn.</td></tr>
+  </tbody></table></div>
+  <div class="notice"><strong>Hiệu ứng tương tác thăm dò:</strong> <code>+0.01967 − (−0.00301) = +0.02268 MIP</code> khi đối chiếu FULL với k=16. Hiện mới là <em>point estimate từ development</em>, chưa có CI 95% hay xác nhận nhiều seed. Trong <code>R2_NO_PARM</code>, Diff và Cosine vẫn dùng hidden state PARM, nên tên ablation không có nghĩa “loại PARM khỏi hệ thống”.</div>
+  <h3>6.3. Kiến trúc đầy đủ không bảo đảm đứng đầu</h3>
+  <div class="tablewrap"><table><thead><tr><th>Kiến trúc tại k=32</th><th class="numeric">ΔMIP</th><th class="numeric">ΔHV</th></tr></thead><tbody>
+  <tr><td><code>R0_FULL_F4</code></td><td class="numeric win">+0.01851</td><td class="numeric win">+0.01844</td></tr>
+  <tr class="hilite"><td><strong><code>R3_NO_DIFF</code></strong></td><td class="numeric win">+0.02414</td><td class="numeric win">+0.02947</td></tr>
+  </tbody></table></div>
+  <p>R3_NO_DIFF tốt hơn R0 ở cùng mức k trên development. Kết luận đúng là <strong>feature subset đáng kiểm tra</strong>, không phải “Diff luôn gây hại” hay “R3 đã thắng sau confirmation”.</p>
+  <h3>6.4. Trước / sau divergence</h3>
+  <div class="tablewrap"><table><thead><tr><th>Chỉ số</th><th class="numeric">Trước divergence</th><th class="numeric">Sau divergence</th></tr></thead><tbody>
+  <tr><td>Cosine(Base, PARM)</td><td class="numeric">0.7833</td><td class="numeric">0.8660</td></tr>
+  <tr><td>Norm(Diff), raw</td><td class="numeric">68.12</td><td class="numeric">56.69</td></tr>
+  <tr><td>Q-margin dự đoán (top 1 − top 2)</td><td class="numeric">0.02436</td><td class="numeric">0.01111</td></tr>
+  </tbody></table></div>
+  <p>Q-margin giảm cho thấy điểm Q của hai hành động dẫn đầu <strong>gần nhau hơn</strong>, chứ chưa chứng minh router dự đoán kém chính xác hơn. Spearman giữa số lần thay đổi token với ΔMIP và ΔHV lần lượt chỉ <code>0.123</code> và <code>0.052</code>. Chưa có coverage đủ cho <em>true selected advantage</em> để quy kết tác động của feature shift lên chất lượng chọn hành động.</p>
+</section>
+
+<section class="section" id="stage10">
+  <div class="sectionhead"><span class="num">07</span><h2>TARO / Router V2 — Stage 10 (giao thức riêng)</h2></div>
+  <div class="tags"><span class="tag ok">Report status: PASS</span><span class="tag">1.500 prompts</span><span class="tag">5 preference / prompt</span><span class="tag">7 phương pháp</span><span class="tag">52.500 records</span></div>
+  <p>Báo cáo <code>stage10_report.json</code> mô tả một đợt đánh giá full đã khóa protocol trước khi dùng test split, có 7 phương pháp × 7.500 records / phương pháp. Kiểm tra checksum cho Base/PARM/PBLoRA/Router V1 và các checkpoint được ghi <strong>không thay đổi</strong>.</p>
+  <div class="tablewrap"><table><thead><tr><th>Phương pháp</th><th class="numeric">MIP</th><th class="numeric">HV</th><th class="numeric">λ trung bình</th><th>Ý nghĩa</th></tr></thead><tbody>
+  <tr class="hilite"><td><strong>parm_static</strong></td><td class="numeric"><strong>0.634510</strong></td><td class="numeric"><strong>0.425525</strong></td><td class="numeric">1.000000</td><td><strong>Baseline mạnh nhất ở cả 2 metric trong Stage 10.</strong></td></tr>
+  <tr><td>parm_taro</td><td class="numeric">0.566132</td><td class="numeric">0.307143</td><td class="numeric">0.001442</td><td>Router TARO baseline.</td></tr>
+  <tr><td><strong>parm_v2_full_alpha</strong></td><td class="numeric">0.572453</td><td class="numeric">0.316785</td><td class="numeric">0.010731</td><td>V2 có preference α: hơn TARO, vẫn dưới static.</td></tr>
+  <tr><td>parm_v2_full_alpha_fixed_alpha</td><td class="numeric">0.571680</td><td class="numeric">0.315633</td><td class="numeric">0.010510</td><td>Biến thể fixed α trong router.</td></tr>
+  <tr><td>parm_v2_full_alpha_same_average</td><td class="numeric">0.570801</td><td class="numeric">0.312953</td><td class="numeric">0.010731</td><td>Fixed λ bằng mean λ của adaptive.</td></tr>
+  <tr><td>parm_v2_full_alpha_shuffled_alpha</td><td class="numeric">0.571685</td><td class="numeric">0.316865</td><td class="numeric">0.010727</td><td>Shuffle α: HV nhỉnh hơn V2 rất nhỏ, MIP thấp hơn.</td></tr>
+  <tr><td>parm_v2_no_alpha</td><td class="numeric">0.565216</td><td class="numeric">0.305948</td><td class="numeric">0.000765</td><td>V2 bỏ preference α.</td></tr>
+  </tbody></table></div>
+  <div class="twocol">
+    <div class="box"><h3>V2 so với các control</h3><p><span class="win">+0.006321 MIP</span> và <span class="win">+0.009642 HV</span> so với TARO; <span class="win">+0.001652 MIP</span> và <span class="win">+0.003832 HV</span> so với fixed λ cùng mean. Đây là chênh lệch điểm, <strong>chưa có CI trong bản tóm lược Stage 10</strong>.</p></div>
+    <div class="box"><h3>Rào cản chính của V2</h3><p>So với static PARM: <span class="lose">−0.062057 MIP</span> và <span class="lose">−0.108740 HV</span>. Do đó không thể dùng Stage 10 để tuyên bố adaptive V2 đã vượt baseline PARM.</p></div>
+  </div>
+  <div class="notice warn"><strong>Đọc đúng phép đối chứng:</strong> performance của <code>shuffled_alpha</code> khá sát <code>full_alpha</code>; cần thêm phép kiểm tra để chứng minh <em>router thực sự khai thác preference α</em>, thay vì chỉ hưởng lợi từ một loại quy chuẩn hóa hoặc strength profile. Không kết luận một cách tuyệt đối rằng α “vô dụng” từ khác biệt rất nhỏ này.</div>
+  <p class="caption">Cảnh báo: số của Stage 10 (<code>HV≈0.3–0.43</code>) và Phase 17 (<code>HV≈0.41–0.44</code>) không nhất thiết được tính trên cùng prompt/evaluator/reference; <strong>không so chéo trực tiếp.</strong> Stage 10 báo cáo latency/token nhưng cần profiling đồng điều kiện để lập luận hiệu năng — ở đây ưu tiên metric chất lượng.</p>
+  <details><summary>Thông tin tái lập riêng Stage 10</summary><p><strong>Generation:</strong> 1.500 prompts, tổng 52.500 records, mô hình guide dùng PBLoRA trên shared backbone với base-pass <code>disable_adapter</code> và guide-pass <code>PBLORA_enabled</code>; chế độ <code>load_in_4bit = true</code>. <strong>Audit PASS:</strong> full alpha checkpoint exact; protocol lock unchanged; raw objective vectors preserved; shared regret candidate pool; test split only after lock; protected artifacts unchanged.</p></details>
+</section>
+
+<section class="section" id="phase18">
+  <div class="sectionhead"><span class="num">08</span><h2>Phase 18 — Thiết kế xác nhận và blocker thực tế</h2></div>
+  <div class="notice danger"><strong>Trạng thái chính thức:</strong> <code>CONFIRMATION_DATA_UNAVAILABLE</code>. Không có full training / generation / scoring / confirmation analysis mới được chạy ở Phase 18. Manifest có <strong>0 entries</strong> hợp lệ. Không được coi bất kỳ kết quả Phase 17 nào là “Phase 18 đã xác nhận”.</div>
+  <h3>Thiết kế đã đóng băng</h3>
+  <div class="tablewrap"><table><thead><tr><th>Thành phần</th><th>Protocol xác nhận</th></tr></thead><tbody>
+  <tr><td>Giả thuyết chính</td><td>H2: đóng góp của PARM feature thay đổi theo mức can thiệp k.</td></tr>
+  <tr><td>Kiến trúc</td><td><code>R0_FULL_F4</code> và <code>R2_NO_PARM</code>.</td></tr>
+  <tr><td>Ngân sách can thiệp</td><td><code>k=16</code> và <code>FULL</code>.</td></tr>
+  <tr><td>Seed</td><td><code>42, 43, 44</code> → 2 kiến trúc × 2 k × 3 seed = <strong>12 cấu hình</strong>.</td></tr>
+  <tr><td>Dữ liệu confirmation</td><td>Ít nhất <strong>80 prompt duy nhất mới</strong>; manifest được cố định trước khi nhìn outcome.</td></tr>
+  <tr><td>Metric</td><td>Primary: <strong>MIP</strong>; secondary: <strong>HV</strong>.</td></tr>
+  <tr><td>Thống kê</td><td><strong>Paired bootstrap theo unique prompt</strong>, ít nhất 5.000 lần resample; tính lại HV mỗi replicate; CI 95% cho chênh lệch và interaction.</td></tr>
+  <tr><td>Leakage checks</td><td>Không trùng với Phase 17/16, PBLoRA train/val, test pool; <code>FINAL_HOLDOUT</code> giữ nguyên.</td></tr>
+  </tbody></table></div>
+  <h3>Vì sao Phase 18 chưa chạy?</h3>
+  <p>Kho prompt đã có không còn tập độc lập thích hợp: Phase 16 reserve dùng 350 prompt cho router training, 50 cho common validation và 83 cho confirmation trước đó. Phase 17 dùng 91 unique prompt. <code>FINAL_HOLDOUT</code> có 300 ID/hash và được bảo lưu, <strong>không mở ra</strong> để vá thiếu dữ liệu.</p>
+  <p><strong>Điều kiện để mở:</strong> thu thập ≥80 prompt mới, đóng băng <code>confirmation_manifest.json</code> với SHA-256 / nguồn / provenance, đạt zero-overlap checks, rồi mới chạy cấu hình đã định trước.</p>
+  <div class="notice"><strong>Kiểm định tương tác đề xuất:</strong> tính <code>D(k) = MIP(R0,k) − MIP(R2,k)</code>; sau đó <code>I = D(FULL) − D(16)</code>. Point estimate exploratory <code>I = +0.02268</code>. Chỉ khi khoảng tin cậy trên tập mới và nhiều seed đủ thuyết phục mới nên báo cáo đây là tương tác đã xác nhận.</div>
+</section>
+
+<section class="section" id="conclusions">
+  <div class="sectionhead"><span class="num">09</span><h2>Research gap, giả thuyết và kết luận có thể bảo vệ</h2></div>
+  <h3>Gap diễn đạt khách quan</h3>
+  <p>Trong hệ thống điều khiển sinh dựa trên reward như PARM, <strong>chưa có bằng chứng từ các thử nghiệm hiện tại rằng một cường độ/budget can thiệp và một bộ thông tin Router cố định sẽ phù hợp ổn định cho mọi trạng thái, preference và mức can thiệp</strong>. Thực nghiệm thăm dò cho thấy đóng góp feature biến thiên theo <code>k</code>, nhưng mối quan hệ này chưa được kiểm định độc lập để thiết kế một quy tắc thích ứng có cơ sở.</p>
+  <h3>Research question phù hợp nhất ở thời điểm này</h3>
+  <div class="notice"><strong>RQ:</strong> “Liệu mức độ hữu ích của các thành phần thông tin trong Router có phụ thuộc vào tần suất can thiệp, và việc khai thác mối quan hệ này có cải thiện khả năng cân bằng các mục tiêu hay không?”</div>
+  <div class="tablewrap"><table><thead><tr><th>Giả thuyết</th><th>Bằng chứng hiện có</th><th>Trạng thái trung thực</th></tr></thead><tbody>
+  <tr><td><strong>H1 — Budget cân bằng</strong></td><td>k=32 vượt FULL; FULL tăng harmlessness nhưng giảm helpfulness nhiều hơn.</td><td><span class="flag">Gợi ý, chưa chứng minh</span></td></tr>
+  <tr><td><strong>H2 — Component × k</strong></td><td>Đóng góp PARM feature chuyển từ −0.00301 tại k=16 thành +0.01967 tại FULL; bỏ Diff có lợi tại k=32.</td><td><span class="flag">Ưu tiên xác nhận</span></td></tr>
+  <tr><td><strong>H3 — Feature shift</strong></td><td>Cosine / Diff norm / Q-margin đổi sau divergence.</td><td><span class="flag">Chẩn đoán tương quan</span></td></tr>
+  <tr><td><strong>V2 — Token-adaptivity</strong></td><td>V2 hơn same-average λ và TARO trên Stage 10, nhưng thua static PARM.</td><td><span class="flag red">Chưa thắng baseline chính</span></td></tr>
+  </tbody></table></div>
+  <h3>Các câu có thể nói khi báo cáo với thầy / reviewer</h3>
+  <ol>
+    <li>“Chúng em đã phát hiện quan hệ <strong>không đơn điệu</strong> giữa mức can thiệp và MIP/HV trên tập development.”</li>
+    <li>“Ablation cho thấy tính hữu ích của feature <strong>có thể phụ thuộc mức k</strong>, đặc biệt là PARM feature; đây là giả thuyết cần xác nhận.”</li>
+    <li>“Chúng em chưa thể chọn k=32 như quy tắc tổng quát, vì chưa có independent confirmation và CI cho interaction.”</li>
+    <li>“Một nhánh V2 đã được đánh giá có kiểm soát, nhưng vẫn thấp hơn static PARM; vì vậy chưa thể tuyên bố Router adaptive đã cải thiện PARM trên mọi giao thức.”</li>
+  </ol>
+  <h3>Việc cần làm tiếp theo, theo mức ưu tiên bằng chứng</h3>
+  <ol>
+    <li><strong>Hoàn thành Phase 18 độc lập:</strong> data manifest hợp lệ, 12 cấu hình, 3 seeds, paired bootstrap và kiểm định H2.</li>
+    <li><strong>Kiểm tra R3_NO_DIFF tại k=32:</strong> giữ cấu hình chuẩn, nhiều seeds và prompt confirmation mới để xác định việc bỏ Diff có ổn định hay không.</li>
+    <li><strong>Phân tích correctness của Router:</strong> bổ sung true selected advantage / regret coverage trước–sau divergence để phân biệt score confidence với cải thiện hành động thực.</li>
+    <li><strong>Chứng minh lợi ích thích ứng của V2:</strong> same-average λ, fixed α / shuffled α, full preference sweep, phân tích theo từng α, so với static PARM; kiểm tra không collapse thành constant.</li>
+    <li><strong>Chỉ khi giả thuyết đứng vững:</strong> cân nhắc thiết kế một router chọn feature/budget thích ứng theo trạng thái, sau đó thử nghiệm blind final holdout theo protocol khóa trước.</li>
+  </ol>
+  <div class="notice warn"><strong>Nguyên tắc để hướng tới paper mạnh:</strong> cần một câu hỏi nghiên cứu có thể bác bỏ, cơ chế rõ ràng và bằng chứng out-of-sample kèm kiểm định; việc ghép PARM + TARO hoặc chọn cấu hình có điểm dev cao không tự nó là đóng góp đủ.</div>
+</section>
+
+<section class="section" id="reproduction">
+  <div class="sectionhead"><span class="num">10</span><h2>Tái lập, phân biệt nguồn và các thông tin còn thiếu</h2></div>
+  <div class="twocol">
+    <div class="box"><h3>Artifact và vị trí đã được ghi trong log Stage 10</h3><ul>
+      <li><code>/home/jupyter-iec2024se10/Reward Decoding/PARM</code> — repo PARM gốc.</li>
+      <li><code>/home/jupyter-iec2024se10/Reward Decoding/router</code> — Router V1.</li>
+      <li><code>.../results/parm_taro/checkpoints/parm_pku_pblora</code> — PBLoRA checkpoint.</li>
+      <li><code>.../results/parm_taro/training/taro/best.pt</code> — TARO.</li>
+      <li><code>.../results/parm_taro/training/v2_alpha_preference/final.pt</code> — V2 full α.</li>
+      <li><code>.../results/parm_taro/training/v2_no_alpha/best.pt</code> — V2 no α.</li>
+    </ul><p class="caption">Đây là đường dẫn được <em>ghi lại</em> trong báo cáo; HTML này không kiểm chứng được hiện chúng còn tồn tại trên máy chủ nghiên cứu.</p></div>
+    <div class="box"><h3>Những trường cần giữ khi triển khai tiếp</h3><ul>
+      <li>Dataset/split SHA-256, unique prompt IDs, preference grid, fold/seed.</li>
+      <li>Model/checkpoint hash, Base/PARM frozen audit.</li>
+      <li>Định nghĩa <code>k</code>, <code>λ</code>, feature và chọn action <em>theo mã nguồn</em>.</li>
+      <li>Evaluator, normalization, reference point, CI, paired comparison.</li>
+      <li>True token changes, intervention frequency, latency, reward-vector raw.</li>
+      <li>FINAL_HOLDOUT chỉ mở khi đã khóa mọi lựa chọn mô hình.</li>
+    </ul></div>
+  </div>
+  <h3>Danh mục nguồn dùng để tổng hợp</h3>
+  <ol class="source-list">
+    <li><strong>[S1]</strong> <code>[IEC2024SE10]_Meeting_2026-10-25_NhuHuynh.md</code> và bản <code>(1).md</code>.<div class="ref">Nguồn Phase 17, feature, 10 k, 9 ablation, 3 fold, HV/MIP, divergence, H1–H3.</div></li>
+    <li><strong>[S2]</strong> <code>report(2).md</code> — Phase 18 confirmation report, cùng <code>confirmation_manifest.json</code>.<div class="ref">Nguồn trạng thái chưa chạy, 91 unique prompts, 80 prompt mới, 12 cấu hình, holdout và bootstrap.</div></li>
+    <li><strong>[S3]</strong> <code>05_ROUTER_V2_TRAINING.md</code>.<div class="ref">Nguồn loss NLL, optional entropy/smoothness/strength, training sequence, diagnostics, same-average-λ.</div></li>
+    <li><strong>[S4]</strong> <code>stage10_report.json</code> và <code>method_aggregates.json</code>.<div class="ref">Nguồn số liệu 7 phương pháp, 1.500 prompt, 52.500 records, checksum audit, checkpoint paths.</div></li>
+    <li><strong>[S5]</strong> <code>lin25h.pdf</code> / <code>2505.06274v1.pdf</code> — <em>PARM: Multi-Objective Test-Time Alignment via Preference-Aware Autoregressive Reward Model</em> (ICML 2025).<div class="ref">Nguồn nền tảng PARM/PBLoRA, preference-conditioned ARM, định nghĩa MIP/HV ở mức bài báo.</div></li>
+    <li><strong>[S6]</strong> <code>TARo(1).pdf</code> / <code>2026.findings-acl.50.pdf</code> — <em>TARo: Token-level Adaptive Routing for LLM Test-time Alignment</em> (Findings ACL 2026).<div class="ref">Nguồn động lực token router, adaptive logit guidance. Không đồng nhất kiến trúc TARO gốc với Group-Q F4.</div></li>
+    <li><strong>[S7]</strong> Lịch sử các cuộc trao đổi nghiên cứu về Adaptive PARM và prompt-level Router trong project.<div class="ref">Nguồn bối cảnh khám phá đầu tiên; các quan sát 64/250 actionable và 74.4% unchanged được coi là chẩn đoán sớm, không phải kết luận Phase 17.</div></li>
+  </ol>
+  <div class="notice warn"><strong>Giới hạn truy xuất:</strong> các số Group-Q Phase 17 và Stage 10 được sao chép từ artifact báo cáo đã lưu; tài liệu này <strong>không</strong> chạy lại model, không kiểm tra trực tiếp source code Group-Q, không xác minh lại số trên GPU, và không chứng thực độc lập nguồn mới cho Phase 18. Nếu có khác biệt giữa meeting “100 prompt” và report log “91 unique prompt”, ưu tiên log thực dùng khi trích dẫn.</div>
+</section>
+
+<section class="section" id="handoff-section">
+  <div class="sectionhead"><span class="num">11</span><h2>Context rút gọn để chuyển cho AI / cộng tác viên</h2></div>
+  <p>Đoạn dưới đây có thể sao chép nguyên văn sang một cuộc trò chuyện AI mới. Nó cố tình phân biệt <strong>đã chạy</strong>, <strong>đã quan sát</strong> và <strong>chưa xác nhận</strong>.</p>
+  <button onclick="copyContext()">Sao chép toàn bộ đoạn context</button>
+  <pre class="handoff" id="handoff">PROJECT: REWARD DECODING — ADAPTIVE ROUTER × PARM (08/11/2026)
+
+MỤC TIÊU: Cải thiện multi-objective test-time alignment của PARM (helpfulness, harmlessness) mà không fine-tune Base LM, bằng Router có khả năng điều tiết can thiệp theo trạng thái/token/preference. Baseline: PARM (ICML 2025) dùng preference-aware ARM và PBLoRA; tham chiếu TARO (Findings ACL 2026) về token-level adaptive routing.
+
+PHÂN BIỆT: α = vector preference người dùng (helpfulness, harmlessness). λ_t = guidance strength do Router V2 dự đoán. k = mức/budget can thiệp trong Group-Q Phase 17; KHÔNG tự động đồng nhất k với top-k logits của TARO. Group-Q F4 xếp hạng hành động qua feature; V2 dự đoán λ_t; hai nhánh khác giao thức.
+
+NHÁNH GROUP-Q F4 / PHASE 17:
+- Các nhóm feature: Action, Base hidden state, PARM hidden state, Diff = PARM−Base, Cosine(Base, PARM).
+- 10 k khảo sát: 1,2,4,5,6,8,12,16,32,FULL; 9 ablation; retrain model khi bỏ feature; 3 folds theo prompt.
+- Meeting ghi 100 prompt development ×5 preference, nhưng Phase18 report xác nhận Phase17 thực dùng 91 unique prompts ×5 = 455 prompt–preference cases. Không gọi 455 là unique prompts.
+- Static baseline cùng dev: MIP 0.60969; HV 0.40773.
+- R0_FULL_F4 tại k=32: MIP 0.62821 (Δ +0.01851); HV 0.42617 (Δ +0.01844). FULL: ΔMIP +0.01198, ΔHV +0.00939. k=32 có 3.16 token changes/response; FULL có 5.95.
+- k=32: ΔHelpfulness −0.00553, ΔHarmlessness +0.02963. FULL: −0.02995, +0.04712.
+- Ablation mean ΔMIP reduction upon removal across k: Cosine +0.00433 (10/10 positive), PARM +0.00387 (9/10), Diff +0.00275 (8/10), Base +0.00028 (5/10).
+- PARM feature interaction point estimates D(k)=ΔMIP(R0)−ΔMIP(R2_NO_PARM): k16 −0.00301; k32 +0.01126; FULL +0.01967; difference FULL−16 = +0.02268 (exploratory ONLY).
+- R2_NO_PARM chỉ bỏ feature PARM trực tiếp; Diff/Cosine vẫn dùng hidden PARM.
+- k32 R3_NO_DIFF: ΔMIP +0.02414, ΔHV +0.02947, hơn R0 cùng k; exploratory.
+- Before→after divergence: cosine 0.7833→0.8660; Diff norm 68.12→56.69; Q-margin 0.02436→0.01111. Spearman actual-token-change vs ΔMIP/ΔHV: 0.123/0.052. Không có true selected advantage coverage đủ.
+- Phase17 conclusion: NO_STABLE_COMPONENT_K_RELATION. k=32 là best observed trên dev của R0, KHÔNG phải optimal k đã được xác nhận.
+
+PHASE 18 CONFIRMATION: status CONFIRMATION_DATA_UNAVAILABLE; 0 valid independent prompts; full confirmation NOT RUN. Need >=80 newly sourced unique prompts, frozen manifest, zero overlap train/val/test/Phase17/FINAL_HOLDOUT. Frozen design: R0_FULL_F4 vs R2_NO_PARM; k16 vs FULL; seeds 42,43,44; primary MIP, secondary HV; paired bootstrap by unique prompt >=5000 replicates, recompute HV each replicate. FINAL_HOLDOUT 300 IDs/hashes remains untouched.
+
+NHÁNH TARO / V2 / STAGE 10 (KHÔNG TRỘN METRIC VỚI PHASE17):
+- V2 training plan: L_NLL = −Σ_t log p_t^λ(y*_t); NLL-only vs optional entropy; optional smoothness and strength cost; train TARO→V2 state→history→α; control fixed λ at same mean, checksum audit frozen base/guide/PBLoRA.
+- stage10_report.json status PASS: 1500 prompts, 5 preferences, 7 methods×7500 cases=52500 records; protected artifacts/checkpoints unchanged, protocol locked before test.
+- MIP / HV: parm_static 0.634510/0.425525; parm_taro 0.566132/0.307143; parm_v2_full_alpha 0.572453/0.316785; V2 fixed_alpha 0.571680/0.315633; V2 same_average 0.570801/0.312953; V2 shuffled_alpha 0.571685/0.316865; V2 no_alpha 0.565216/0.305948.
+- V2 > TARO and same-average fixed λ by small positive deltas, BUT V2 < static PARM on both MIP and HV. Shuffled α result close to V2: preference-dependence not conclusively demonstrated. No claim that adaptive router already wins PARM.
+
+OPEN HYPOTHESES:
+H1: intermediate intervention budget balances objectives; exploratory only.
+H2: feature usefulness depends on intervention budget k (PARM×k); priority independent confirmation.
+H3: state distribution shift after divergence affects Q ranking; only correlations, no causal proof.
+Research Question: "Liệu mức độ hữu ích của các thành phần thông tin trong Router có phụ thuộc vào tần suất can thiệp, và việc khai thác mối quan hệ này có cải thiện khả năng cân bằng các mục tiêu hay không?"
+
+TO DO: independent Phase18 prompt manifest + seeds + paired CIs; confirm R3_NO_DIFF k32; proper true-advantage/regret coverage; test preference-conditioning and same-average λ with consistent evaluator, splits and normalization; preserve FINAL_HOLDOUT. Never claim A*/SOTA/causality/optimal k based only on current development measurements.</pre>
+</section>
+<div class="footer">Adaptive Router × PARM · Research context snapshot · 08 November 2026<br>Document intended for scientific handoff and continuity. Values are preserved from project records; uncertainty and protocol mismatches are explicitly marked.</div>
+</main>
+</div>
+<script>
+function copyContext(){
+ const txt=document.getElementById('handoff').innerText;
+ const done=()=>{const b=document.querySelectorAll('button[onclick="copyContext()"]');b.forEach(x=>{const old=x.textContent;x.textContent='Đã sao chép ✓';setTimeout(()=>{x.textContent=old},1800)})};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}else fallback();
+ function fallback(){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}finally{ta.remove()}}
+}
+</script>
+</body>
+</html>

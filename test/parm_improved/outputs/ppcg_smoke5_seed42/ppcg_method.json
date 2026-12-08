@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "method": "PPCG-PARM",
+  "baseline": "PARM/PBLoRA",
+  "changed_component": "shared-branch gradient only",
+  "formula": "c=4*a_safe*a_help; symmetrically PCGrad-project shared gradients by c when dot<0",
+  "additional_trainable_parameters": 0,
+  "additional_forward_passes": 0,
+  "additional_backward_vector_products_per_microbatch": 2,
+  "additional_inference_compute": 0,
+  "train_wall_seconds": 103.49255714498577,
+  "cuda_peak_allocated_bytes": 7055430656,
+  "cuda_peak_reserved_bytes": 11089739776
+}

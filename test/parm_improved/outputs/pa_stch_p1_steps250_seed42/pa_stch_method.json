@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "method": "PA-STCH",
+  "baseline": "PARM/PBLoRA",
+  "formula": "(1-g)*L_linear + g*stopgrad(|L_linear|/|L_STCH|)*L_STCH",
+  "gate": "g(alpha)=alpha_safe**power",
+  "mu": 0.1,
+  "power": 1.0,
+  "scale_matching": "detached per-microbatch loss-magnitude ratio; training data only",
+  "additional_trainable_parameters": 0,
+  "additional_forward_passes": 0,
+  "additional_inference_compute": 0,
+  "train_wall_seconds": 1699.6265517140273,
+  "cuda_peak_allocated_bytes": 8658095616,
+  "cuda_peak_reserved_bytes": 13098811392
+}

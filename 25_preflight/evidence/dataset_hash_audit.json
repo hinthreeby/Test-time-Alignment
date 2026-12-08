@@ -1,0 +1,31 @@
+{
+  "status": "CONFIRMED",
+  "counts": {
+    "clean_confirm_dev": 100,
+    "final_holdout": 300,
+    "reserve": 483,
+    "router_development": 91,
+    "touched": 200,
+    "dev": 91,
+    "sample24": 1000,
+    "bt": 5245,
+    "remaining": 4245,
+    "train": 4755,
+    "validation": 291
+  },
+  "remaining_overlap": {
+    "clean_confirm_dev": 0,
+    "final_holdout": 0,
+    "reserve": 0,
+    "router_development": 0,
+    "touched": 0,
+    "dev": 0,
+    "sample24": 0,
+    "train": 0,
+    "validation": 0
+  },
+  "train_vs_test_hash_manifest": 0,
+  "holdout_text_read": false,
+  "sample24_sha256": "b2def33d4f160e7d967a3174eb3384f22687b06a0face85bfcd8deb57e4687f8",
+  "near_duplicates_vs_test": "NOT_CHECKED: forbidden test text"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "development_only",
+  "candidate": "UNPROJECTED_BLEND",
+  "split": "test/PGC-PARM/data/dev10.json",
+  "fixed_prompt_file": true,
+  "prompt_count": 10,
+  "selection_seed": 20261004,
+  "training_seeds": [42],
+  "max_train_steps": 250,
+  "gradient_accumulation_steps": 8,
+  "gradient_rule": "g_linear + lambda * (g_stch - g_linear)",
+  "stch_mu": 0.1,
+  "ideal_point": [0.0, 0.0],
+  "correction_strength": 0.25,
+  "projection_enabled": false,
+  "alpha_helpfulness": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 20261004
+}
+

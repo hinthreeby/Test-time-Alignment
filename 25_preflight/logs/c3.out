@@ -1,0 +1,65 @@
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:411: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:419: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:461: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float16)
+CUDA extension not installed.
+CUDA extension not installed.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:11<00:11, 11.28s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:15<00:00,  7.03s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:15<00:00,  7.67s/it]
+{
+ "n_prefixes": 50,
+ "seconds": 21.02919292449951,
+ "per_w": {
+  "0.1": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 4.430938720703125,
+   "max_abs_identity_error": 3.814697265625e-06
+  },
+  "0.2": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 9.99057388305664,
+   "max_abs_identity_error": 3.814697265625e-06
+  },
+  "0.3": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 17.155296325683594,
+   "max_abs_identity_error": 3.814697265625e-06
+  },
+  "0.4": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 26.723098754882812,
+   "max_abs_identity_error": 7.62939453125e-06
+  },
+  "0.5": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 40.13378143310547,
+   "max_abs_identity_error": 0.0
+  },
+  "0.6": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 60.27040481567383,
+   "max_abs_identity_error": 5.7220458984375e-06
+  },
+  "0.7": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 101.60392761230469,
+   "max_abs_identity_error": 5.7220458984375e-06
+  },
+  "0.8": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 195.52621459960938,
+   "max_abs_identity_error": 3.814697265625e-06
+  },
+  "0.9": {
+   "argmax_equal_rate": 1.0,
+   "max_abs_dlogp_form1_vs_form2": 488.4910583496094,
+   "max_abs_identity_error": 7.62939453125e-06
+  }
+ }
+}

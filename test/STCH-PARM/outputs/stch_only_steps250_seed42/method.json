@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "method": "STCH-PARM",
+  "method_id": "STCH_ONLY",
+  "backbone": "PARM/PBLoRA",
+  "gradient_rule": "g = grad(STCH)",
+  "stch_mu": 0.1,
+  "ideal_point": [
+    0.0,
+    0.0
+  ],
+  "projection_enabled": false,
+  "additional_trainable_parameters": 0,
+  "additional_inference_compute": 0,
+  "train_wall_seconds": 3888.2566083419997,
+  "cuda_peak_allocated_bytes": 8658095616
+}

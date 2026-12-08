@@ -1,0 +1,46 @@
+{
+ "UniARM": {
+  "arxiv": "2602.09538",
+  "error_api": "<urlopen error timed out>",
+  "github_links_in_abs_page": []
+ },
+ "CAGE": {
+  "arxiv": "2605.13875",
+  "title": "Common-agency Games for Multi-Objective Test-Time Alignment",
+  "updated": "2026-05-08T06:56:35Z",
+  "github_links_in_api_entry": [],
+  "comment": "",
+  "github_links_in_abs_page": []
+ },
+ "MAVIS": {
+  "arxiv": "2508.13415",
+  "error_api": "<urlopen error timed out>",
+  "github_links_in_abs_page": [
+   "https://github.com/5-Jeremy/MAVIS"
+  ]
+ },
+ "MOD": {
+  "arxiv": "2406.18853",
+  "title": "Decoding-Time Language Model Alignment with Multiple Objectives",
+  "updated": "2024-10-28T03:23:14Z",
+  "github_links_in_api_entry": [],
+  "comment": "NeurIPS accepted version",
+  "github_links_in_abs_page": []
+ },
+ "RMOD": {
+  "arxiv": "2503.08796",
+  "title": "Robust Multi-Objective Controlled Decoding of Large Language Models",
+  "updated": "2026-02-16T17:58:26Z",
+  "github_links_in_api_entry": [],
+  "comment": "Accepted to ICLR 2026",
+  "github_links_in_abs_page": []
+ },
+ "MATO": {
+  "arxiv": "2605.25342",
+  "title": "MATO: Multi-objective Personalized Alignment with Test-time Optimization for Large Language Models",
+  "updated": "2026-11-06T03:13:12Z",
+  "github_links_in_api_entry": [],
+  "comment": "Accepted by NeurIPS 2026",
+  "github_links_in_abs_page": []
+ }
+}

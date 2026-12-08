@@ -1,0 +1,11 @@
+{
+  "router_v2/tests/test_rad_v2_evaluation.py::test_route_specs": true,
+  "router_v2/tests/test_v1_regression.py::V1RegressionTests::test_all_recorded_read_only_trees_match_baseline": true,
+  "PARM_TARO/tests/test_parm_taro.py::VendoredAndProtectedTreeTests::test_parm_tree_matches_pre_stage7_snapshot": true,
+  "PARM_TARO/tests/test_stage9_training.py::ComparisonAndContractTests::test_full_production_checkpoints_remain_byte_identical": true,
+  "PARM_TARO/tests/test_stage9_training.py::ComparisonAndContractTests::test_parm_protected_tree_hash_is_unchanged": true,
+  "PARM_TARO/tests/test_stage9_training.py::ComparisonAndContractTests::test_production_is_authorized_only_by_preserved_pilot_v3_pass": true,
+  "Method/PARM_TARO/tests/test_parm_taro.py": true,
+  "Method/PARM_TARO/tests/test_stage10_evaluation.py": true,
+  "Method/PARM_TARO/tests/test_stage9_training.py": true
+}

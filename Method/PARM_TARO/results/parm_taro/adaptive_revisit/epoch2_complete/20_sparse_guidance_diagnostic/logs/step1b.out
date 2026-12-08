@@ -1,0 +1,28 @@
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:411: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:419: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:461: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float16)
+CUDA extension not installed.
+CUDA extension not installed.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+states=2500 todo=2500
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:05<00:05,  5.68s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:07<00:00,  3.35s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:07<00:00,  3.70s/it]
+[200/2500] 6s maxdiff=4.77e-07
+[400/2500] 12s maxdiff=4.77e-07
+[600/2500] 18s maxdiff=7.15e-07
+[800/2500] 23s maxdiff=9.54e-07
+[1000/2500] 29s maxdiff=9.54e-07
+[1200/2500] 35s maxdiff=9.54e-07
+[1400/2500] 41s maxdiff=9.54e-07
+[1600/2500] 47s maxdiff=9.54e-07
+[1800/2500] 53s maxdiff=9.54e-07
+[2000/2500] 58s maxdiff=9.54e-07
+[2200/2500] 64s maxdiff=9.54e-07
+[2400/2500] 70s maxdiff=9.54e-07
+done 2500 max |H_full - csv| = 9.5367431640625e-07

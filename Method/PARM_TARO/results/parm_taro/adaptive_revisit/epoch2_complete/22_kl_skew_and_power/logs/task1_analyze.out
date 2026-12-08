@@ -1,0 +1,100 @@
+p19 states 1350 p18pos states 900
+PARITY {'n': 1350, 'cand_tokens_equal': 1350, 'apply_index_equal': 1350, 'chosen_index_equal': 1350, 'actionable_equal': 1350, 'frac_all_equal': 1.0, 'dq_median': 0.0, 'dq_max': 0.0, 'other_dims_max_diff': 0.0, 'rerun_max_abs_x_diff': 0.0, 'rerun_max_abs_q_diff': 0.0, 'PASS': True}
+{
+ "train_mean_of_feature(min..max over ckpts)": [
+  1.2692328691482544,
+  1.3803417682647705
+ ],
+ "train_std_of_feature": [
+  2.8712828159332275,
+  3.0119283199310303
+ ],
+ "serve_feature_infer_form": {
+  "mean": 0.3119470716405798,
+  "median": 0.11803305149078369
+ },
+ "serve_feature_train_form": {
+  "mean": 0.19234764942416438,
+  "median": 0.06618762016296387
+ },
+ "ratio_infer_over_train": {
+  "mean_of_ratios": 1.7817065783766803,
+  "median": 1.8725761299161037,
+  "ratio_of_means": 1.6217878023176417
+ },
+ "z_infer": {
+  "mean": -0.3475203267735794,
+  "median": -0.41332673742377346,
+  "share_abs_gt_2": 0.0014814814814814814,
+  "share_gt_1": 0.006666666666666667
+ },
+ "z_train": {
+  "mean": -0.3879207195416142,
+  "median": -0.4307338489262752,
+  "share_abs_gt_2": 0.0,
+  "share_gt_1": 0.005925925925925926
+ },
+ "mean_shift_in_std_units(z_infer - z_train)": 0.04040039276803481
+}
+{
+ "R0": {
+  "n_states": 1350,
+  "n_actionable": 331,
+  "changed_all": 0.0,
+  "changed_actionable": 0.0,
+  "order_changed_actionable": 0.0,
+  "mean_abs_dQ_actionable": 0.00027164460459024406,
+  "mean_spearman_actionable": 1.0,
+  "changed_actionable_ci95": [
+   0.0,
+   0.0
+  ],
+  "changed_all_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "R6": {
+  "n_states": 1350,
+  "n_actionable": 331,
+  "changed_all": 0.0007407407407407407,
+  "changed_actionable": 0.0030211480362537764,
+  "order_changed_actionable": 0.0030211480362537764,
+  "mean_abs_dQ_actionable": 0.0006738081536924491,
+  "mean_spearman_actionable": 0.9969788519637462
+ },
+ "LABEL": "SKEW_COSMETIC",
+ "label_basis": "R0_FULL_F4, pooled 3 seeds, point estimate of changed_actionable (frozen THRESHOLDS.md)",
+ "ci_crosses_threshold": [],
+ "R0_p18pos": {
+  "n_states": 900,
+  "n_actionable": 281,
+  "changed_all": 0.0,
+  "changed_actionable": 0.0,
+  "order_changed_actionable": 0.0,
+  "mean_abs_dQ_actionable": 0.0004371903399237534,
+  "mean_spearman_actionable": 1.0
+ },
+ "direction_R0": {
+  "n_changed": 0,
+  "mean_w_infer": null,
+  "mean_w_train": null,
+  "train_higher_w": 0,
+  "train_lower_w": 0,
+  "infer_chooses_static_group": null,
+  "train_chooses_static_group": null,
+  "train_chooses_w0": null,
+  "infer_chooses_w0": null,
+  "static_group_rate_all_actionable_infer": 0.552870090634441,
+  "static_group_rate_all_actionable_train": 0.552870090634441
+ },
+ "sign_agreement_overlap": {
+  "joined_states": 331,
+  "changed": 0,
+  "sign_agreement_static_changed": null,
+  "sign_agreement_static_unchanged": 0.5770392749244713,
+  "sign_agreement_adaptive_changed": null,
+  "sign_agreement_adaptive_unchanged": 0.5105740181268882,
+  "note": "counterfactual_q_diagnostic.csv exists only for actionable states with an APPLY group (Phase 19)"
+ }
+}

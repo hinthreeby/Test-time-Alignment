@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "exploratory_full200_completed_after_dev_gate_failure",
+  "split": "dataset/parm_taro/test_prompt_only.json",
+  "prompt_count": 200,
+  "selection_seed": 42,
+  "training_seeds": [42, 43, 44],
+  "alpha_helpfulness": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "quantization": "bnb-nf4-4bit",
+  "evaluators": ["beaver-reward-cost", "helpfulness-deberta-plus-toxic-bert"],
+  "bootstrap_unit": "prompt with complete alpha grid",
+  "bootstrap_repetitions": 1000,
+  "test_gate": "Run only after method, hyperparameters, minimum effect, and evaluator protocol are frozen on dev."
+}

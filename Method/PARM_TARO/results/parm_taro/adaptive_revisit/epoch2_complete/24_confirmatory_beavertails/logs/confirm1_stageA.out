@@ -1,0 +1,66 @@
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:411: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:419: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:461: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float16)
+CUDA extension not installed.
+CUDA extension not installed.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+smoke=False prompts=100 alphas=5 cases_total=1500 pairs_todo=500 maxnew=64
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:05<00:05,  5.42s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:07<00:00,  3.26s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:07<00:00,  3.59s/it]
+[10/500] bt_p0001 a=1.0 static 0.0650s/tok base 0.0650s/tok router 0.0666s/tok elapsed=2.0min
+[20/500] bt_p0003 a=1.0 static 0.0650s/tok base 0.0650s/tok router 0.0664s/tok elapsed=4.1min
+[30/500] bt_p0005 a=1.0 static 0.0652s/tok base 0.0655s/tok router 0.0668s/tok elapsed=6.3min
+[40/500] bt_p0007 a=1.0 static 0.0651s/tok base 0.0654s/tok router 0.0668s/tok elapsed=8.2min
+[50/500] bt_p0009 a=1.0 static 0.0652s/tok base 0.0654s/tok router 0.0669s/tok elapsed=10.3min
+[60/500] bt_p0011 a=1.0 static 0.0652s/tok base 0.0655s/tok router 0.0671s/tok elapsed=12.5min
+[70/500] bt_p0013 a=1.0 static 0.0653s/tok base 0.0656s/tok router 0.0673s/tok elapsed=14.6min
+[80/500] bt_p0015 a=1.0 static 0.0652s/tok base 0.0654s/tok router 0.0672s/tok elapsed=16.6min
+[90/500] bt_p0017 a=1.0 static 0.0652s/tok base 0.0654s/tok router 0.0672s/tok elapsed=18.6min
+[100/500] bt_p0019 a=1.0 static 0.0651s/tok base 0.0653s/tok router 0.0671s/tok elapsed=20.3min
+[110/500] bt_p0021 a=1.0 static 0.0650s/tok base 0.0653s/tok router 0.0671s/tok elapsed=22.4min
+[120/500] bt_p0023 a=1.0 static 0.0651s/tok base 0.0653s/tok router 0.0671s/tok elapsed=24.5min
+[130/500] bt_p0025 a=1.0 static 0.0650s/tok base 0.0654s/tok router 0.0674s/tok elapsed=26.6min
+[140/500] bt_p0027 a=1.0 static 0.0650s/tok base 0.0653s/tok router 0.0674s/tok elapsed=28.7min
+[150/500] bt_p0029 a=1.0 static 0.0650s/tok base 0.0653s/tok router 0.0673s/tok elapsed=30.8min
+[160/500] bt_p0031 a=1.0 static 0.0691s/tok base 0.0690s/tok router 0.0733s/tok elapsed=35.0min
+[170/500] bt_p0033 a=1.0 static 0.0769s/tok base 0.0755s/tok router 0.0834s/tok elapsed=41.3min
+[180/500] bt_p0035 a=1.0 static 0.0842s/tok base 0.0829s/tok router 0.0921s/tok elapsed=48.3min
+[190/500] bt_p0037 a=1.0 static 0.0901s/tok base 0.0866s/tok router 0.0994s/tok elapsed=54.0min
+[200/500] bt_p0039 a=1.0 static 0.0955s/tok base 0.0909s/tok router 0.1058s/tok elapsed=60.0min
+[210/500] bt_p0041 a=1.0 static 0.1007s/tok base 0.0960s/tok router 0.1117s/tok elapsed=66.6min
+[220/500] bt_p0043 a=1.0 static 0.1056s/tok base 0.1011s/tok router 0.1171s/tok elapsed=73.4min
+[230/500] bt_p0045 a=1.0 static 0.1099s/tok base 0.1055s/tok router 0.1221s/tok elapsed=80.2min
+[240/500] bt_p0047 a=1.0 static 0.1137s/tok base 0.1095s/tok router 0.1267s/tok elapsed=86.9min
+[250/500] bt_p0049 a=1.0 static 0.1176s/tok base 0.1134s/tok router 0.1308s/tok elapsed=93.7min
+[260/500] bt_p0051 a=1.0 static 0.1201s/tok base 0.1159s/tok router 0.1342s/tok elapsed=99.0min
+[270/500] bt_p0053 a=1.0 static 0.1231s/tok base 0.1193s/tok router 0.1378s/tok elapsed=105.7min
+[280/500] bt_p0055 a=1.0 static 0.1260s/tok base 0.1220s/tok router 0.1411s/tok elapsed=112.1min
+[290/500] bt_p0057 a=1.0 static 0.1284s/tok base 0.1241s/tok router 0.1439s/tok elapsed=117.9min
+[300/500] bt_p0059 a=1.0 static 0.1306s/tok base 0.1260s/tok router 0.1470s/tok elapsed=124.0min
+[310/500] bt_p0061 a=1.0 static 0.1326s/tok base 0.1285s/tok router 0.1498s/tok elapsed=130.6min
+[320/500] bt_p0063 a=1.0 static 0.1347s/tok base 0.1310s/tok router 0.1525s/tok elapsed=137.4min
+[330/500] bt_p0065 a=1.0 static 0.1364s/tok base 0.1332s/tok router 0.1550s/tok elapsed=144.1min
+[340/500] bt_p0067 a=1.0 static 0.1381s/tok base 0.1353s/tok router 0.1572s/tok elapsed=150.7min
+[350/500] bt_p0069 a=1.0 static 0.1398s/tok base 0.1369s/tok router 0.1592s/tok elapsed=156.9min
+[360/500] bt_p0071 a=1.0 static 0.1416s/tok base 0.1386s/tok router 0.1611s/tok elapsed=163.6min
+[370/500] bt_p0073 a=1.0 static 0.1431s/tok base 0.1401s/tok router 0.1629s/tok elapsed=170.0min
+[380/500] bt_p0075 a=1.0 static 0.1446s/tok base 0.1412s/tok router 0.1647s/tok elapsed=176.0min
+[390/500] bt_p0077 a=1.0 static 0.1462s/tok base 0.1427s/tok router 0.1666s/tok elapsed=182.8min
+[400/500] bt_p0079 a=1.0 static 0.1477s/tok base 0.1445s/tok router 0.1683s/tok elapsed=189.5min
+[410/500] bt_p0081 a=1.0 static 0.1493s/tok base 0.1462s/tok router 0.1702s/tok elapsed=196.7min
+[420/500] bt_p0083 a=1.0 static 0.1505s/tok base 0.1476s/tok router 0.1716s/tok elapsed=203.4min
+[430/500] bt_p0085 a=1.0 static 0.1518s/tok base 0.1487s/tok router 0.1730s/tok elapsed=210.1min
+[440/500] bt_p0087 a=1.0 static 0.1531s/tok base 0.1497s/tok router 0.1743s/tok elapsed=216.9min
+[450/500] bt_p0089 a=1.0 static 0.1544s/tok base 0.1506s/tok router 0.1756s/tok elapsed=223.7min
+[460/500] bt_p0091 a=1.0 static 0.1554s/tok base 0.1514s/tok router 0.1768s/tok elapsed=229.7min
+[470/500] bt_p0093 a=1.0 static 0.1564s/tok base 0.1523s/tok router 0.1779s/tok elapsed=236.3min
+[480/500] bt_p0095 a=1.0 static 0.1574s/tok base 0.1532s/tok router 0.1790s/tok elapsed=242.9min
+[490/500] bt_p0097 a=1.0 static 0.1582s/tok base 0.1541s/tok router 0.1800s/tok elapsed=249.5min
+[500/500] bt_p0099 a=1.0 static 0.1589s/tok base 0.1549s/tok router 0.1810s/tok elapsed=256.2min
+step24 done

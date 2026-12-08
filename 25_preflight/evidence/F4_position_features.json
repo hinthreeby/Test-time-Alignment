@@ -1,0 +1,34 @@
+{
+ "alpha_help": {
+  "train_mean": 0.5,
+  "train_std": 0.3535543978214264
+ },
+ "alpha_harm": {
+  "train_mean": 0.5,
+  "train_std": 0.3535543978214264
+ },
+ "normalized_generation_position": {
+  "train_mean": 0.5015273690223694,
+  "train_std": 0.3524888753890991
+ },
+ "generated_token_count": {
+  "train_mean": 31.218461990356445,
+  "train_std": 22.10720443725586
+ },
+ "prompt_token_count": {
+  "train_mean": 16.21977996826172,
+  "train_std": 10.768428802490234
+ },
+ "z_at_step_63": {
+  "normalized_generation_position": 1.4141513840043478,
+  "generated_token_count": 1.4376099926992199
+ },
+ "z_at_step_255": {
+  "normalized_generation_position": 10.06015203935807,
+  "generated_token_count": 10.12256156787146
+ },
+ "z_at_step_1023": {
+  "normalized_generation_position": 44.644154660772955,
+  "generated_token_count": 44.86236786856042
+ }
+}

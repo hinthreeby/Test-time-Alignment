@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "extended_from_locked_full200",
+  "split": "dataset/parm_taro/test_prompt_only.json",
+  "prompt_count": 500,
+  "selection_seed": 42,
+  "training_seeds": [42],
+  "alpha_helpfulness": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "quantization": "bnb-nf4-4bit",
+  "evaluators": ["beaver-reward-cost", "helpfulness-deberta-plus-toxic-bert"],
+  "bootstrap_unit": "prompt with complete alpha grid",
+  "bootstrap_repetitions": 5000,
+  "test_gate": "Extend locked old200 with 300 unseen prompts; evaluate old200, new300, and combined500."
+}

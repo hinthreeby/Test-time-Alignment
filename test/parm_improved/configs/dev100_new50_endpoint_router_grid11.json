@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "locked_before_grid11_generation",
+  "candidate": "Safety-endpoint STCH router on 0.1 preference grid",
+  "split": "test/parm_improved/dev_sets/seed_20261004/dev100_new50.json",
+  "fixed_prompt_file": true,
+  "prompt_count": 50,
+  "selection_seed": 20261004,
+  "training_seeds": [42],
+  "alpha_helpfulness": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "router": {
+    "stch_alpha_helpfulness": [0.0],
+    "parm_alpha_helpfulness": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  },
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 20261004,
+  "decision_mode": "point_with_ci_diagnostic",
+  "minimum_delta_hv": 0.001,
+  "minimum_delta_mip": 0.0005,
+  "threshold_comparator": "strictly_greater_than",
+  "required_evaluators": ["A", "B"],
+  "evidence_status": "exploratory_extension_of_a_grid5_selected_rule"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "method": "Cal-ARM",
+  "baseline": "PARM/PBLoRA",
+  "pairwise_term": "unchanged summed-logp ARM",
+  "implicit_reward": "beta*(logp_adapter-logp_adapter_disabled_base)",
+  "calibration_targets": {
+    "preferred": 0.5,
+    "rejected": -0.5
+  },
+  "calibration_coefficient": 1.0,
+  "additional_trainable_parameters": 0,
+  "additional_forward_passes_per_microbatch": 1,
+  "additional_inference_compute": 0,
+  "train_wall_seconds": 53.945565822999924,
+  "cuda_peak_allocated_bytes": 6257170432,
+  "cuda_peak_reserved_bytes": 9888071680
+}

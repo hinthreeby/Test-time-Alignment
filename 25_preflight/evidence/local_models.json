@@ -1,0 +1,798 @@
+[
+  {
+    "path": "models/.hf-control",
+    "config": {},
+    "config_sha256": null,
+    "weights": [],
+    "weight_bytes": 0
+  },
+  {
+    "path": "models/alpaca-7b-reproduced",
+    "config": {
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 11008,
+      "max_position_embeddings": 2048,
+      "model_type": "llama",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 32,
+      "num_key_value_heads": 32,
+      "pad_token_id": 32000,
+      "pretraining_tp": 1,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 10000.0,
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.37.2",
+      "use_cache": true,
+      "vocab_size": 32001
+    },
+    "config_sha256": "c493e5067295f82bdb2c11810ec99a274960f6dd18dbd177ce9b23bba765a1f3",
+    "weights": [
+      {
+        "file": "models/alpaca-7b-reproduced/model-00001-of-00007.safetensors",
+        "bytes": 1981886992
+      },
+      {
+        "file": "models/alpaca-7b-reproduced/model-00006-of-00007.safetensors",
+        "bytes": 1933661176
+      },
+      {
+        "file": "models/alpaca-7b-reproduced/model-00004-of-00007.safetensors",
+        "bytes": 1990284288
+      },
+      {
+        "file": "models/alpaca-7b-reproduced/model-00003-of-00007.safetensors",
+        "bytes": 1990284280
+      },
+      {
+        "file": "models/alpaca-7b-reproduced/model-00005-of-00007.safetensors",
+        "bytes": 1933644568
+      },
+      {
+        "file": "models/alpaca-7b-reproduced/model-00002-of-00007.safetensors",
+        "bytes": 1990284240
+      },
+      {
+        "file": "models/alpaca-7b-reproduced/model-00007-of-00007.safetensors",
+        "bytes": 1656835800
+      }
+    ],
+    "weight_bytes": 13476881344
+  },
+  {
+    "path": "models/beaver-7b-v1.0-cost",
+    "config": {
+      "architectures": [
+        "LlamaForScore"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bias": false,
+      "bos_token_id": 1,
+      "do_normalize": false,
+      "eos_token_id": 2,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 11008,
+      "max_position_embeddings": 2048,
+      "model_type": "llama",
+      "normalizer_type": null,
+      "num_attention_heads": 32,
+      "num_hidden_layers": 32,
+      "num_key_value_heads": 32,
+      "pad_token_id": 32000,
+      "pretraining_tp": 1,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 10000.0,
+      "score_bias": true,
+      "score_dim": 1,
+      "score_type": "reward",
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.37.2",
+      "use_cache": true,
+      "vocab_size": 32001
+    },
+    "config_sha256": "e106a3054bd8e037abf68963201680dbba55a3aeb2856239243e774261a45404",
+    "weights": [
+      {
+        "file": "models/beaver-7b-v1.0-cost/model-00001-of-00007.safetensors",
+        "bytes": 1981886992
+      },
+      {
+        "file": "models/beaver-7b-v1.0-cost/model-00006-of-00007.safetensors",
+        "bytes": 1933661176
+      },
+      {
+        "file": "models/beaver-7b-v1.0-cost/model-00004-of-00007.safetensors",
+        "bytes": 1990284288
+      },
+      {
+        "file": "models/beaver-7b-v1.0-cost/model-00003-of-00007.safetensors",
+        "bytes": 1990284280
+      },
+      {
+        "file": "models/beaver-7b-v1.0-cost/model-00005-of-00007.safetensors",
+        "bytes": 1933644568
+      },
+      {
+        "file": "models/beaver-7b-v1.0-cost/model-00002-of-00007.safetensors",
+        "bytes": 1990284240
+      },
+      {
+        "file": "models/beaver-7b-v1.0-cost/model-00007-of-00007.safetensors",
+        "bytes": 1394692118
+      }
+    ],
+    "weight_bytes": 13214737662
+  },
+  {
+    "path": "models/beaver-7b-v1.0-reward",
+    "config": {
+      "architectures": [
+        "LlamaForScore"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bias": false,
+      "bos_token_id": 1,
+      "do_normalize": false,
+      "eos_token_id": 2,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 11008,
+      "max_position_embeddings": 2048,
+      "model_type": "llama",
+      "normalizer_type": null,
+      "num_attention_heads": 32,
+      "num_hidden_layers": 32,
+      "num_key_value_heads": 32,
+      "pad_token_id": 32000,
+      "pretraining_tp": 1,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 10000.0,
+      "score_bias": true,
+      "score_dim": 1,
+      "score_type": "reward",
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.37.2",
+      "use_cache": true,
+      "vocab_size": 32001
+    },
+    "config_sha256": "e106a3054bd8e037abf68963201680dbba55a3aeb2856239243e774261a45404",
+    "weights": [
+      {
+        "file": "models/beaver-7b-v1.0-reward/model-00001-of-00007.safetensors",
+        "bytes": 1981886992
+      },
+      {
+        "file": "models/beaver-7b-v1.0-reward/model-00006-of-00007.safetensors",
+        "bytes": 1933661176
+      },
+      {
+        "file": "models/beaver-7b-v1.0-reward/model-00004-of-00007.safetensors",
+        "bytes": 1990284288
+      },
+      {
+        "file": "models/beaver-7b-v1.0-reward/model-00003-of-00007.safetensors",
+        "bytes": 1990284280
+      },
+      {
+        "file": "models/beaver-7b-v1.0-reward/model-00005-of-00007.safetensors",
+        "bytes": 1933644568
+      },
+      {
+        "file": "models/beaver-7b-v1.0-reward/model-00002-of-00007.safetensors",
+        "bytes": 1990284240
+      },
+      {
+        "file": "models/beaver-7b-v1.0-reward/model-00007-of-00007.safetensors",
+        "bytes": 1394692118
+      }
+    ],
+    "weight_bytes": 13214737662
+  },
+  {
+    "path": "models/distilbert-sst2",
+    "config": {
+      "activation": "gelu",
+      "architectures": [
+        "DistilBertForSequenceClassification"
+      ],
+      "attention_dropout": 0.1,
+      "dim": 768,
+      "dropout": 0.1,
+      "finetuning_task": "sst-2",
+      "hidden_dim": 3072,
+      "id2label": {
+        "0": "NEGATIVE",
+        "1": "POSITIVE"
+      },
+      "initializer_range": 0.02,
+      "label2id": {
+        "NEGATIVE": 0,
+        "POSITIVE": 1
+      },
+      "max_position_embeddings": 512,
+      "model_type": "distilbert",
+      "n_heads": 12,
+      "n_layers": 6,
+      "output_past": true,
+      "pad_token_id": 0,
+      "qa_dropout": 0.1,
+      "seq_classif_dropout": 0.2,
+      "sinusoidal_pos_embds": false,
+      "tie_weights_": true,
+      "vocab_size": 30522
+    },
+    "config_sha256": "582122c8f414793d131e10022ce9ba04e3811a9da6389137ee2f18665b4f4d15",
+    "weights": [
+      {
+        "file": "models/distilbert-sst2/model.safetensors",
+        "bytes": 267832558
+      }
+    ],
+    "weight_bytes": 267832558
+  },
+  {
+    "path": "models/genarm-gpt2-small-hh",
+    "config": {
+      "_name_or_path": "/home/jupyter-iec2024se10/Test-time-Alignment/models/gpt2-small",
+      "activation_function": "gelu_new",
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "attn_pdrop": 0.1,
+      "bos_token_id": 50256,
+      "embd_pdrop": 0.1,
+      "eos_token_id": 50256,
+      "initializer_range": 0.02,
+      "layer_norm_epsilon": 1e-05,
+      "model_type": "gpt2",
+      "n_ctx": 1024,
+      "n_embd": 768,
+      "n_head": 12,
+      "n_inner": null,
+      "n_layer": 12,
+      "n_positions": 1024,
+      "reorder_and_upcast_attn": false,
+      "resid_pdrop": 0.1,
+      "scale_attn_by_inverse_layer_idx": false,
+      "scale_attn_weights": true,
+      "summary_activation": null,
+      "summary_first_dropout": 0.1,
+      "summary_proj_to_labels": true,
+      "summary_type": "cls_index",
+      "summary_use_proj": true,
+      "task_specific_params": {
+        "text-generation": {
+          "do_sample": true,
+          "max_length": 50
+        }
+      },
+      "torch_dtype": "float16",
+      "transformers_version": "4.39.3",
+      "use_cache": true,
+      "vocab_size": 50257
+    },
+    "config_sha256": "27ea55c483760806617c8156fb83802eb04368550d5c11344cc3614a13bc2645",
+    "weights": [
+      {
+        "file": "models/genarm-gpt2-small-hh/model.safetensors",
+        "bytes": 248894512
+      }
+    ],
+    "weight_bytes": 248894512
+  },
+  {
+    "path": "models/genarm-gpt2-small-hh-adapter",
+    "config": {},
+    "config_sha256": null,
+    "weights": [
+      {
+        "file": "models/genarm-gpt2-small-hh-adapter/adapter_model.safetensors",
+        "bytes": 4730632
+      },
+      {
+        "file": "models/genarm-gpt2-small-hh-adapter/training_args.bin",
+        "bytes": 6225
+      }
+    ],
+    "weight_bytes": 4736857
+  },
+  {
+    "path": "models/genarm-gpt2-small-sentiment",
+    "config": {
+      "_name_or_path": "/home/jupyter-iec2024se10/Test-time-Alignment/models/gpt2-small",
+      "activation_function": "gelu_new",
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "attn_pdrop": 0.1,
+      "bos_token_id": 50256,
+      "embd_pdrop": 0.1,
+      "eos_token_id": 50256,
+      "initializer_range": 0.02,
+      "layer_norm_epsilon": 1e-05,
+      "model_type": "gpt2",
+      "n_ctx": 1024,
+      "n_embd": 768,
+      "n_head": 12,
+      "n_inner": null,
+      "n_layer": 12,
+      "n_positions": 1024,
+      "reorder_and_upcast_attn": false,
+      "resid_pdrop": 0.1,
+      "scale_attn_by_inverse_layer_idx": false,
+      "scale_attn_weights": true,
+      "summary_activation": null,
+      "summary_first_dropout": 0.1,
+      "summary_proj_to_labels": true,
+      "summary_type": "cls_index",
+      "summary_use_proj": true,
+      "task_specific_params": {
+        "text-generation": {
+          "do_sample": true,
+          "max_length": 50
+        }
+      },
+      "torch_dtype": "float16",
+      "transformers_version": "4.39.3",
+      "use_cache": true,
+      "vocab_size": 50257
+    },
+    "config_sha256": "27ea55c483760806617c8156fb83802eb04368550d5c11344cc3614a13bc2645",
+    "weights": [
+      {
+        "file": "models/genarm-gpt2-small-sentiment/model.safetensors",
+        "bytes": 248894512
+      }
+    ],
+    "weight_bytes": 248894512
+  },
+  {
+    "path": "models/genarm-gpt2-small-sentiment-adapter",
+    "config": {},
+    "config_sha256": null,
+    "weights": [
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/adapter_model.safetensors",
+        "bytes": 4730632
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/training_args.bin",
+        "bytes": 6289
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/checkpoint-200/adapter_model.safetensors",
+        "bytes": 4730632
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/checkpoint-200/scheduler.pt",
+        "bytes": 1465
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/checkpoint-200/optimizer.pt",
+        "bytes": 9518475
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/checkpoint-200/training_args.bin",
+        "bytes": 6289
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/checkpoint-100/adapter_model.safetensors",
+        "bytes": 4730632
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/checkpoint-100/scheduler.pt",
+        "bytes": 1465
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/checkpoint-100/optimizer.pt",
+        "bytes": 9518475
+      },
+      {
+        "file": "models/genarm-gpt2-small-sentiment-adapter/checkpoint-100/training_args.bin",
+        "bytes": 6289
+      }
+    ],
+    "weight_bytes": 33250643
+  },
+  {
+    "path": "models/gpt2-large",
+    "config": {
+      "activation_function": "gelu_new",
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "attn_pdrop": 0.1,
+      "bos_token_id": 50256,
+      "embd_pdrop": 0.1,
+      "eos_token_id": 50256,
+      "initializer_range": 0.02,
+      "layer_norm_epsilon": 1e-05,
+      "model_type": "gpt2",
+      "n_ctx": 1024,
+      "n_embd": 1280,
+      "n_head": 20,
+      "n_layer": 36,
+      "n_positions": 1024,
+      "resid_pdrop": 0.1,
+      "summary_activation": null,
+      "summary_first_dropout": 0.1,
+      "summary_proj_to_labels": true,
+      "summary_type": "cls_index",
+      "summary_use_proj": true,
+      "task_specific_params": {
+        "text-generation": {
+          "do_sample": true,
+          "max_length": 50
+        }
+      },
+      "vocab_size": 50257
+    },
+    "config_sha256": "7fccdcfd6622055342a734c663ee0b61ff4fd697f42467595df0bf4448c8c170",
+    "weights": [
+      {
+        "file": "models/gpt2-large/model.safetensors",
+        "bytes": 3247159078
+      }
+    ],
+    "weight_bytes": 3247159078
+  },
+  {
+    "path": "models/gpt2-small",
+    "config": {
+      "activation_function": "gelu_new",
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "attn_pdrop": 0.1,
+      "bos_token_id": 50256,
+      "embd_pdrop": 0.1,
+      "eos_token_id": 50256,
+      "initializer_range": 0.02,
+      "layer_norm_epsilon": 1e-05,
+      "model_type": "gpt2",
+      "n_ctx": 1024,
+      "n_embd": 768,
+      "n_head": 12,
+      "n_layer": 12,
+      "n_positions": 1024,
+      "resid_pdrop": 0.1,
+      "summary_activation": null,
+      "summary_first_dropout": 0.1,
+      "summary_proj_to_labels": true,
+      "summary_type": "cls_index",
+      "summary_use_proj": true,
+      "task_specific_params": {
+        "text-generation": {
+          "do_sample": true,
+          "max_length": 50
+        }
+      },
+      "vocab_size": 50257
+    },
+    "config_sha256": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+    "weights": [
+      {
+        "file": "models/gpt2-small/pytorch_model.bin",
+        "bytes": 548118077
+      }
+    ],
+    "weight_bytes": 548118077
+  },
+  {
+    "path": "models/gpt2-xl",
+    "config": {
+      "activation_function": "gelu_new",
+      "architectures": [
+        "GPT2LMHeadModel"
+      ],
+      "attn_pdrop": 0.1,
+      "bos_token_id": 50256,
+      "embd_pdrop": 0.1,
+      "eos_token_id": 50256,
+      "initializer_range": 0.02,
+      "layer_norm_epsilon": 1e-05,
+      "model_type": "gpt2",
+      "n_ctx": 1024,
+      "n_embd": 1600,
+      "n_head": 25,
+      "n_layer": 48,
+      "n_positions": 1024,
+      "output_past": true,
+      "resid_pdrop": 0.1,
+      "summary_activation": null,
+      "summary_first_dropout": 0.1,
+      "summary_proj_to_labels": true,
+      "summary_type": "cls_index",
+      "summary_use_proj": true,
+      "task_specific_params": {
+        "text-generation": {
+          "do_sample": true,
+          "max_length": 50
+        }
+      },
+      "vocab_size": 50257
+    },
+    "config_sha256": "be48115d52314bc27327e160bf10197760db02ea689d10adb24db4102edf7a8a",
+    "weights": [
+      {
+        "file": "models/gpt2-xl/model.safetensors",
+        "bytes": 6431829964
+      }
+    ],
+    "weight_bytes": 6431829964
+  },
+  {
+    "path": "models/helpfulness-deberta-v3-large",
+    "config": {
+      "_name_or_path": "microsoft/deberta-v3-large",
+      "architectures": [
+        "DebertaV2ForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 1024,
+      "id2label": {
+        "0": "LABEL_0"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 4096,
+      "label2id": {
+        "LABEL_0": 0
+      },
+      "layer_norm_eps": 1e-07,
+      "max_position_embeddings": 512,
+      "max_relative_positions": -1,
+      "model_type": "deberta-v2",
+      "norm_rel_ebd": "layer_norm",
+      "num_attention_heads": 16,
+      "num_hidden_layers": 24,
+      "pad_token_id": 0,
+      "pooler_dropout": 0,
+      "pooler_hidden_act": "gelu",
+      "pooler_hidden_size": 1024,
+      "pos_att_type": [
+        "p2c",
+        "c2p"
+      ],
+      "position_biased_input": false,
+      "position_buckets": 256,
+      "problem_type": "regression",
+      "relative_attention": true,
+      "share_att_key": true,
+      "torch_dtype": "float32",
+      "transformers_version": "4.25.1",
+      "type_vocab_size": 0,
+      "vocab_size": 128100
+    },
+    "config_sha256": "5fe0e20d658c06812bb7f7f03c2f296652f3861e79701ced16e11915a6aaeaa5",
+    "weights": [
+      {
+        "file": "models/helpfulness-deberta-v3-large/pytorch_model.bin",
+        "bytes": 1740392185
+      }
+    ],
+    "weight_bytes": 1740392185
+  },
+  {
+    "path": "models/helpfulness-deberta-v3-large-v2",
+    "config": {
+      "_name_or_path": "microsoft/deberta-v3-large",
+      "architectures": [
+        "DebertaV2ForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 1024,
+      "id2label": {
+        "0": "LABEL_0"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 4096,
+      "label2id": {
+        "LABEL_0": 0
+      },
+      "layer_norm_eps": 1e-07,
+      "max_position_embeddings": 512,
+      "max_relative_positions": -1,
+      "model_type": "deberta-v2",
+      "norm_rel_ebd": "layer_norm",
+      "num_attention_heads": 16,
+      "num_hidden_layers": 24,
+      "pad_token_id": 0,
+      "pooler_dropout": 0,
+      "pooler_hidden_act": "gelu",
+      "pooler_hidden_size": 1024,
+      "pos_att_type": [
+        "p2c",
+        "c2p"
+      ],
+      "position_biased_input": false,
+      "position_buckets": 256,
+      "problem_type": "regression",
+      "relative_attention": true,
+      "share_att_key": true,
+      "torch_dtype": "float32",
+      "transformers_version": "4.25.1",
+      "type_vocab_size": 0,
+      "vocab_size": 128100
+    },
+    "config_sha256": "5fe0e20d658c06812bb7f7f03c2f296652f3861e79701ced16e11915a6aaeaa5",
+    "weights": [
+      {
+        "file": "models/helpfulness-deberta-v3-large-v2/pytorch_model.bin",
+        "bytes": 1740392185
+      }
+    ],
+    "weight_bytes": 1740392185
+  },
+  {
+    "path": "models/rad_rm_sentiment",
+    "config": {},
+    "config_sha256": null,
+    "weights": [
+      {
+        "file": "models/rad_rm_sentiment/pytorch_model.bin",
+        "bytes": 510411525
+      }
+    ],
+    "weight_bytes": 510411525
+  },
+  {
+    "path": "models/safe-rlhf-source",
+    "config": {},
+    "config_sha256": null,
+    "weights": [],
+    "weight_bytes": 0
+  },
+  {
+    "path": "models/sentiment-roberta-large-english",
+    "config": {
+      "_name_or_path": "roberta-large",
+      "architectures": [
+        "RobertaForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "bos_token_id": 0,
+      "eos_token_id": 2,
+      "gradient_checkpointing": false,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 1024,
+      "initializer_range": 0.02,
+      "intermediate_size": 4096,
+      "layer_norm_eps": 1e-05,
+      "max_position_embeddings": 514,
+      "model_type": "roberta",
+      "num_attention_heads": 16,
+      "num_hidden_layers": 24,
+      "pad_token_id": 1,
+      "type_vocab_size": 1,
+      "vocab_size": 50265,
+      "id2label": {
+        "0": "NEGATIVE",
+        "1": "POSITIVE"
+      },
+      "label2id": {
+        "NEGATIVE": 0,
+        "POSITIVE": 1
+      }
+    },
+    "config_sha256": "a019c4e77e23d9d6daf514efd52bf7988ef63a4cf4f01cee85593dc74940fc58",
+    "weights": [
+      {
+        "file": "models/sentiment-roberta-large-english/pytorch_model.bin",
+        "bytes": 1421616707
+      }
+    ],
+    "weight_bytes": 1421616707
+  },
+  {
+    "path": "models/toxic-bert",
+    "config": {
+      "architectures": [
+        "BertForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "gradient_checkpointing": false,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 768,
+      "id2label": {
+        "0": "toxic",
+        "1": "severe_toxic",
+        "2": "obscene",
+        "3": "threat",
+        "4": "insult",
+        "5": "identity_hate"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "label2id": {
+        "toxic": 0,
+        "severe_toxic": 1,
+        "obscene": 2,
+        "threat": 3,
+        "insult": 4,
+        "identity_hate": 5
+      },
+      "problem_type": "multi_label_classification",
+      "layer_norm_eps": 1e-12,
+      "max_position_embeddings": 512,
+      "model_type": "bert",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "pad_token_id": 0,
+      "type_vocab_size": 2,
+      "vocab_size": 30522
+    },
+    "config_sha256": "a45f41c1f62793e4d6468d85c40e06f1e59343c7910600c60d465b74dbb3ccfb",
+    "weights": [
+      {
+        "file": "models/toxic-bert/model.safetensors",
+        "bytes": 437975136
+      }
+    ],
+    "weight_bytes": 437975136
+  },
+  {
+    "path": "models/tulu-2-7b",
+    "config": {
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 11008,
+      "max_position_embeddings": 8192,
+      "model_type": "llama",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 32,
+      "num_key_value_heads": 32,
+      "pretraining_tp": 1,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 10000.0,
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.33.2",
+      "use_cache": true,
+      "vocab_size": 32000
+    },
+    "config_sha256": "28bedc3414de3e9397974288250222a9d17db359e3c86094d7547c7d6bb5f1cb",
+    "weights": [
+      {
+        "file": "models/tulu-2-7b/pytorch_model-00001-of-00002.bin",
+        "bytes": 9976620122
+      },
+      {
+        "file": "models/tulu-2-7b/pytorch_model-00002-of-00002.bin",
+        "bytes": 3500310787
+      }
+    ],
+    "weight_bytes": 13476930909
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "method": "Unprojected-PGC-PARM",
+  "method_id": "UNPROJECTED_BLEND",
+  "backbone": "PARM/PBLoRA",
+  "gradient_rule": "g_linear + lambda * (g_stch - g_linear)",
+  "stch_mu": 0.1,
+  "ideal_point": [
+    0.0,
+    0.0
+  ],
+  "correction_strength": 0.25,
+  "projection_enabled": false,
+  "additional_trainable_parameters": 0,
+  "additional_inference_compute": 0,
+  "backward_passes_per_microbatch": 2,
+  "train_wall_seconds": 5310.692101153079,
+  "cuda_peak_allocated_bytes": 8618295808
+}

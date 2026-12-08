@@ -1,0 +1,46 @@
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:411: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:419: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/jupyter-iec2024se10/.conda/envs/genarm/lib/python3.10/site-packages/auto_gptq/nn_modules/triton_utils/kernels.py:461: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd(cast_inputs=torch.float16)
+CUDA extension not installed.
+CUDA extension not installed.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+todo=30 maxnew=1024
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:11<00:11, 11.04s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:14<00:00,  6.84s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:14<00:00,  7.47s/it]
+[5/30] 600s last n=1024 0.142s/tok
+[10/30] 1084s last n=153 0.140s/tok
+[15/30] 1328s last n=161 0.140s/tok
+[20/30] 2053s last n=1024 0.142s/tok
+[25/30] 2546s last n=1024 0.142s/tok
+[30/30] 3059s last n=172 0.139s/tok
+{
+ "n_generations": 30,
+ "max_new_tokens": 1024,
+ "median": 1024.0,
+ "mean": 726.5,
+ "p90": 1024.0,
+ "cap_hit_rate": 0.6333333333333333,
+ "eos_rate": 0.36666666666666664,
+ "total_seconds": 3053.82132344658,
+ "sec_per_token": 0.14011568357176327,
+ "by_alpha": {
+  "0.0": {
+   "median": 1024.0,
+   "mean": 876.5
+  },
+  "0.5": {
+   "median": 1024.0,
+   "mean": 707.0
+  },
+  "1.0": {
+   "median": 617.0,
+   "mean": 596.0
+  }
+ }
+}

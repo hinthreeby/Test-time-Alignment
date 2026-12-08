@@ -1,0 +1,80 @@
+{
+ "5-Jeremy/MAVIS": {
+  "repo": "5-Jeremy/MAVIS",
+  "license": null,
+  "pushed_at": "2026-02-12T14:39:13Z",
+  "stars": 0,
+  "mentions_checkpoint_or_hf": true,
+  "mentions_PKU_SafeRLHF": true,
+  "mentions_HV_or_MIP": false,
+  "readme_chars": 22901
+ },
+ "UniARM_search": [
+  [
+   "unitreerobotics/UniArmL1",
+   "2026-08-28",
+   35
+  ],
+  [
+   "echostreams/uniarm",
+   "2022-07-07",
+   0
+  ],
+  [
+   "graphicsdesk/uniarmstrong",
+   "2024-08-18",
+   0
+  ],
+  [
+   "Kousuke-Okabe/uniArm_control",
+   "2024-12-17",
+   0
+  ]
+ ],
+ "CAGE_search": [],
+ "MOD_search": [
+  [
+   "srzer/MOD",
+   "2024-10-30",
+   32
+  ]
+ ],
+ "RMOD_search": [],
+ "MATO_search": [
+  [
+   "RManLuo/MATO",
+   "2026-10-28",
+   1
+  ]
+ ],
+ "srzer/MOD": {
+  "repo": "srzer/MOD",
+  "license": "MIT",
+  "pushed_at": "2024-10-30T10:47:48Z",
+  "stars": 32,
+  "mentions_checkpoint_or_hf": true,
+  "mentions_PKU_SafeRLHF": true,
+  "mentions_HV_or_MIP": false,
+  "readme_chars": 5431
+ },
+ "Baijiong-Lin/PARM": {
+  "repo": "Baijiong-Lin/PARM",
+  "license": null,
+  "pushed_at": "2025-06-20T01:48:11Z",
+  "stars": 6,
+  "mentions_checkpoint_or_hf": false,
+  "mentions_PKU_SafeRLHF": true,
+  "mentions_HV_or_MIP": false,
+  "readme_chars": 1543
+ },
+ "Yuancheng-Xu/GenARM": {
+  "repo": "Yuancheng-Xu/GenARM",
+  "license": null,
+  "pushed_at": "2025-02-10T21:22:10Z",
+  "stars": 25,
+  "mentions_checkpoint_or_hf": true,
+  "mentions_PKU_SafeRLHF": true,
+  "mentions_HV_or_MIP": false,
+  "readme_chars": 6266
+ }
+}

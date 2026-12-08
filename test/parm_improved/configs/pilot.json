@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "completed_failed_gate",
+  "split": "dataset/parm_taro/validation.json",
+  "prompt_count": 20,
+  "selection_seed": 42,
+  "training_seeds": [42],
+  "max_train_steps": 20,
+  "alpha_helpfulness": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "primary_question": "Does the quadratic interaction improve middle-preference coverage without harming endpoints?",
+  "falsification": "Reject the mechanism if the candidate does not improve both dev HV and MIP over a matched PARM run on both evaluators.",
+  "result_dir": "test/parm_improved/results/pilot_steps20",
+  "decision": "rejected_at_20_step_dev_pilot; do not run held-out full benchmark"
+}

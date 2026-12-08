@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.log
+outputs/
+results/
+**/adapter_cache/
+**/runtime_cache/
+

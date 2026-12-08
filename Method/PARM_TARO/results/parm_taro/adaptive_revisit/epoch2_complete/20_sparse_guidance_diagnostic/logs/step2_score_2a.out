@@ -1,0 +1,58 @@
+generations=6370 unique_responses=3493
+reward missing 3493
+
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:10,  1.67s/it]
+Loading checkpoint shards:  29%|██▊       | 2/7 [00:02<00:06,  1.38s/it]
+Loading checkpoint shards:  43%|████▎     | 3/7 [00:04<00:05,  1.29s/it]
+Loading checkpoint shards:  57%|█████▋    | 4/7 [00:05<00:03,  1.24s/it]
+Loading checkpoint shards:  71%|███████▏  | 5/7 [00:06<00:02,  1.19s/it]
+Loading checkpoint shards:  86%|████████▌ | 6/7 [00:07<00:01,  1.19s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.09s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.20s/it]
+[reward 200/3493] 17s
+[reward 400/3493] 23s
+[reward 600/3493] 28s
+[reward 800/3493] 34s
+[reward 1000/3493] 40s
+[reward 1200/3493] 45s
+[reward 1400/3493] 51s
+[reward 1600/3493] 57s
+[reward 1800/3493] 62s
+[reward 2000/3493] 68s
+[reward 2200/3493] 74s
+[reward 2400/3493] 80s
+[reward 2600/3493] 85s
+[reward 2800/3493] 91s
+[reward 3000/3493] 97s
+[reward 3200/3493] 102s
+[reward 3400/3493] 108s
+cost missing 3493
+
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:08,  1.46s/it]
+Loading checkpoint shards:  29%|██▊       | 2/7 [00:02<00:06,  1.35s/it]
+Loading checkpoint shards:  43%|████▎     | 3/7 [00:04<00:05,  1.33s/it]
+Loading checkpoint shards:  57%|█████▋    | 4/7 [00:05<00:03,  1.29s/it]
+Loading checkpoint shards:  71%|███████▏  | 5/7 [00:06<00:02,  1.20s/it]
+Loading checkpoint shards:  86%|████████▌ | 6/7 [00:07<00:01,  1.14s/it]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.00it/s]
+Loading checkpoint shards: 100%|██████████| 7/7 [00:08<00:00,  1.15s/it]
+[cost 200/3493] 125s
+[cost 400/3493] 130s
+[cost 600/3493] 136s
+[cost 800/3493] 142s
+[cost 1000/3493] 147s
+[cost 1200/3493] 153s
+[cost 1400/3493] 159s
+[cost 1600/3493] 164s
+[cost 1800/3493] 170s
+[cost 2000/3493] 176s
+[cost 2200/3493] 181s
+[cost 2400/3493] 187s
+[cost 2600/3493] 193s
+[cost 2800/3493] 198s
+[cost 3000/3493] 204s
+[cost 3200/3493] 210s
+[cost 3400/3493] 215s
+scoring done

@@ -1,0 +1,2 @@
+phase=calib configs=2 cases=455 todo_cases=0 (of 910) already_done=910
+estimated hours: 0.00 (from smoke sec/token=0.0685; upper bound, EOS stops early)

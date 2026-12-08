@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "locked_before_training",
+  "candidate": "SMR-PARM candidate 2",
+  "split": "test/parm_improved/dev_sets/seed_20261004/dev10.json",
+  "fixed_prompt_file": true,
+  "prompt_count": 10,
+  "selection_seed": 20261004,
+  "training_seeds": [42],
+  "max_train_steps": 250,
+  "gradient_accumulation_steps": 8,
+  "training_helpfulness_rays_per_update": [0.0, 0.14285714285714285, 0.2857142857142857, 0.42857142857142855, 0.5714285714285714, 0.7142857142857143, 0.8571428571428571, 1.0],
+  "alpha_helpfulness": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "max_new_tokens": 64,
+  "decoding": "greedy",
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 20261004,
+  "decision_mode": "point",
+  "minimum_delta_hv": 0.0,
+  "minimum_delta_mip": 0.0,
+  "threshold_comparator": "strictly_greater_than",
+  "required_evaluators": ["A", "B"]
+}
